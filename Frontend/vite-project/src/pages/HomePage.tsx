@@ -1,6 +1,8 @@
 function HomePage() {
-    return (
-        <div className="home">Home Page</div>
-    )
+  return (
+    <div>
+      <p>stuff</p>
+    </div>
+  );
 }
 export default HomePage;
