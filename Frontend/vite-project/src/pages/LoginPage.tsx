@@ -1,10 +1,9 @@
-import LoginForm from "../components/LoginForm";
-import LoginFormReactHook from "../components/LoginFormReactHook";
+import LoginForm from "../components/LoginForm.tsx";
 
 const LoginPage = () => {
   return (
     <div>
-      <LoginFormReactHook />
+      <LoginForm />
     </div>
   );
 };

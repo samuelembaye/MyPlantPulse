@@ -1,10 +1,9 @@
-import RegisterForm from "../components/RegistrationForm.tsx";
-import RegistrationFormReactHook from "../components/RegistrationFormReactHook.tsx";
+import RegisterForm from "../components/RegisterForm.tsx";
 
 const RegisterPage = () => {
   return (
     <div>
-      <RegistrationFormReactHook />
+      <RegisterForm />
     </div>
   );
 };

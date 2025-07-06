@@ -4,6 +4,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import App from './App.jsx';
 import HomePage from './pages/HomePage.tsx';
+import ProfilePage from './pages/ProfilePage.tsx';
+import DashboardPage from './components/Dashboard.tsx';
 import LoginPage from './pages/LoginPage.tsx';
 import RegisterPage from './pages/RegisterPage.tsx';
 import ErrorPage from './pages/ErrorPage.tsx';
@@ -25,6 +27,14 @@ const router = createBrowserRouter([
       {
         path: "register",
         element: <RegisterPage />
+      },
+      {
+        path: "profile",
+        element: <ProfilePage />
+      },
+      {
+        path: "dashboard",
+        element: <DashboardPage />,
       }
     ],
   }

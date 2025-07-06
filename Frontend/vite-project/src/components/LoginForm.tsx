@@ -1,33 +1,41 @@
-import React, { useState } from "react";
-import { loginValidator } from "../scripts/validation/loginValidator.ts";
+import { useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useAuth } from "../context/AuthContext.tsx";
+import { useNavigate } from "react-router-dom";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const schema = z.object({
+  email: z.string(),
+  password: z.string(),
+});
+
+type FormFields = z.infer<typeof schema>;
 
 const LoginForm = () => {
-  const [formData, setFormData] = useState({
-    username: "",
-    password: "",
-  });
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  const [errors, setErrors] = useState<{
-    username?: string;
-    password?: string;
-  }>({});
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<FormFields>({ resolver: zodResolver(schema) });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const onSubmit: SubmitHandler<FormFields> = async (data) => {
+    try {
+      const userData = {
+        email: data.email
+      }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+      login(userData);
+      navigate("/dashboard");
 
-    const result = loginValidator(formData);
-    if (result.valid) {
-      console.log("login successful")
-      // Call backend here
-    } else {
-      setErrors(result.errors);
+    } catch (error) {
+        setError("root", {
+            message: "Invalid email or password.",
+        });
     }
   };
 
@@ -37,47 +45,41 @@ const LoginForm = () => {
         <h1 className="text-4xl font-semibold">Login</h1>
       </header>
 
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-md px-4"
-      >
-        <div className="mb-6">
-          <input
-            className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
-            type="text"
-            name="username"
-            id="username"
-            placeholder="Username"
-            value={formData.username}
-            onChange={handleChange}
-          />
-          {errors.username && (
-            <p className="text-sm text-red-500">{errors.username}</p>
-          )}
-        </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md px-4">
+        <input
+          {...register("email", {
+            required: "Email is required.",
+          })}
+          type="text"
+          placeholder="Email"
+          className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+        {errors.email && (
+          <div className="text-red-500">{errors.email.message}</div>
+        )}
 
-        <div className="mb-6">
-          <input
-            className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
-            type="password"
-            name="password"
-            id="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-          />
-          {errors.password && (
-            <p className="text-sm text-red-500">{errors.password}</p>
-          )}
-        </div>
+        <input
+          {...register("password", {
+            required: "Password is required.",
+          })}
+          type="password"
+          placeholder="Password"
+          className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+        {errors.password && (
+          <div className="text-red-500">{errors.password.message}</div>
+        )}
 
-        <div>
-          <input
-            className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer"
-            type="submit"
-            value="Login"
-          />
-        </div>
+        <button
+          className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer"
+          disabled={isSubmitting}
+          type="submit"
+        >
+          {isSubmitting ? "Logging in..." : "Login"}
+        </button>
+        {errors.root && (
+          <div className="text-red-500">{errors.root.message}</div>
+        )}
       </form>
     </div>
   );

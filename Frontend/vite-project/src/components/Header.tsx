@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import { useAuth } from "../context/AuthContext.tsx";
 import { Link } from "react-router-dom";
 
-const Navigation: React.FC = () => {
+const Header: React.FC = () => {
+  const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -13,7 +15,7 @@ const Navigation: React.FC = () => {
         <button
           className="md:hidden text-gray-600 focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
-        >x
+        >
           <svg
             className="h-6 w-6"
             fill="none"
@@ -45,23 +47,43 @@ const Navigation: React.FC = () => {
         >
           <div className="flex flex-col md:flex-row md:space-x-6 mt-4 md:mt-0 text-center">
             <Link
-              to="/"
+              to="/dashboard"
               className="text-gray-700 hover:text-indigo-600 px-2 py-1"
             >
-              Home
+              Dashboard
             </Link>
-            <Link
-              to="/login"
-              className="text-gray-700 hover:text-indigo-600 px-2 py-1"
-            >
-              Login
-            </Link>
-            <Link
-              to="/register"
-              className="text-gray-700 hover:text-indigo-600 px-2 py-1"
-            >
-              Register
-            </Link>
+
+            {user ? (
+              <>
+                <Link
+                  to="/profile"
+                  className="text-gray-700 hover:text-indigo-600 px-2 py-1"
+                >
+                  Profile
+                </Link>
+                <button
+                  onClick={logout}
+                  className="text-gray-700 hover:text-indigo-600 px-2 py-1"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="text-gray-700 hover:text-indigo-600 px-2 py-1"
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/register"
+                  className="text-gray-700 hover:text-indigo-600 px-2 py-1"
+                >
+                  Register
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -69,4 +91,4 @@ const Navigation: React.FC = () => {
   );
 };
 
-export default Navigation;
+export default Header;
