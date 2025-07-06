@@ -96,33 +96,6 @@ class GeminiService:
             logger.error(f"Error generating response from Gemini: {str(e)}")
             raise
 
-    async def list_models(self) -> List[str]:
-        """List available Gemini models"""
-        try:
-            headers = {
-                "X-goog-api-key": self.api_key
-            }
-            
-            url = f"{self.base_url}/models"
-            
-            async with httpx.AsyncClient() as client:
-                response = await client.get(url, headers=headers)
-                response.raise_for_status()
-                result = response.json()
-                
-                models = []
-                if "models" in result:
-                    for model in result["models"]:
-                        if "name" in model:
-                            # Extract model name (remove the "models/" prefix)
-                            model_name = model["name"].replace("models/", "")
-                            models.append(model_name)
-                
-                return models
-                
-        except Exception as e:
-            logger.error(f"Error listing Gemini models: {str(e)}")
-            raise
 
 # Keep backward compatibility
 AIService = GeminiService
