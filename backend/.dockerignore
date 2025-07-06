@@ -1,0 +1,14 @@
+# Exclude everything by default
+*
+
+# Include specific directories and files needed for builds
+!models/
+!requirements.txt
+!app/
+!main.py
+!setup.py
+!alembic/
+!alembic.ini
+!exercises.csv
+!desc.csv
+

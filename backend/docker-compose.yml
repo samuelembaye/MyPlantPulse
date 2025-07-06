@@ -1,0 +1,91 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: testdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testuser -d testdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./alembic/versions:/app/alembic/versions
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://testuser:testpassword@db:5432/testdb
+      ACCESS_TOKEN_EXPIRE_MINUTES: 10000
+      GEMENI_API_KEY: ${GEMENI_API_KEY}
+    networks:
+      - app-network
+    ports:
+      - "8000:8000"
+
+
+  # ollama-webui:
+  #   image: ghcr.io/open-webui/open-webui:main
+  #   ports:
+  #     - "3002:8080"
+  #   environment:
+  #     - OLLAMA_API_BASE_URL=http://ollama:11434
+  #     - OLLAMA_API_HOST=http://ollama:11434
+  #   depends_on:
+  #     - ollama
+  #   networks:
+  #     - app-network
+  #   restart: unless-stopped
+  #   volumes:
+  #     - open-webui:/app/backend/data
+  # cloudflared:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel run
+  #   # command: tunnel --url http://192.168.1.141:5173 run
+  #   volumes:
+  #     - ./cloudflared:/etc/cloudflared
+  #   environment:
+  #     - TUNNEL_TOKEN=${CLOUDFLARE_KEY}
+  #   # extra_hosts:
+  #   #   - "host.docker.internal:host-gateway" *
+  #   networks:
+  #     - app-network
+  #   # network_mode: "host" # This allows connecting to host network *
+  # frontend:
+  #   build:
+  #     context: ../frontend # Adjust the context to the frontend directory relative to the compose file
+  #     dockerfile: Dockerfile # Ensure you have a Dockerfile in the frontend directory
+  #   ports:
+  #     - "5173:5173"
+  #   volumes:
+  #     - ../frontend:/app # Mount the frontend directory
+  #     - /app/node_modules # Preserve node_modules volume
+  #   environment:
+  #     - VITE_API_BASE_URL=https://api.workitout.dev
+  #   networks:
+  #     - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: workitout_db
+  ollama_data:
+    name: workitout_ollama
+  open-webui:
+    name: webui_chat
