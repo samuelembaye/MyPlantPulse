@@ -5,6 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 const schema = z.object({
   email: z.string().email(),
+  first_name: z.string().min(1).max(255),
+  last_name: z.string().min(1).max(255),
   password: z.string().min(6).max(255),
   confirmPassword: z.string().min(1),
 });
@@ -22,10 +24,7 @@ const RegisterForm = () => {
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     if (data.password !== data.confirmPassword) {
-      setError("confirmPassword", {
-        type: "manual",
-        message: "Passwords do not match.",
-      });
+      handleError("confirmPassword", "Passwords do not match.");
       return;
     } else {
       clearErrors("confirmPassword");
@@ -34,11 +33,16 @@ const RegisterForm = () => {
     try {
       // Call backend here
     } catch (error) {
-      setError("root", {
-        message: "Registeration failed. Please try again.",
-      });
+      handleError("root", "Registration failed. Please try again.");
     }
   };
+
+  const handleError = (field: keyof FormFields | "root", message: string) => {
+    setError(field, {
+      type: "manual",
+      message: message,
+    })
+  }
 
   return (
     <div className="container mx-auto p-4 mt-12 bg-white flex flex-col items-center justify-center text-gray-700">
@@ -55,6 +59,26 @@ const RegisterForm = () => {
         />
         {errors.email && (
           <div className="text-red-500">{errors.email.message}</div>
+        )}
+
+        <input
+          {...register("first_name")}
+          type="text"
+          placeholder="First Name"
+          className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+        {errors.first_name && (
+          <div className="text-red-500">{errors.first_name.message}</div>
+        )}
+
+        <input
+          {...register("last_name")}
+          type="text"
+          placeholder="Last Name"
+          className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+        {errors.last_name && (
+          <div className="text-red-500">{errors.last_name.message}</div>
         )}
 
         <input

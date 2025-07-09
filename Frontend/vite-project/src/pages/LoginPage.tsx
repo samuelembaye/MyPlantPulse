@@ -1,4 +1,4 @@
-import LoginForm from "../components/LoginForm.tsx";
+import LoginForm from "../components/Forms/LoginForm.tsx";
 
 const LoginPage = () => {
   return (

@@ -1,4 +1,4 @@
-import RegisterForm from "../components/RegisterForm.tsx";
+import RegisterForm from "../components/Forms/RegisterForm.tsx";
 
 const RegisterPage = () => {
   return (

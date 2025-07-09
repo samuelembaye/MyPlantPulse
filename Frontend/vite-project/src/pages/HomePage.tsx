@@ -1,7 +1,9 @@
+import AddPlantForm from "../components/Forms/AddPlantForm.tsx";
+
 function HomePage() {
   return (
     <div>
-      <p>stuff</p>
+      <AddPlantForm />
     </div>
   );
 }

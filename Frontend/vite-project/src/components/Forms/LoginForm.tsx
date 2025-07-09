@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
-import { useAuth } from "../context/AuthContext.tsx";
+import { useAuth } from "../../context/AuthContext.tsx";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,19 +25,37 @@ const LoginForm = () => {
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     try {
-      const userData = {
-        email: data.email
+      const response = await fetch("http://localhost:3000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorData = await response
+          .json()
+          .catch(() => ({ message: "Unknown error" }));
+        throw new Error(
+          errorData.message || `HTTP error! status: ${response.status}`
+        );
       }
-
-      login(userData);
+      
+      login(data);
       navigate("/dashboard");
-
     } catch (error) {
-        setError("root", {
-            message: "Invalid email or password.",
-        });
+      console.error("Login failed:", error);
+      handleError("root", "Invalid email or password.");
     }
   };
+
+    const handleError = (field: keyof FormFields | "root", message: string) => {
+    setError(field, {
+      type: "manual",
+      message: message,
+    })
+  }
 
   return (
     <div className="container mx-auto p-4 mt-12 bg-white flex flex-col items-center justify-center text-gray-700">

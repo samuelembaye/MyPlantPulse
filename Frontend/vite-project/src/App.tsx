@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.tsx";
+import { PlantProvider } from "./context/PlantContext.tsx";
 import "./styles/App.css";
 
 import Navbar from "./components/Header.tsx";
@@ -13,7 +14,9 @@ function App() {
           <Navbar />
         </header>
         <main className="flex-grow mb-4">
-          <Outlet />
+          <PlantProvider>
+            <Outlet />
+          </PlantProvider>
         </main>
         <footer className="p-4 mt-auto">
           <Footer />
