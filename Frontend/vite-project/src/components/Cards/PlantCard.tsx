@@ -1,4 +1,4 @@
-import type { PlantInfoType } from "../../types/PlantInfoType.ts";
+import type { PlantType, UpdatePlantType, DeletePlantType } from "../../types/PlantTypes.ts";
 
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -6,13 +6,14 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import CardActions from "@mui/material/CardActions";
 
-interface PlantInfoCardProps {
-  data: PlantInfoType;
-  onUpdate: (data: PlantInfoType) => void;
-  onDelete: (data: PlantInfoType) => void;
+interface PlantCardProps {
+  data: PlantType;
+  onUpdate: (data: UpdatePlantType) => void;
+  onDelete: (data: DeletePlantType) => void;
 }
 
-const PlantInfoCard = ({ data, onUpdate, onDelete }: PlantInfoCardProps) => {  
+const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
+
   return (
     <Card sx={{ minWidth: 275 }}>
       <CardContent>
@@ -23,6 +24,8 @@ const PlantInfoCard = ({ data, onUpdate, onDelete }: PlantInfoCardProps) => {
           {data.name}
         </Typography>
         <Typography variant="body2">
+          {`Plant data taken at: ${data.last_readings}:`}
+          <br />
           {`Temperature: ${data.temperature}°C`}
           <br />
           {`Moisture Level: ${data.moisture_level}`}
@@ -50,4 +53,4 @@ const PlantInfoCard = ({ data, onUpdate, onDelete }: PlantInfoCardProps) => {
   );
 };
 
-export default PlantInfoCard;
+export default PlantCard;

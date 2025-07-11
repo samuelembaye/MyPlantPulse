@@ -2,6 +2,8 @@ import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { AddPlantType } from "../../types/PlantTypes.ts";
+import { addPlant } from "../../api/plant.ts";
 
 const schema = z.object({
   name: z.string().min(1, "Plant name is required"),
@@ -19,29 +21,13 @@ const AddPlantForm = () => {
   } = useForm<FormFields>({ resolver: zodResolver(schema) });
 
   const onSubmit: SubmitHandler<FormFields> = async (formData) => {
-    const plantData = {
-      name: formData.name,
-      type: formData.type,
-    };
-
     try {
-      const response = await fetch("http://localhost:3000/api/add-plant", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(plantData),
-      });
+      const plantData: AddPlantType = {
+        name: formData.name,
+        type: formData.type,
+      };
 
-      if (!response.ok) {
-        const errorData = await response
-          .json()
-          .catch(() => ({ message: "Unknown error" }));
-        throw new Error(
-          errorData.message || `HTTP error! status: ${response.status}`
-        );
-      }
-
+      await addPlant(plantData);
       console.log("Plant added successfully:", plantData);
     } catch (error) {
       console.error("Error adding plant:", error);
@@ -49,11 +35,11 @@ const AddPlantForm = () => {
     }
   };
 
-    const handleError = (field: keyof FormFields | "root", message: string) => {
+  const handleError = (field: keyof FormFields | "root", message: string) => {
     setError(field, {
       type: "manual",
       message: message,
-    })
+    });
   };
 
   return (

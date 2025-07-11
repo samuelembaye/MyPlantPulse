@@ -4,6 +4,8 @@ import { useAuth } from "../../context/AuthContext.tsx";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { loginUser } from "../../api/user.ts";
+import type { LoginUserType } from "../../types/UserTypes.ts";
 
 const schema = z.object({
   email: z.string(),
@@ -24,25 +26,14 @@ const LoginForm = () => {
   } = useForm<FormFields>({ resolver: zodResolver(schema) });
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    try {
-      const response = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+    const loginData: LoginUserType = {
+      email: data.email,
+      password: data.password,
+    };
 
-      if (!response.ok) {
-        const errorData = await response
-          .json()
-          .catch(() => ({ message: "Unknown error" }));
-        throw new Error(
-          errorData.message || `HTTP error! status: ${response.status}`
-        );
-      }
-      
-      login(data);
+    try {
+      await loginUser(data);
+      loginUser(loginData);
       navigate("/dashboard");
     } catch (error) {
       console.error("Login failed:", error);
@@ -50,12 +41,12 @@ const LoginForm = () => {
     }
   };
 
-    const handleError = (field: keyof FormFields | "root", message: string) => {
+  const handleError = (field: keyof FormFields | "root", message: string) => {
     setError(field, {
       type: "manual",
       message: message,
-    })
-  }
+    });
+  };
 
   return (
     <div className="container mx-auto p-4 mt-12 bg-white flex flex-col items-center justify-center text-gray-700">

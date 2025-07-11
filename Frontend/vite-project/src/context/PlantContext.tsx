@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
-import type { PlantInfoType } from "../types/PlantInfoType";
+import type { PlantInfoType } from "../types/PlantTypes";
 
 interface PlantContextType {
   plant: PlantInfoType | null;
@@ -17,12 +17,19 @@ export function usePlant() {
   return context;
 }
 
-export function PlantProvider({ children }: { children: ReactNode }) {
+interface PlantProviderProps {
+  children: ReactNode;
+}
+
+export function PlantProvider({ children }: PlantProviderProps) {
   const [plant, setPlant] = useState<PlantInfoType | null>(null);
 
+  const value = {
+    plant,
+    setPlant,
+  };
+
   return (
-    <PlantContext.Provider value={{ plant, setPlant }}>
-      {children}
-    </PlantContext.Provider>
+    <PlantContext.Provider value={value}>{children}</PlantContext.Provider>
   );
 }

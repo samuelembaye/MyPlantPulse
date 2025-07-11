@@ -1,6 +1,6 @@
 import { useAuth } from "../context/AuthContext.tsx";
 import { Link } from "react-router-dom";
-import Dashboard from "../components/Dashboard.tsx";
+import Dashboard from "../components/Dashboard/Dashboard.tsx";
 
 const DashboardPage = () => {
   const { user } = useAuth();

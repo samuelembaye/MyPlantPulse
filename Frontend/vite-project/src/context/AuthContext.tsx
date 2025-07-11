@@ -1,16 +1,10 @@
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
-
-interface User {
-  email: string;
-  first_name?: string;
-  last_name?: string;
-  id?: number;
-}
+import type { UserType } from "../types/UserTypes";
 
 interface AuthContextType {
-  user: User | null;
-  login: (userData: User) => void;
+  user: UserType | null;
+  login: (userData: UserType) => void;
   logout: () => void;
 }
 
@@ -18,7 +12,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) {
+  if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
@@ -29,9 +23,9 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<UserType | null>(null);
 
-  const login = (userData: User) => {
+  const login = (userData: UserType) => {
     setUser(userData);
   };
 

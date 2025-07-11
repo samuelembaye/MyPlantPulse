@@ -1,9 +1,9 @@
-import type { PlantInfoType } from "../../types/PlantInfoType.ts";
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { usePlant } from "../../context/PlantContext.tsx";
+import { updatePlant } from "../../api/plant.ts";
+import type { UpdatePlantType } from "../../types/PlantTypes.ts";
 
 const schema = z.object({
   name: z.string().min(1, "Plant name is required"),
@@ -12,9 +12,12 @@ const schema = z.object({
 
 type FormFields = z.infer<typeof schema>;
 
-const UpdatePlantForm = ( { onSuccess }: { onSuccess?: () => void }) => {
-  const { plant, setPlant } = usePlant();
+type UpdatePlantFormProps = {
+  oldPlantData: UpdatePlantType;
+  onSuccess: () => void;
+};
 
+const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
   const {
     register,
     handleSubmit,
@@ -22,39 +25,19 @@ const UpdatePlantForm = ( { onSuccess }: { onSuccess?: () => void }) => {
     formState: { errors, isSubmitting },
   } = useForm<FormFields>({ resolver: zodResolver(schema) });
 
-  const onSubmit: SubmitHandler<FormFields> = async (formData) => {
-    const updatedData = {
-      name: formData.name,
-      type: formData.type,
+  const onSubmit: SubmitHandler<FormFields> = async (data) => {
+    const updatedPlantData: UpdatePlantType = {
+      id: oldPlantData.id,
+      name: data.name,
+      type: data.type,
     };
 
     try {
-      const response = await fetch("http://localhost:3000/api/update-plant", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(updatedData),
-      });
+      await updatePlant(updatedPlantData);
 
-      if (!response.ok) {
-        const errorData = await response
-          .json()
-          .catch(() => ({ message: "Unknown error" }));
-        throw new Error(
-          errorData.message || `HTTP error! status: ${response.status}`
-        );
-      }
+      if (onSuccess) onSuccess();
 
-      setPlant({
-        ...plant!,
-        name: updatedData.name,
-        type: updatedData.type,
-      });
-
-      onSuccess!();
-
-      console.log("Plant updated successfully:", updatedData);
+      console.log("Plant updated successfully:", updatedPlantData);
     } catch (error) {
       console.error("Error updating plant:", error);
       handleError("root", "Failed to update plant. Please try again.");
@@ -80,19 +63,18 @@ const UpdatePlantForm = ( { onSuccess }: { onSuccess?: () => void }) => {
             required: "Plant name is required",
           })}
           type="text"
-          placeholder={plant?.name}
+          placeholder={oldPlantData.name}
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.name && (
           <div className="text-red-500">{errors.name.message}</div>
         )}
-        ;
         <input
           {...register("type", {
             required: "Plant type is required",
           })}
           type="text"
-          placeholder={plant?.type}
+          placeholder={oldPlantData.type}
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.type && (

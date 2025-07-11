@@ -1,7 +1,10 @@
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 import type { SubmitHandler } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { registerUser } from "../../api/user.ts";
+import type { RegisterUserType } from "../../types/UserTypes.ts";
 
 const schema = z.object({
   email: z.string().email(),
@@ -14,6 +17,8 @@ const schema = z.object({
 type FormFields = z.infer<typeof schema>;
 
 const RegisterForm = () => {
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -23,17 +28,33 @@ const RegisterForm = () => {
   } = useForm<FormFields>({ resolver: zodResolver(schema) });
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
-    if (data.password !== data.confirmPassword) {
-      handleError("confirmPassword", "Passwords do not match.");
+    if (!checkPasswordMatch(data.password, data.confirmPassword)) {
       return;
-    } else {
-      clearErrors("confirmPassword");
     }
 
+    const registeredUser: RegisterUserType = {
+      email: data.email,
+      first_name: data.first_name,
+      last_name: data.last_name,
+      password: data.password,
+    };
+
     try {
-      // Call backend here
+      await registerUser(registeredUser);
+
+      navigate("/dashboard");
     } catch (error) {
       handleError("root", "Registration failed. Please try again.");
+    }
+  };
+
+  const checkPasswordMatch = (password: string, confirmPassword: string) => {
+    if (password !== confirmPassword) {
+      handleError("confirmPassword", "Passwords do not match.");
+      return false;
+    } else {
+      clearErrors("confirmPassword");
+      return true;
     }
   };
 
@@ -41,8 +62,8 @@ const RegisterForm = () => {
     setError(field, {
       type: "manual",
       message: message,
-    })
-  }
+    });
+  };
 
   return (
     <div className="container mx-auto p-4 mt-12 bg-white flex flex-col items-center justify-center text-gray-700">
