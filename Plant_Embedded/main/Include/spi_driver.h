@@ -1,0 +1,69 @@
+#ifndef SPI_DRIVER_H
+#define SPI_DRIVER_H
+
+#include <string.h>
+#include "driver/spi_master.h"
+#include "driver/gpio.h"
+#include "esp_err.h"
+
+// BME680 Register Definitions
+#define BME680_REG_CHIP_ID       0x50
+#define BME680_REG_CTRL_HUM      0x72
+#define BME680_REG_STATUS        0x73
+#define BME680_REG_CTRL_MEAS     0x74
+#define BME680_REG_CONFIG        0x75
+#define BME680_REG_PRESS_MSB     0x1F
+#define BME680_REG_TEMP_MSB      0x22
+#define BME680_REG_HUMID_MSB     0x25
+#define BME680_REG_RESET         0x60
+
+// SPI Configuration
+#define PRIMARY_SPI_HOST     SPI2_HOST
+#define PRIMARY_MOSI_GPIO    4  // BME680 SDI (Serial Data In)
+#define PRIMARY_MISO_GPIO    5  // BME680 SDO (Serial Data Out)
+#define PRIMARY_SCLK_GPIO    6  // BME680 SCK (Serial Clock)
+#define PRIMARY_CS_GPIO      8  // BME680 CS (Chip Select)
+
+
+#define SPI_CLOCK_SPEED_HZ   1000000  // 1MHz
+#define SPI_MODE             0
+#define SPI_QUEUE_SIZE       7
+#define SPI_DMA_CHANNEL      SPI_DMA_CH_AUTO
+
+// Calibration structure
+typedef struct {
+    uint16_t par_t1;
+    int16_t par_t2;
+    int8_t par_t3;
+    uint16_t par_h1;
+    uint16_t par_h2;
+    int8_t par_h3;
+} bme680_calib_data;
+
+// SPI Configuration structure
+typedef struct {
+    spi_host_device_t host;
+    gpio_num_t mosi_pin;
+    gpio_num_t miso_pin;
+    gpio_num_t sclk_pin;
+    gpio_num_t cs_pin;
+} spi_config_t;
+
+// Core SPI Functions
+esp_err_t spi_controller_init(const spi_config_t *config, spi_device_handle_t *handle);
+esp_err_t spi_deinit(spi_host_device_t host);
+
+// Register Operations
+esp_err_t spi_write_register(spi_device_handle_t handle, uint8_t reg_addr, const uint8_t *data, size_t len);
+esp_err_t spi_read_registers(spi_device_handle_t handle, uint8_t reg_addr, uint8_t *buffer, size_t len);
+
+// BME680 Specific Functions
+bool bme680_init(spi_device_handle_t handle);
+bool bme680_read_calibration_data(spi_device_handle_t handle, bme680_calib_data *calib);
+bool bme680_read_sensor_data(spi_device_handle_t handle, float *temperature, float *humidity);
+
+// Debug/Test Functions
+void spi_test_gpio(gpio_num_t pin);
+void spi_print_config(const spi_config_t *config);
+
+#endif // SPI_DRIVER_H
