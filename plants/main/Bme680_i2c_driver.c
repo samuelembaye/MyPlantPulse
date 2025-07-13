@@ -90,7 +90,7 @@ float Raw_TemperatureData(uint32_t *raw){
     }
 
     int32_t raw_temp = (buff[0] << 12) | (buff[1] << 4) | (buff[2] >> 4);
-    float temperature = (float)raw_temp / 16.0f - 50.0f;
+    float temperature = (float)raw_temp / 16.0f;
 return temperature;
     
 }
