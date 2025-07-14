@@ -16,3 +16,8 @@ export type LoginUserType = {
   email: string;
   password: string;
 };
+
+export type LoginUserResponse = {
+  token: string;
+  user: UserType;
+}

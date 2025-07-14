@@ -1,10 +1,24 @@
 import React, { useState } from "react";
-import { useAuth } from "../context/AuthContext.tsx";
-import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
+import { logoutUser } from "../api/user.ts";
 
 const Header: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { refreshUser, user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
+  
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const success = await logoutUser();
+    await refreshUser();
+
+    if(!success){
+      alert("Logout failed. Please try again.");
+      return;
+    }
+    navigate("/");
+  }
 
   return (
     <nav className="bg-white py-3">
@@ -62,7 +76,7 @@ const Header: React.FC = () => {
                   Profile
                 </Link>
                 <button
-                  onClick={logout}
+                  onClick={handleLogout}
                   className="text-gray-700 hover:text-indigo-600 px-2 py-1"
                 >
                   Logout

@@ -12,7 +12,11 @@ const schema = z.object({
 
 type FormFields = z.infer<typeof schema>;
 
-const AddPlantForm = () => {
+type AddPlantFormProps = {
+  onSuccess: () => void;
+}
+
+const AddPlantForm = ({onSuccess}: AddPlantFormProps) => {
   const {
     register,
     handleSubmit,
@@ -26,9 +30,9 @@ const AddPlantForm = () => {
         name: formData.name,
         type: formData.type,
       };
-
       await addPlant(plantData);
       console.log("Plant added successfully:", plantData);
+      if (onSuccess) onSuccess();
     } catch (error) {
       console.error("Error adding plant:", error);
       handleError("root", "Failed to add plant. Please try again.");

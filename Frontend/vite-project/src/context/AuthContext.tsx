@@ -1,43 +1,62 @@
-import { createContext, useContext, useState } from "react";
-import type { ReactNode } from "react";
-import type { UserType } from "../types/UserTypes";
+import axios from 'axios';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import type { JwtPayload } from 'jwt-decode';
+
+interface CustomJwtPayload extends JwtPayload {
+    userID: string;
+    email: string;
+    first_name: string;
+    last_name: string;
+}
 
 interface AuthContextType {
-  user: UserType | null;
-  login: (userData: UserType) => void;
-  logout: () => void;
+    user: CustomJwtPayload | null;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-}
-
 interface AuthProviderProps {
-  children: ReactNode;
+    children: React.ReactNode;
 }
 
-export function AuthProvider({ children }: AuthProviderProps) {
-  const [user, setUser] = useState<UserType | null>(null);
+const AuthProvider = ( { children }: AuthProviderProps) => {
+    const [user, setUser] = useState<CustomJwtPayload | null>(null);
 
-  const login = (userData: UserType) => {
-    setUser(userData);
-  };
+    const fetchUser = async () => {
+        try {
+            const response = await axios.get('/auth/me', {
+                withCredentials: true,
+            });
+            setUser(response.data);
+        } catch (error) {
+            setUser(null);
+        }
+    }
 
-  const logout = () => {
-    setUser(null);
-  };
+    useEffect(() => {
+        fetchUser();
+    }, []);
 
-  const value = {
-    user,
-    login,
-    logout,
-  };
+    const contextValue = useMemo<AuthContextType>(() => ({
+        user,
+        refreshUser: fetchUser,
+    }), [user]);
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+    return ( 
+        <AuthContext.Provider value={contextValue}>
+            {children}
+        </AuthContext.Provider>
+    );
+
 }
+
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (context === undefined) {
+        throw new Error("useAuth must be used within an AuthProvider");
+    }
+    return context;
+};
+
+export default AuthProvider;

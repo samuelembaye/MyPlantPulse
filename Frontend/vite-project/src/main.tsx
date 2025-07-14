@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import AuthProvider from './context/AuthContext.tsx';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
 import App from './App.jsx';
@@ -41,7 +42,9 @@ const router = createBrowserRouter([
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
+  <AuthProvider>
   <React.StrictMode>
     <RouterProvider router={router} />
   </React.StrictMode>
+  </AuthProvider>
 )

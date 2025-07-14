@@ -1,11 +1,11 @@
 import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
-import { useAuth } from "../../context/AuthContext.tsx";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginUser } from "../../api/user.ts";
 import type { LoginUserType } from "../../types/UserTypes.ts";
+import { useAuth } from '../../context/AuthContext.ts';
 
 const schema = z.object({
   email: z.string(),
@@ -15,8 +15,8 @@ const schema = z.object({
 type FormFields = z.infer<typeof schema>;
 
 const LoginForm = () => {
-  const { login } = useAuth();
   const navigate = useNavigate();
+  const { refreshUser } = useAuth();
 
   const {
     register,
@@ -32,8 +32,8 @@ const LoginForm = () => {
     };
 
     try {
-      await loginUser(data);
-      loginUser(loginData);
+      await loginUser(loginData);
+      refreshUser();
       navigate("/dashboard");
     } catch (error) {
       console.error("Login failed:", error);
