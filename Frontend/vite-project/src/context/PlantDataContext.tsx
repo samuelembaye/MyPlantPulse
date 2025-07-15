@@ -37,9 +37,17 @@ export const PlantDataProvider = ( { children}: { children: React.ReactNode }) =
         }
     }, [user]);
 
+    const refreshUserPlants = async () => {
+        try {
+            await fetchPlants();
+        } catch (error) {
+            console.error("Failed to refresh plants:", error);
+        }
+    }
+
     const contextValue = useMemo(() => ({
         plants,
-        refreshUserPlants: fetchPlants,
+        refreshUserPlants,
     }), [plants]);
 
     return (

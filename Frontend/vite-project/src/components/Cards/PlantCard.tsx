@@ -1,4 +1,8 @@
-import type { PlantType, UpdatePlantType, DeletePlantType } from "../../types/PlantTypes.ts";
+import type {
+  PlantType,
+  UpdatePlantType,
+  DeletePlantType,
+} from "../../types/PlantTypes.ts";
 
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -13,10 +17,21 @@ interface PlantCardProps {
 }
 
 const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
-
   return (
-    <Card sx={{ minWidth: 275 }}>
-      <CardContent>
+    <Card
+      sx={{
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        minWidth: 0,
+        transition: "border-color 0.2s ease",
+        "&:hover": {
+          borderColor: "#94a3b8",
+        },
+      }}
+    >
+      {" "}
+      <CardContent sx={{ flexGrow: 1 }}>
         <Typography gutterBottom sx={{ color: "text.secondary", fontSize: 14 }}>
           {data.type}
         </Typography>
@@ -34,18 +49,10 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
         </Typography>
       </CardContent>
       <CardActions>
-        <Button
-          size="small"
-          color="primary"
-          onClick={() => onUpdate(data)}
-        >
+        <Button size="small" color="primary" onClick={() => onUpdate(data)}>
           Update Plant
         </Button>
-        <Button
-          size="small"
-          color="error"
-          onClick={() => onDelete(data)}
-        >
+        <Button size="small" color="error" onClick={() => onDelete(data)}>
           Delete Plant
         </Button>
       </CardActions>

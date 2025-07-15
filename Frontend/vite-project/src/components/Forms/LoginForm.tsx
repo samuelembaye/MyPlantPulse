@@ -5,7 +5,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginUser } from "../../api/user.ts";
 import type { LoginUserType } from "../../types/UserTypes.ts";
-import { useAuth } from '../../context/AuthContext.ts';
+import { useAuth } from "../../context/AuthContext.tsx";
 
 const schema = z.object({
   email: z.string(),

@@ -1,55 +1,41 @@
-import type { PlantType, AddPlantType, UpdatePlantType, DeletePlantType } from "../types/PlantTypes.ts";
-import axios from 'axios';
+import api from "./api.ts";
+import type {
+  PlantType,
+  AddPlantType,
+  UpdatePlantType,
+  DeletePlantType,
+} from "../types/PlantTypes.ts";
 
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-export const getAllPlants = async(): Promise<PlantType[]> => {
-    const response = await axios.get(`${API_BASE_URL}/getallplants`, {
-        withCredentials: true,
-    });
-
-    return response.data();
-}
+export const getAllPlants = async (): Promise<PlantType[]> => {
+  try {
+    const response = await api.get("/getallplants");
+    return response.data;
+  } catch (error) {
+    console.error("Failed to fetch plants:", error);
+    throw new Error("Unable to load plants. Please try again.");
+  }
+};
 
 export const addPlant = async (data: AddPlantType) => {
-    const response = await fetch(`${API_BASE_URL}/addplant`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to add plant");
-    }
-}
+  try {
+    await api.post("/addplant", data);
+  } catch (error) {
+    throw new Error("Failed to add plant");
+  }
+};
 
 export const updatePlant = async (data: UpdatePlantType) => {
-    const response = await fetch(`${API_BASE_URL}/updateplant`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to update plant");
-    }
-}
+  try {
+    await api.post("/updateplant", data);
+  } catch (error) {
+    throw new Error("Failed to update plant");
+  }
+};
 
 export const deletePlant = async (data: DeletePlantType) => {
-    const response = await fetch(`${API_BASE_URL}/deleteplant`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    });
-
-    if (!response.ok) {
-        throw new Error("Failed to delete plant");
-    }
-}
+  try {
+    await api.post("/deleteplant", data);
+  } catch (error) {
+    throw new Error("Failed to delete plant");
+  }
+};

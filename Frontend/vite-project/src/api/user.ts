@@ -1,53 +1,37 @@
+import api from './api.ts';
 import type { LoginUserType, RegisterUserType } from "../types/UserTypes.ts";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
 export async function loginUser(data: LoginUserType) {
-  const response = await fetch(`${API_BASE_URL}/auth/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ message: "Unknown error" }));
-    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+  try {
+    await api.post("auth/login", data);
+  } catch (error: any) {
+    throw new Error(error.response?.data?.message || "Login failed");
   }
 }
 
 export async function registerUser(data: RegisterUserType) {
-    const response = await fetch(`${API_BASE_URL}/auth/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({ message: "Unknown error" }));
-    throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+  try {
+    await api.post("/auth/register", data);
+  } catch (error: any) {
+    throw new Error(error.response?.data?.message || "Registration failed");
   }
 }
 
 export async function logoutUser(): Promise<boolean> {
   try {
-    const response = await fetch(`${API_BASE_URL}/auth/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
-    
-    if (!response.ok){
-      console.warn("Logout failed: ", response.status);
-      return false;
-    }
-
+    await api.post("/auth/logout");
     return true;
-  } catch (error){
-    console.error("Logout request failed: ", error);
+  } catch (error) {
+    console.error("Logout error:", error);
     return false;
+  }
+}
+
+export async function getCurrentUser() {
+  try {
+    const response = await api.get("/auth/me");
+    return response.data;
+  } catch (error) {
+    throw new Error("Unable to fetch user data");
   }
 }
