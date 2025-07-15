@@ -1,0 +1,58 @@
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useAuth } from './AuthContext.tsx';
+import { getAllPlants } from '../api/plant.ts';
+import type { PlantType } from '../types/PlantTypes.ts';
+
+interface PlantDataContextType{
+    plants: PlantType[] | null;
+    refreshUserPlants: () => Promise<void>;
+}
+
+const PlantDataContext = createContext<PlantDataContextType | undefined>(undefined);
+
+export const PlantDataProvider = ( { children}: { children: React.ReactNode }) => {
+    const { user } = useAuth();
+    const [plants, setPlants] = useState<PlantType[] | null>(null);
+
+    const fetchPlants = async () => {
+        if (!user) {
+            setPlants(null);
+            return;
+        }
+
+        try {
+            const response = await getAllPlants();
+            setPlants(response);
+        } catch (error) {
+            console.error("Failed to fetch plants:", error);
+            setPlants(null);
+        }
+    };
+
+    useEffect(() => {
+        if (user) {
+            fetchPlants();
+        } else {
+            setPlants(null);
+        }
+    }, [user]);
+
+    const contextValue = useMemo(() => ({
+        plants,
+        refreshUserPlants: fetchPlants,
+    }), [plants]);
+
+    return (
+        <PlantDataContext.Provider value={contextValue}>
+            {children}
+        </PlantDataContext.Provider>
+    );
+}
+
+export const usePlantData = () => {
+    const context = useContext(PlantDataContext);
+    if (context === undefined) {
+        throw new Error("usePlantData must be used within a PlantDataProvider");
+    }
+    return context;
+}

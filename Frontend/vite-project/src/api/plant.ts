@@ -1,21 +1,15 @@
 import type { PlantType, AddPlantType, UpdatePlantType, DeletePlantType } from "../types/PlantTypes.ts";
+import axios from 'axios';
 
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const getAllPlants = async(): Promise<PlantType[]> => {
-    const response = await fetch(`${API_BASE_URL}/getplants`, {
-        method: "GET",
-        headers: {
-            "Content-Type": "application/json",
-        },
+    const response = await axios.get(`${API_BASE_URL}/getallplants`, {
+        withCredentials: true,
     });
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch plants");
-    }
-
-    return response.json();
+    return response.data();
 }
 
 export const addPlant = async (data: AddPlantType) => {
