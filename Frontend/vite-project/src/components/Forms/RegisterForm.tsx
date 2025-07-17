@@ -7,11 +7,11 @@ import { registerUser } from "../../api/user.ts";
 import type { RegisterUserType } from "../../types/UserTypes.ts";
 
 const schema = z.object({
-  email: z.string().email(),
-  first_name: z.string().min(1).max(255),
-  last_name: z.string().min(1).max(255),
-  password: z.string().min(6).max(255),
-  confirmPassword: z.string().min(1),
+  email: z.string().email("Please enter a valid email address"),
+  first_name: z.string().min(1, "First name is required").max(255),
+  last_name: z.string().min(1, "Last name is required").max(255),
+  password: z.string().min(8, "Password must be at least 8 characters").max(255),
+  confirmPassword: z.string().min(1, "Please confirm your password"),
 });
 
 type FormFields = z.infer<typeof schema>;
@@ -41,28 +41,32 @@ const RegisterForm = () => {
 
     try {
       await registerUser(registeredUser);
-
-      navigate("/dashboard");
+      
+      // Navigate to login page with success message
+      navigate("/login", { 
+        state: { 
+          message: "Registration successful! Please log in with your credentials." 
+        } 
+      });
     } catch (error) {
-      handleError("root", "Registration failed. Please try again.");
+      setError("root", {
+        type: "manual",
+        message: error instanceof Error ? error.message : "Registration failed. Please try again.",
+      });
     }
   };
 
   const checkPasswordMatch = (password: string, confirmPassword: string) => {
     if (password !== confirmPassword) {
-      handleError("confirmPassword", "Passwords do not match.");
+      setError("confirmPassword", {
+        type: "manual",
+        message: "Passwords do not match.",
+      });
       return false;
     } else {
       clearErrors("confirmPassword");
       return true;
     }
-  };
-
-  const handleError = (field: keyof FormFields | "root", message: string) => {
-    setError(field, {
-      type: "manual",
-      message: message,
-    });
   };
 
   return (
@@ -74,12 +78,12 @@ const RegisterForm = () => {
       <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-md px-4">
         <input
           {...register("email")}
-          type="text"
+          type="email"
           placeholder="Email"
           className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.email && (
-          <div className="text-red-500">{errors.email.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.email.message}</div>
         )}
 
         <input
@@ -89,7 +93,7 @@ const RegisterForm = () => {
           className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.first_name && (
-          <div className="text-red-500">{errors.first_name.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.first_name.message}</div>
         )}
 
         <input
@@ -99,17 +103,17 @@ const RegisterForm = () => {
           className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.last_name && (
-          <div className="text-red-500">{errors.last_name.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.last_name.message}</div>
         )}
 
         <input
           {...register("password")}
           type="password"
-          placeholder="Password"
+          placeholder="Password (min 8 characters)"
           className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.password && (
-          <div className="text-red-500">{errors.password.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.password.message}</div>
         )}
 
         <input
@@ -119,18 +123,19 @@ const RegisterForm = () => {
           className="mb-2 p-2 appearance-none block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.confirmPassword && (
-          <div className="text-red-500">{errors.confirmPassword.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.confirmPassword.message}</div>
         )}
 
         <button
-          className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer"
+          className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer disabled:opacity-50"
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting ? "Loading..." : "Register"}
+          {isSubmitting ? "Creating Account..." : "Register"}
         </button>
+        
         {errors.root && (
-          <div className="text-red-500">{errors.root.message}</div>
+          <div className="text-red-500 text-sm mt-2">{errors.root.message}</div>
         )}
       </form>
     </div>

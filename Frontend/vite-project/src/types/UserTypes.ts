@@ -1,8 +1,8 @@
 export type UserType = {
+  id: number;
   email: string;
   first_name: string;
   last_name: string;
-  id: number;
 };
 
 export type RegisterUserType = {
@@ -18,6 +18,7 @@ export type LoginUserType = {
 };
 
 export type LoginUserResponse = {
-  token: string;
-  user: UserType;
+  access_token: string;
+  token_type: string;
+  user_id: number;
 }

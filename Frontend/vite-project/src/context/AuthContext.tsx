@@ -1,17 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { JwtPayload } from "jwt-decode";
 import { getCurrentUser } from "../api/user.ts";
-
-interface CustomJwtPayload extends JwtPayload {
-  userID: string;
-  email: string;
-  first_name: string;
-  last_name: string;
-}
+import type { UserType } from "../types/UserTypes.ts";
 
 interface AuthContextType {
-  user: CustomJwtPayload | null;
+  user: UserType | null;
   refreshUser: () => Promise<void>;
+  isAuthenticated: boolean;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -21,16 +16,39 @@ interface AuthProviderProps {
 }
 
 const AuthProvider = ({ children }: AuthProviderProps) => {
-  const [user, setUser] = useState<CustomJwtPayload | null>(null);
+  const [user, setUser] = useState<UserType | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
   const fetchUser = async () => {
     try {
+      // Check if we have a token stored
+      const token = localStorage.getItem('token');
+      const userId = localStorage.getItem('user_id');
+      
+      if (!token || !userId) {
+        setUser(null);
+        setIsAuthenticated(false);
+        return;
+      }
+
       const response = await getCurrentUser();
       setUser(response);
+      setIsAuthenticated(true);
     } catch (error) {
       console.error("Failed to fetch user:", error);
+      // Clear invalid tokens
+      localStorage.removeItem('token');
+      localStorage.removeItem('user_id');
       setUser(null);
+      setIsAuthenticated(false);
     }
+  };
+
+  const logout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user_id');
+    setUser(null);
+    setIsAuthenticated(false);
   };
 
   useEffect(() => {
@@ -41,8 +59,10 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
     () => ({
       user,
       refreshUser: fetchUser,
+      isAuthenticated,
+      logout,
     }),
-    [user]
+    [user, isAuthenticated]
   );
 
   return (

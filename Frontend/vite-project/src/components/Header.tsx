@@ -4,21 +4,27 @@ import { Link, useNavigate } from "react-router-dom";
 import { logoutUser } from "../api/user.ts";
 
 const Header: React.FC = () => {
-  const { refreshUser, user } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  
   const navigate = useNavigate();
 
   const handleLogout = async () => {
-    const success = await logoutUser();
-    await refreshUser();
-
-    if(!success){
-      alert("Logout failed. Please try again.");
-      return;
+    try {
+      // Call backend logout endpoint to delete token from database
+      await logoutUser();
+      
+      // Update local auth state
+      logout();
+      
+      // Navigate to home page
+      navigate("/");
+    } catch (error) {
+      console.error("Logout failed:", error);
+      // Even if backend call fails, clear local state
+      logout();
+      navigate("/");
     }
-    navigate("/");
-  }
+  };
 
   return (
     <nav className="bg-white py-3">
@@ -54,6 +60,7 @@ const Header: React.FC = () => {
             )}
           </svg>
         </button>
+        
         <div
           className={`${
             isOpen ? "block" : "hidden"
@@ -67,7 +74,7 @@ const Header: React.FC = () => {
               Dashboard
             </Link>
 
-            {user ? (
+            {isAuthenticated ? (
               <>
                 <Link
                   to="/profile"
