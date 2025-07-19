@@ -3,6 +3,13 @@ from typing import List, Optional  # Add this import
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
+class UserRegisterRequest(BaseModel):
+    """Schema for user registration with plain password"""
+    email: EmailStr
+    first_name: str
+    last_name: str
+    password: str = Field(..., min_length=8, description="User password")
+    model_config = ConfigDict(from_attributes=True)
 
 class UserRegisterSchema(BaseModel):
     email: EmailStr
@@ -19,38 +26,46 @@ class UserOutSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-
-
-
-#TODO: Make not nullable
-
-class ExerciseComplete(BaseModel):
-    id: int = Field(..., description="Exercise ID")
-    title: str = Field(..., min_length=1, max_length=255, description="Exercise title")
-    type: str | None = Field(..., max_length=100, description="Type of exercise")
-    body_part: str | None = Field(..., max_length=100, description="Target body part")
-    equipment: str | None = Field(..., max_length=100, description="Required equipment")
-    level: str | None = Field(..., max_length=50, description="Difficulty level")
-    description: str | None = Field(..., description="Exercise description")
-    main_muscle: str | None = Field(..., max_length=100, description="Main muscle group")
-    secondary_muscles: str | None = Field(..., max_length=100, description="Secondary muscle group")
-    baseline_reps: int | None = Field(..., description="Baseline reps")
-    baseline_sets: int | None = Field(..., description="Baseline sets")
-    baseline_weight: int | None = Field(..., description="Baseline weight")
-    source_id: int = Field(..., description="Source ID")
-    created_by_user_id: int | None = Field(..., description="User ID of the creator")
-    based_on_exercise_id: int | None = Field(..., description="Exercise ID of the base exercise")
-    baseline_duration: int | None = Field(..., description="Baseline duration")
-    baseline_distance: int | None = Field(..., description="Baseline distance")
-    instructions: str | None = Field(..., description="Instructions for the exercise")
-    reasoning: str | None = Field(..., description="Reasoning for the exercise")
+# Plant Schemas
+class PlantCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=255, description="Plant name")
+    species: str | None = Field(None, max_length=255, description="Plant species")
+    care_level: str | None = Field(None, max_length=50, description="Care difficulty level")
+    light_requirements: str | None = Field(None, max_length=100, description="Light requirements")
+    water_frequency: int | None = Field(None, description="Days between watering")
+    notes: str | None = Field(None, description="Additional notes about the plant")
+    location: str | None = Field(None, max_length=255, description="Location of the plant")
     model_config = ConfigDict(from_attributes=True)
 
+class PlantUpdate(BaseModel):
+    name: str | None = Field(None, min_length=1, max_length=255, description="Plant name")
+    species: str | None = Field(None, max_length=255, description="Plant species")
+    care_level: str | None = Field(None, max_length=50, description="Care difficulty level")
+    light_requirements: str | None = Field(None, max_length=100, description="Light requirements")
+    water_frequency: int | None = Field(None, description="Days between watering")
+    notes: str | None = Field(None, description="Additional notes about the plant")
+    location: str | None = Field(None, max_length=255, description="Location of the plant")
+    last_watered: datetime | None = Field(None, description="Last watered timestamp")
+    model_config = ConfigDict(from_attributes=True)
 
+class PlantResponse(BaseModel):
+    id: int
+    name: str
+    species: str | None
+    care_level: str | None
+    light_requirements: str | None
+    water_frequency: int | None
+    notes: str | None
+    location: str | None
+    created_at: datetime
+    updated_at: datetime
+    last_watered: datetime | None
+    user_id: int
+    model_config = ConfigDict(from_attributes=True)
 
-
-
-
+class WaterPlantRequest(BaseModel):
+    watered_at: datetime | None = Field(None, description="When the plant was watered (defaults to now)")
+    model_config = ConfigDict(from_attributes=True)
 
 
 class TokenSchema(BaseModel):
@@ -65,12 +80,6 @@ class UserUpdate(BaseModel):
     last_name: str | None = None
     password_hash: str | None = None
     model_config = ConfigDict(from_attributes=True)
-
-
-
-    class Config:
-        orm_mode = True
-
 
 
 # Add the missing PasswordChangeRequest schema

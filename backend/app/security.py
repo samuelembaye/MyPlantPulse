@@ -81,7 +81,7 @@ def verify_token_access(token_str: str, db: Session) -> Token:
     token = (
         db.execute(
             select(Token).where(
-                Token.token == token_str, Token.created >= datetime.now(UTC) - max_age
+                Token.token == token_str, Token.created_at >= datetime.now(UTC) - max_age
             ),
         )
         .scalars()

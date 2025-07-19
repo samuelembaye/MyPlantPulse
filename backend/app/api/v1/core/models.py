@@ -11,14 +11,6 @@ class Base(DeclarativeBase):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
 
-plant_user_association = Table(
-    "plant_user_association",
-    Base.metadata,
-    Column("workout_id", ForeignKey("workouts.id"), primary_key=True),
-    Column("exercise_id", ForeignKey("exercises.id"), primary_key=True)
-)
-
-
 class Token(Base):
     """Token model representing a token"""
     
@@ -39,16 +31,10 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
     disabled: Mapped[bool] = mapped_column(Boolean, default=False)
-    plants: Mapped[List["Plant"]] = relationship(
-        "Plant",
-        secondary=plant_user_association,
-        back_populates="users_saved"
-    )
-
+    
+    # Relationships
+    plants: Mapped[List["Plant"]] = relationship(back_populates="owner")
     tokens: Mapped[List["Token"]] = relationship(back_populates="user")
-
-    created_plants: Mapped[List["Plant"]] = relationship(back_populates="created_by_user")
-
 
     @property
     def full_name(self) -> str:
@@ -58,34 +44,31 @@ class User(Base):
         return f"<User {self.email} ({self.full_name})>"
 
 class Plant(Base):
-    __tablename__ = "exercises"
+    __tablename__ = "plants"
 
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
-    type: Mapped[str] = mapped_column(String(100), nullable=True)
-    moisture_status: Mapped[str] = mapped_column(String(100), nullable=True)
-    temperature: Mapped[str] = mapped_column(String(100), nullable=True)
+    species: Mapped[str] = mapped_column(String(255), nullable=True)
+    care_level: Mapped[str] = mapped_column(String(50), nullable=True)  # Easy, Medium, Hard
+    light_requirements: Mapped[str] = mapped_column(String(100), nullable=True)
+    water_frequency: Mapped[int] = mapped_column(nullable=True)  # days between watering
+    notes: Mapped[str] = mapped_column(Text, nullable=True)
+    location: Mapped[str] = mapped_column(String(255), nullable=True)
+    
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
         server_default=func.now(),
         onupdate=func.now()
     )
-    last_watered: Mapped[datetime] = mapped_column(
-    server_default=func.now(),
-    onupdate=func.now()
-    )
+    last_watered: Mapped[datetime] = mapped_column(nullable=True)
 
+    # Foreign key to user who owns this plant
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    
     # Relationships
-    users_saved: Mapped[List["User"]] = relationship(
-        "User",
-        secondary=plant_user_association,
-        back_populates="plants"
-    )
-
-    created_by_user: Mapped["User"] = relationship(back_populates="created_plants")
-
+    owner: Mapped["User"] = relationship(back_populates="plants")
 
     def __repr__(self) -> str:
-        return f"<Exercise {self.title}>"
+        return f"<Plant {self.name} ({self.species})>"
 
 
 
