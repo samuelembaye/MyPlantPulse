@@ -44,7 +44,7 @@ const LoginForm = () => {
     };
 
     try {
-      const response = await loginUser(loginData);
+      await loginUser(loginData);
       
       // Token is already stored in localStorage by loginUser function
       // Now refresh the user context to update the auth state

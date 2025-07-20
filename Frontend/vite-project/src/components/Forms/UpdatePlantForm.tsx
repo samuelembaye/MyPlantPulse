@@ -7,7 +7,12 @@ import type { UpdatePlantType } from "../../types/PlantTypes.ts";
 
 const schema = z.object({
   name: z.string().min(1, "Plant name is required"),
-  type: z.string().min(1, "Plant type is required"),
+  species: z.string().optional(),
+  care_level: z.string().optional(),
+  light_requirements: z.string().optional(),
+  water_frequency: z.string().optional(),
+  notes: z.string().optional(),
+  location: z.string().optional(),
 });
 
 type FormFields = z.infer<typeof schema>;
@@ -23,13 +28,29 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<FormFields>({ resolver: zodResolver(schema) });
+  } = useForm<FormFields>({ 
+    resolver: zodResolver(schema),
+    defaultValues: {
+      name: oldPlantData.name || '',
+      species: oldPlantData.species || '',
+      care_level: oldPlantData.care_level || '',
+      light_requirements: oldPlantData.light_requirements || '',
+      water_frequency: oldPlantData.water_frequency?.toString() || '',
+      notes: oldPlantData.notes || '',
+      location: oldPlantData.location || '',
+    }
+  });
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     const updatedPlantData: UpdatePlantType = {
       id: oldPlantData.id,
       name: data.name,
-      type: data.type,
+      species: data.species || undefined,
+      care_level: data.care_level || undefined,
+      light_requirements: data.light_requirements || undefined,
+      water_frequency: data.water_frequency ? parseInt(data.water_frequency) : undefined,
+      notes: data.notes || undefined,
+      location: data.location || undefined,
     };
 
     try {
@@ -58,37 +79,72 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
         onSubmit={handleSubmit(onSubmit)}
         className="w-full max-w-md px-4 py-6 bg-white shadow-md rounded-lg"
       >
+        <h2 className="text-2xl font-semibold mb-4">Update Plant</h2>
+        
         <input
-          {...register("name", {
-            required: "Plant name is required",
-          })}
+          {...register("name")}
           type="text"
-          placeholder={oldPlantData.name}
+          placeholder="Plant Name"
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.name && (
-          <div className="text-red-500">{errors.name.message}</div>
+          <div className="text-red-500 text-sm mb-2">{errors.name.message}</div>
         )}
+
         <input
-          {...register("type", {
-            required: "Plant type is required",
-          })}
+          {...register("species")}
           type="text"
-          placeholder={oldPlantData.type}
+          placeholder="Species"
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
-        {errors.type && (
-          <div className="text-red-500">{errors.type.message}</div>
-        )}
+
+        <select
+          {...register("care_level")}
+          className="mb-2 p-2 block w-full bg-gray-200 rounded border focus:border-teal-500"
+        >
+          <option value="">Select Care Level</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+
+        <input
+          {...register("light_requirements")}
+          type="text"
+          placeholder="Light Requirements"
+          className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+
+        <input
+          {...register("water_frequency")}
+          type="number"
+          placeholder="Water frequency (days)"
+          className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+
+        <input
+          {...register("location")}
+          type="text"
+          placeholder="Location"
+          className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+        />
+
+        <textarea
+          {...register("notes")}
+          placeholder="Notes"
+          className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
+          rows={3}
+        />
         <button
-          className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer"
+          className="w-full bg-gray-800 text-white p-2 rounded font-semibold hover:bg-gray-900 cursor-pointer disabled:opacity-50"
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting ? "Calling server..." : "Update"}
+          {isSubmitting ? "Updating..." : "Update Plant"}
         </button>
+        
         {errors.root && (
-          <div className="text-red-500">{errors.root.message}</div>
+          <div className="text-red-500 text-sm mt-2">{errors.root.message}</div>
         )}
       </form>
     </div>
@@ -96,3 +152,4 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
 };
 
 export default UpdatePlantForm;
+

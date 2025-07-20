@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { logoutUser } from "../api/user.ts";
 
 const Header: React.FC = () => {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
