@@ -1,82 +1,29 @@
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import StreamingResponse
 from typing import Optional, Dict, Any, List
-from app.api.v1.ai.services import OllamaService
+from app.api.v1.ai.services import GeminiService
 from app.api.v1.ai.ai_schemas import GenerationRequest, GenerationResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.api.v1.core.models import User, Exercise, UserProfile, ExerciseType
-from app.api.v1.core.schemas import ExerciseComplete
+from app.api.v1.core.models import User, Plant
+from app.api.v1.core.schemas import PlantResponse
 from app.db_setup import get_db
-from app.api.v1.ai.utils import validate_column_values_ai_generated, validate_column_values_ai_tailored
+from app.security import get_current_user
 import asyncio
 import json
 import re
+
 router = APIRouter(tags=["ai"], prefix="/ai")
 
-# Initialize the Ollama service
-ollama_service = OllamaService()
+# Initialize the Gemini service
+gemini_service = GeminiService()
 
-
-def extract_json_from_response(response_text: str) -> dict:
-    print(f"Attempting to extract JSON from: {response_text[:100]}...")  # Print first 100 chars
-    
-    # First try to find JSON in code blocks
-    json_pattern = r'```(?:json|JSON)?\s*([\s\S]*?)```'
-    matches = re.findall(json_pattern, response_text)
-    
-    if matches:
-        # Try each match until we find valid JSON
-        for match in matches:
-            try:
-                json_str = match.strip()
-                print(f"Trying to parse JSON: {json_str[:50]}...")  # First 50 chars
-                return json.loads(json_str)
-            except json.JSONDecodeError as e:
-                print(f"JSON parse error: {e}")
-                continue
-    
-    # If no JSON in code blocks, try to find JSON-like structure with braces
-    try:
-        # Look for content between braces
-        brace_pattern = r'\{[\s\S]*\}'
-        brace_matches = re.findall(brace_pattern, response_text)
-        
-        if brace_matches:
-            for brace_match in brace_matches:
-                try:
-                    return json.loads(brace_match)
-                except json.JSONDecodeError:
-                    continue
-    except Exception as e:
-        print(f"Error in brace matching: {e}")
-    
-    # If all else fails, try to parse the entire response
-    try:
-        return json.loads(response_text)
-    except json.JSONDecodeError:
-        print("Failed to parse JSON from any part of the response")
-        return None
-
-
-@router.get("/models")
-async def list_models():
-    """List available models in Ollama"""
-    try:
-        models = await ollama_service.list_models()
-        return {"models": models}
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Ollama service error: {str(e)}")
 
 @router.post("/generate", response_model=GenerationResponse)
 async def generate_text(request: GenerationRequest):
-    """Generate text using Ollama model"""
+    """Generate text using Gemini model"""
     try:
-        if request.stream:
-            return await stream_response(request)
-        
-        response = await ollama_service.generate(
-            model=request.model,
+        response = await gemini_service.generate(
             prompt=request.prompt,
             system=request.system,
             temperature=request.temperature,
@@ -85,215 +32,244 @@ async def generate_text(request: GenerationRequest):
         
         return GenerationResponse(
             text=response["message"]["content"],
-            model=request.model,
+            model="gemini-2.0-flash",
             total_duration=response.get("total_duration")
         )
     except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Ollama service error: {str(e)}")
+        raise HTTPException(status_code=503, detail=f"Gemini service error: {str(e)}")
 
-async def stream_response(request: GenerationRequest):
-    """Handle streaming responses"""
-    try:
-        stream = await ollama_service.generate(
-            model=request.model,
-            prompt=request.prompt,
-            system=request.system,
-            temperature=request.temperature,
-            max_tokens=request.max_tokens,
-            stream=True
-        )
-        
-        async def response_generator():
-            try:
-                for chunk in stream:
-                    if "message" in chunk and "content" in chunk["message"]:
-                        yield chunk["message"]["content"]
-            except Exception as e:
-                yield f"Error: {str(e)}"
-        
-        return StreamingResponse(
-            response_generator(),
-            media_type="text/plain"
-        )
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Streaming error: {str(e)}")
 
-@router.post("/ai_tailored_exercise/{user_id}/{exercise_id}", response_model=ExerciseComplete)
-async def ai_tailored_exercise(user_id: int, exercise_id: int, db: Session = Depends(get_db)):
-    """Generate adapted exercise using Ollama model"""
+@router.post("/plant-care-advice/{plant_id}")
+async def get_plant_care_advice(
+    plant_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get AI-generated care advice for a specific plant"""
     try:
-        user_profile = db.scalars(select(UserProfile).where(UserProfile.user_id == user_id)).first()
-        exercise = db.scalars(select(Exercise).where(Exercise.id == exercise_id)).first()
-        system_prompt = """Generate an adapted version of this workout exercise for the my preferences. The exercise should be adapted to the my needs and preferences but still be the same exercise and similar enought to the original exercise. 
-        You must output the changed exercise in this JSON format: 
-        ```json 
-            {'changed_instructions': 'the changed step by step instructions based on the on the original exercise and the users preferences and needs',
-             'reasoning': 'reasoning for the changes'} 
-        ```
-        """ 
-        prompt = f"""Here is some context for the exercise and the user to adapt the exercise to:
-        The orignal exercise title is: {exercise.title}
-        The original description of the exercise is: {exercise.description}
-        The types of exercises I like are: {user_profile.liked_exercise_types}
-        The types of exercises I dislike are: {user_profile.disliked_exercise_types}
-        My overall fitness level is: {user_profile.level}
-        My Notes and goals are: {user_profile.goals}
-        My limitations are: {user_profile.obstacles}
+        # Get the plant
+        plant = db.scalars(
+            select(Plant).where(
+                Plant.id == plant_id,
+                Plant.user_id == current_user.id
+            )
+        ).first()
+        
+        if not plant:
+            raise HTTPException(status_code=404, detail="Plant not found")
+        
+        # Create prompt for plant care advice
+        system_prompt = """You are a plant care expert. Provide specific, actionable advice for caring for plants based on their information. 
+        Focus on practical tips for watering, light, soil, and general care. Keep your advice concise and helpful."""
+        
+        prompt = f"""Please provide care advice for my plant with the following information:
+        
+        Plant Name: {plant.name}
+        Species: {plant.species or 'Unknown'}
+        Care Level: {plant.care_level or 'Unknown'}
+        Light Requirements: {plant.light_requirements or 'Unknown'}
+        Water Frequency: {plant.water_frequency or 'Unknown'} days
+        Current Location: {plant.location or 'Unknown'}
+        Last Watered: {plant.last_watered or 'Unknown'}
+        Notes: {plant.notes or 'No additional notes'}
+        
+        Please provide specific care advice including:
+        1. Watering schedule and tips
+        2. Light requirements and positioning
+        3. General health tips
+        4. Any specific concerns based on the plant information
         """
-
-
-        response = await ollama_service.generate(
-            model="deepseek-r1:7b",
+        
+        response = await gemini_service.generate(
             prompt=prompt,
             system=system_prompt,
             temperature=0.7,
-            max_tokens=1000,
-            stream=False
+            max_tokens=1000
         )
-
-        # Handle the response format
-        if hasattr(response, 'message') and hasattr(response.message, 'content'):
-            result_text = response.message.content
-        elif isinstance(response, dict) and "message" in response and "content" in response["message"]:
-            result_text = response["message"]["content"]
-        else:
-            print(f"Unexpected response format: {response}")
-            raise HTTPException(status_code=503, detail="Unexpected AI response format")
-
-        ai_tailored_exercise_response = extract_json_from_response(result_text)
-        print("Parsed JSON response:", ai_tailored_exercise_response)
-
-        if ai_tailored_exercise_response is None:
-            raise HTTPException(status_code=400, detail="Error parsing JSON in tailored exercise response")
         
-        try:
-            validated_exercise = validate_column_values_ai_tailored(ai_tailored_exercise_response)
-        except ValueError as e:
-            raise HTTPException(status_code=400, detail=str(e))
+        return {
+            "plant_id": plant_id,
+            "plant_name": plant.name,
+            "advice": response["message"]["content"]
+        }
         
-        adapted_exercise = Exercise(
-            title=f"{exercise.title} Tailored for you",
-            type=exercise.type,
-            body_part=exercise.body_part,
-            equipment=exercise.equipment,
-            level=exercise.level,
-            description=exercise.description,
-            main_muscle=exercise.main_muscle,
-            secondary_muscles=exercise.secondary_muscles,
-            baseline_reps=exercise.baseline_reps,
-            baseline_sets=exercise.baseline_sets,
-            baseline_weight=exercise.baseline_weight,
-            baseline_duration=exercise.baseline_duration,
-            baseline_distance=exercise.baseline_distance,
-            instructions=validated_exercise["changed_instructions"],
-            reasoning=validated_exercise["reasoning"],
-            source_id=2,
-            created_by_user_id=user_id,
-            based_on_exercise_id=exercise_id
-        )
-
-        db.add(adapted_exercise)
-        db.commit()
-        db.refresh(adapted_exercise)
-
-
-        return adapted_exercise
     except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Ollama service error: {str(e)}")  
+        raise HTTPException(status_code=503, detail=f"AI service error: {str(e)}")
 
-@router.post("/ai_generated_exercise/{user_id}", response_model=ExerciseComplete)
-async def ai_generated_exercise(user_id: int, db: Session = Depends(get_db)):
-    """Generate an entirely new exercise using Ollama model"""
+
+@router.post("/plant-identification")
+async def identify_plant(
+    plant_description: str,
+    current_user: User = Depends(get_current_user)
+):
+    """Identify plant species from description"""
     try:
-        user_profile = db.scalars(select(UserProfile).where(UserProfile.user_id == user_id)).first()
-        types = db.scalars(select(ExerciseType)).all()
-        system_prompt = """Generate a workout exercise based on my preferences. The exercise should be adapted to my needs and preferences. 
-        You must output the exercise in this JSON format: 
-        ```json 
-            {
-                'title': 'The title of the exercise',
-                'type' : 'The type of exercise, choose between the existing types which are: {types}'
-                'body_part': 'Which body part is the main subject of the exercise,only one'
-                'equipment': 'if this exercise requires any equipment, output it here, otherwise leave blank'
-                'level': 'what is the overall fitness level required for this exercise'
-                'description': 'A short description of the exercise, around 3 sentences'
-                'main_muscle': 'which muscle is used most'
-                'baseline_reps': 'amount of reps that makes sense for a beginner a single number (unless the exercise is cardio)'
-                'baseline_sets': 'amount of sets that makes sense for a beginner a single number (unless the exercise is cardio)'
-                'baseline_weight': 'amount of weight that makes sense for a beginner a single number (unless the exercise is cardio)'
-                'baseline_duration': 'amount of time that makes sense for a beginner a single number in seconds without any units (if the exercise is cardio)'
-                'baseline_distance': 'amount of distance that makes sense for a beginner a single number in meters without any units (if the exercise is cardio)'
-                'instructions': 'step by step instructions for the exercise'
-                'reasoning': 'reasoning for why this exercise was chosen for the user'
+        system_prompt = """You are a botanist and plant identification expert. 
+        Help identify plants based on descriptions. Provide the most likely species, 
+        care requirements, and any important information about the plant.
+        
+        Format your response as JSON with the following structure:
+        {
+            "likely_species": "Scientific and common names",
+            "confidence": "High/Medium/Low",
+            "care_level": "Easy/Medium/Hard",
+            "light_requirements": "Light requirements",
+            "water_frequency": "Watering frequency in days",
+            "additional_info": "Any additional care tips or information"
+        }
+        """
+        
+        prompt = f"""Please identify this plant based on the following description:
+        
+        {plant_description}
+        
+        Provide identification and care information in the specified JSON format."""
+        
+        response = await gemini_service.generate(
+            prompt=prompt,
+            system=system_prompt,
+            temperature=0.3,  # Lower temperature for more consistent formatting
+            max_tokens=800
+        )
+        
+        # Try to parse JSON response
+        try:
+            response_text = response["message"]["content"]
+            # Extract JSON from response if wrapped in code blocks
+            if "```json" in response_text:
+                json_start = response_text.find("```json") + 7
+                json_end = response_text.find("```", json_start)
+                json_text = response_text[json_start:json_end].strip()
+            else:
+                json_text = response_text
+                
+            plant_info = json.loads(json_text)
+            return plant_info
+            
+        except json.JSONDecodeError:
+            # If JSON parsing fails, return raw response
+            return {
+                "raw_response": response["message"]["content"],
+                "error": "Could not parse structured response"
             }
-        ```
-        """ 
-        prompt = f"""Here is some context for the exercise:
-        My fitness goals are: {user_profile.goals}
-        My limitations are: {user_profile.obstacles}
-        The types of exercises I like are: {user_profile.liked_exercise_types}
-        The types of exercises I dislike are: {user_profile.disliked_exercise_types}
-        My overall fitness level is: {user_profile.level}
-        My Notes and goals are: {user_profile.goals}
-        My limitations are: {user_profile.obstacles}
-        """
+            
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"AI service error: {str(e)}")
 
-        response = await ollama_service.generate(
-            model="deepseek-r1:7b",
+
+@router.post("/plant-health-check/{plant_id}")
+async def check_plant_health(
+    plant_id: int,
+    symptoms: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get AI diagnosis for plant health issues"""
+    try:
+        # Get the plant
+        plant = db.scalars(
+            select(Plant).where(
+                Plant.id == plant_id,
+                Plant.user_id == current_user.id
+            )
+        ).first()
+        
+        if not plant:
+            raise HTTPException(status_code=404, detail="Plant not found")
+        
+        system_prompt = """You are a plant health expert. Diagnose plant problems based on symptoms 
+        and provide treatment recommendations. Focus on common issues like pests, diseases, 
+        watering problems, and environmental stress."""
+        
+        prompt = f"""Please diagnose health issues for my plant based on these symptoms:
+        
+        Plant Information:
+        - Name: {plant.name}
+        - Species: {plant.species or 'Unknown'}
+        - Care Level: {plant.care_level or 'Unknown'}
+        - Light Requirements: {plant.light_requirements or 'Unknown'}
+        - Last Watered: {plant.last_watered or 'Unknown'}
+        - Location: {plant.location or 'Unknown'}
+        
+        Symptoms:
+        {symptoms}
+        
+        Please provide:
+        1. Likely diagnosis
+        2. Immediate treatment steps
+        3. Prevention advice
+        4. When to seek professional help (if serious)
+        """
+        
+        response = await gemini_service.generate(
             prompt=prompt,
             system=system_prompt,
-            temperature=0.7,
-            max_tokens=2000,
-            stream=False
+            temperature=0.5,
+            max_tokens=1000
         )
-
-        # Handle the response format
-        if hasattr(response, 'message') and hasattr(response.message, 'content'):
-            result_text = response.message.content
-        elif isinstance(response, dict) and "message" in response and "content" in response["message"]:
-            result_text = response["message"]["content"]
-        else:
-            print(f"Unexpected response format: {response}")
-            raise HTTPException(status_code=503, detail="Unexpected AI response format")
-
-        ai_generated_exercise_response = extract_json_from_response(result_text)
-        print(ai_generated_exercise_response)
-
-        if ai_generated_exercise_response is None:
-            raise HTTPException(status_code=400, detail="Error parsing JSON in tailored exercise response")
         
-        try:
-            validated_exercise = validate_column_values_ai_generated(ai_generated_exercise_response)
-        except ValueError as e:
-            raise HTTPException(status_code=400, detail=str(e))
-
+        return {
+            "plant_id": plant_id,
+            "plant_name": plant.name,
+            "symptoms": symptoms,
+            "diagnosis": response["message"]["content"]
+        }
         
-        generated_exercise = Exercise(
-            title=validated_exercise["title"],
-            type=validated_exercise["type"],
-            body_part=validated_exercise["body_part"],
-            equipment=validated_exercise["equipment"],
-            level=validated_exercise["level"],
-            description=validated_exercise["description"],
-            main_muscle=validated_exercise["main_muscle"],
-            secondary_muscles=validated_exercise["secondary_muscles"],
-            baseline_reps=validated_exercise["baseline_reps"],
-            baseline_sets=validated_exercise["baseline_sets"],
-            baseline_weight=validated_exercise["baseline_weight"],
-            baseline_duration=validated_exercise["baseline_duration"],
-            baseline_distance=validated_exercise["baseline_distance"],
-            instructions=validated_exercise["instructions"],
-            reasoning=validated_exercise["reasoning"],
-            source_id=3,
-            created_by_user_id=user_id,
-            based_on_exercise_id=None
-        )
-
-        db.add(generated_exercise)
-        db.commit()
-        db.refresh(generated_exercise)
-
-
-        return generated_exercise
     except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Ollama service error: {str(e)}")  
+        raise HTTPException(status_code=503, detail=f"AI service error: {str(e)}")
+
+
+@router.post("/watering-reminder/{plant_id}")
+async def get_watering_reminder(
+    plant_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get personalized watering reminder for a plant"""
+    try:
+        # Get the plant
+        plant = db.scalars(
+            select(Plant).where(
+                Plant.id == plant_id,
+                Plant.user_id == current_user.id
+            )
+        ).first()
+        
+        if not plant:
+            raise HTTPException(status_code=404, detail="Plant not found")
+        
+        system_prompt = """You are a plant care assistant. Provide personalized watering reminders 
+        and tips based on plant information and watering history. Be encouraging and helpful."""
+        
+        prompt = f"""Create a watering reminder for my plant:
+        
+        Plant: {plant.name}
+        Species: {plant.species or 'Unknown'}
+        Water Frequency: {plant.water_frequency or 'Unknown'} days
+        Last Watered: {plant.last_watered or 'Never recorded'}
+        Location: {plant.location or 'Unknown'}
+        Care Level: {plant.care_level or 'Unknown'}
+        Notes: {plant.notes or 'No notes'}
+        
+        Please provide:
+        1. Is watering needed now?
+        2. Specific watering tips for this plant
+        3. Signs to watch for
+        4. Next watering schedule
+        """
+        
+        response = await gemini_service.generate(
+            prompt=prompt,
+            system=system_prompt,
+            temperature=0.6,
+            max_tokens=600
+        )
+        
+        return {
+            "plant_id": plant_id,
+            "plant_name": plant.name,
+            "reminder": response["message"]["content"]
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=f"AI service error: {str(e)}")  

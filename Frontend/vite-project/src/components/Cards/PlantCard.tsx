@@ -19,6 +19,22 @@ interface PlantCardProps {
 }
 
 const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
+  // Convert PlantType (null) to UpdatePlantType (undefined) for compatibility
+  const handleUpdate = () => {
+    const updateData: UpdatePlantType = {
+      id: data.id,
+      name: data.name,
+      species: data.species ?? undefined,
+      care_level: data.care_level ?? undefined,
+      light_requirements: data.light_requirements ?? undefined,
+      water_frequency: data.water_frequency ?? undefined,
+      notes: data.notes ?? undefined,
+      location: data.location ?? undefined,
+      last_watered: data.last_watered ?? undefined,
+    };
+    onUpdate(updateData);
+  };
+
   return (
     <Card
       sx={{
@@ -31,21 +47,22 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
     >
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography gutterBottom sx={{ color: "text.secondary", fontSize: 14 }}>
-          {data.type}
+          {data.species || "Unknown species"}
         </Typography>
         <Typography variant="h5" component="div">
           {data.name}
         </Typography>
         <Typography variant="body2">
-          {`Plant data taken at: ${data.last_readings}:`}
+          Care Level: {data.care_level || "Not specified"}
           <br />
-          {`Temperature: ${data.temperature}°C`}
+          Light: {data.light_requirements || "Not specified"}
           <br />
-          {`Moisture Level: ${data.moisture_level}`}
+          Water Frequency: {data.water_frequency ? `Every ${data.water_frequency} days` : "Not specified"}
           <br />
-          {`Last Watered: ${data.last_watered}`}
+          Last Watered: {data.last_watered ? new Date(data.last_watered).toLocaleDateString() : "Never"}
+          <br />
+          Location: {data.location || "Not specified"}
         </Typography>
-        <AIResponseCard />
       </CardContent>
       <CardActions>
         <Box
@@ -55,10 +72,10 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
             width: "100%",
             px: 2,
           }}>
-          <Button size="small" color="primary" onClick={() => onUpdate(data)}>
+          <Button size="small" color="primary" onClick={handleUpdate}>
             Update Plant
           </Button>
-          <Button size="small" color="error" onClick={() => onDelete(data)}>
+          <Button size="small" color="error" onClick={() => onDelete({ id: data.id })}>
             Delete Plant
           </Button>
         </Box>

@@ -20,9 +20,7 @@
 
 typedef struct {
     float temp_sensor1[SENSOR_HISTORY_SIZE];
-    float temp_sensor2[SENSOR_HISTORY_SIZE];
     float humidity_sensor1[SENSOR_HISTORY_SIZE];
-    float humidity_sensor2[SENSOR_HISTORY_SIZE];
     uint16_t analog_readings[SENSOR_HISTORY_SIZE]; // Analog readings
     uint8_t index;
     bool initialized;
