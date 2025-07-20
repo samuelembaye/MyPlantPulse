@@ -20,7 +20,6 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
   const fetchUser = async () => {
-    /*
     try {
       // Check if we have a token stored
       const token = localStorage.getItem('token');
@@ -43,15 +42,6 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       setUser(null);
       setIsAuthenticated(false);
     }
-      */
-    // Simulate fetching user and update state
-    const mockUser = {
-      userID: "12345",
-      email: "asdf@asdf.asdf",
-      first_name: "John",
-      last_name: "Doe",
-    };
-    setUser(mockUser);
   };
 
   const logout = () => {

@@ -21,68 +21,18 @@ export const PlantDataProvider = ({
   const [plants, setPlants] = useState<PlantType[] | null>(null);
 
   const fetchPlants = async () => {
-    /*
-        if (!user) {
-            setPlants(null);
-            return;
-        }
+    if (!user) {
+      setPlants(null);
+      return;
+    }
 
-        try {
-            const response = await getAllPlants();
-            setPlants(response);
-        } catch (error) {
-            console.error("Failed to fetch plants:", error);
-            setPlants(null);
-        }
-        */
-    const mockPlants = [
-      {
-        id: "1",
-        name: "Aloe Vera",
-        type: "Succulent",
-        temperature: 22.5,
-        moisture_level: 35,
-        last_watered: "2025-07-10T08:30:00Z",
-        last_readings: "2025-07-14T16:45:00Z",
-      },
-      {
-        id: "2",
-        name: "Snake Plant",
-        type: "Evergreen",
-        temperature: 21.0,
-        moisture_level: 40,
-        last_watered: "2025-07-08T09:00:00Z",
-        last_readings: "2025-07-14T16:50:00Z",
-      },
-      {
-        id: "3",
-        name: "Peace Lily",
-        type: "Flowering",
-        temperature: 23.1,
-        moisture_level: 50,
-        last_watered: "2025-07-12T10:15:00Z",
-        last_readings: "2025-07-14T17:00:00Z",
-      },
-      {
-        id: "4",
-        name: "Spider Plant",
-        type: "Air-Purifying",
-        temperature: 20.7,
-        moisture_level: 45,
-        last_watered: "2025-07-09T07:45:00Z",
-        last_readings: "2025-07-14T16:40:00Z",
-      },
-      {
-        id: "5",
-        name: "Spider Plant",
-        type: "Air-Purifying",
-        temperature: 20.7,
-        moisture_level: 45,
-        last_watered: "2025-07-09T07:45:00Z",
-        last_readings: "2025-07-14T16:40:00Z",
-      },
-    ];
-    setPlants(mockPlants);
+    try {
+      const response = await getAllPlants();
+      setPlants(response);
+    } catch (error) {
+      console.error("Failed to fetch plants:", error);
+      setPlants(null);
+    }
   };
 
   useEffect(() => {

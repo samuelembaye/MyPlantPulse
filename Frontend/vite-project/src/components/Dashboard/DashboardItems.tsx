@@ -28,7 +28,9 @@ const DashboardItems = ({
         sorted.sort((a, b) => a.name.localeCompare(b.name));
         break;
       case "last watered":
-        sorted.sort((a, b) => a.last_watered.localeCompare(b.last_watered));
+        sorted.sort((a, b) =>
+          (a.last_watered ?? "").localeCompare(b.last_watered ?? "")
+        );
         break;
       default:
         break;

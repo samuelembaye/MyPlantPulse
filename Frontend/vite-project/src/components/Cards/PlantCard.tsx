@@ -64,6 +64,7 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
           Location: {data.location || "Not specified"}
         </Typography>
       </CardContent>
+      <AIResponseCard />
       <CardActions>
         <Box
           sx={{
