@@ -55,9 +55,9 @@ const LoginForm = () => {
     } catch (error) {
       console.error("Login failed:", error);
       setError("root", {
-        type: "manual",
+      type: "manual",
         message: error instanceof Error ? error.message : "Login failed. Please try again.",
-      });
+    });
     }
   };
 
