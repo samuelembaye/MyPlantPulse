@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   define: {
-    'import.meta.env.VITE_API_BASE_URL': JSON.stringify('http://localhost:8000/v1/api'),
+    'import.meta.env.VITE_API_BASE_URL': JSON.stringify('https://powerful-penguin-chief.ngrok-free.app/v1/api'),
   },
 })

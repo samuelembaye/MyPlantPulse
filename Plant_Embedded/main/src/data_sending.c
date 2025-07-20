@@ -1,0 +1,83 @@
+#include "data_sending.h"
+#include "esp_log.h"
+#include "esp_http_client.h"
+#include <string.h>
+
+static const char *TAG = "DataSender";
+static esp_http_client_handle_t client = NULL;
+static char tb_url[256] = "http://thingsboard.cloud/api/v1/66SWoZ5EI5tCcMdiGmM9/telemetry";
+
+void data_sender_cleanup(void) {
+    if (client) {
+        esp_http_client_cleanup(client);
+        client = NULL;
+        ESP_LOGI(TAG, "HTTP client cleaned up");
+    }
+}
+
+void data_sender_configure(const char* url, const char* token) {
+    data_sender_cleanup();
+    snprintf(tb_url, sizeof(tb_url), "%s/api/v1/%s/telemetry", url, token);
+    ESP_LOGI(TAG, "Configured for URL: %s", tb_url);
+}
+
+void data_sender_init(void) {
+    if (client) {
+        ESP_LOGW(TAG, "Data sender already initialized");
+        return;
+    }
+
+    esp_http_client_config_t config = {
+        .url = tb_url,
+        .method = HTTP_METHOD_POST,
+        .timeout_ms = 10000,
+        .disable_auto_redirect = false,
+        .max_redirection_count = 10,
+    };
+
+    client = esp_http_client_init(&config);
+    if (!client) {
+        ESP_LOGE(TAG, "Failed to initialize HTTP client");
+        return;
+    }
+
+    esp_http_client_set_header(client, "Content-Type", "application/json");
+    esp_http_client_set_header(client, "Connection", "keep-alive");
+    ESP_LOGI(TAG, "Data sender initialized");
+}
+
+static bool perform_http_request(const char* payload) {
+    if (!client) {
+        ESP_LOGE(TAG, "HTTP client not initialized");
+        return false;
+    }
+
+    esp_http_client_set_post_field(client, payload, strlen(payload));
+    esp_err_t err = esp_http_client_perform(client);
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "HTTP request failed: %s", esp_err_to_name(err));
+        return false;
+    }
+
+    int status = esp_http_client_get_status_code(client);
+    if (status != 200) {
+        ESP_LOGE(TAG, "HTTP Status: %d", status);
+        return false;
+    }
+    return true;
+}
+
+bool send_telemetry(float temperature) {
+    char payload[64];
+    snprintf(payload, sizeof(payload), "{\"temperature\":%.1f}", temperature);
+    return perform_http_request(payload);
+}
+
+bool send_multiple_telemetry(float temp, float humidity, int battery) {
+    char payload[128];
+    snprintf(payload, sizeof(payload), 
+            "{\"temp\":%.1f,\"hum\":%.1f,\"batt\":%d}", 
+            temp, humidity, battery);
+    return perform_http_request(payload);
+}
