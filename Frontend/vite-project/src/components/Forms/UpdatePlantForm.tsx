@@ -23,7 +23,12 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<FormFields>({ resolver: zodResolver(schema) });
+  } = useForm<FormFields>({ resolver: zodResolver(schema),
+    defaultValues: {
+      name: oldPlantData.name,
+      type: oldPlantData.type,
+    }
+   });
 
   const onSubmit: SubmitHandler<FormFields> = async (data) => {
     const updatedPlantData: UpdatePlantType = {
@@ -63,7 +68,7 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
             required: "Plant name is required",
           })}
           type="text"
-          placeholder={oldPlantData.name}
+          placeholder="Name"
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.name && (
@@ -74,7 +79,7 @@ const UpdatePlantForm = ({ oldPlantData, onSuccess }: UpdatePlantFormProps) => {
             required: "Plant type is required",
           })}
           type="text"
-          placeholder={oldPlantData.type}
+          placeholder="Type"
           className="mb-2 p-2 block w-full bg-gray-200 placeholder-gray-900 rounded border focus:border-teal-500"
         />
         {errors.type && (

@@ -24,6 +24,7 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<CustomJwtPayload | null>(null);
 
   const fetchUser = async () => {
+    /*
     try {
       const response = await getCurrentUser();
       setUser(response);
@@ -31,6 +32,15 @@ const AuthProvider = ({ children }: AuthProviderProps) => {
       console.error("Failed to fetch user:", error);
       setUser(null);
     }
+      */
+    // Simulate fetching user and update state
+    const mockUser = {
+      userID: "12345",
+      email: "asdf@asdf.asdf",
+      first_name: "John",
+      last_name: "Doe",
+    };
+    setUser(mockUser);
   };
 
   useEffect(() => {

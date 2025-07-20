@@ -3,12 +3,14 @@ import type {
   UpdatePlantType,
   DeletePlantType,
 } from "../../types/PlantTypes.ts";
+import AIResponseCard from "./AIResponseCard.tsx";
 
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import CardActions from "@mui/material/CardActions";
+import Box from "@mui/material/Box";
 
 interface PlantCardProps {
   data: PlantType;
@@ -25,12 +27,8 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
         flexDirection: "column",
         minWidth: 0,
         transition: "border-color 0.2s ease",
-        "&:hover": {
-          borderColor: "#94a3b8",
-        },
       }}
     >
-      {" "}
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography gutterBottom sx={{ color: "text.secondary", fontSize: 14 }}>
           {data.type}
@@ -47,14 +45,23 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
           <br />
           {`Last Watered: ${data.last_watered}`}
         </Typography>
+        <AIResponseCard />
       </CardContent>
       <CardActions>
-        <Button size="small" color="primary" onClick={() => onUpdate(data)}>
-          Update Plant
-        </Button>
-        <Button size="small" color="error" onClick={() => onDelete(data)}>
-          Delete Plant
-        </Button>
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            width: "100%",
+            px: 2,
+          }}>
+          <Button size="small" color="primary" onClick={() => onUpdate(data)}>
+            Update Plant
+          </Button>
+          <Button size="small" color="error" onClick={() => onDelete(data)}>
+            Delete Plant
+          </Button>
+        </Box>
       </CardActions>
     </Card>
   );
