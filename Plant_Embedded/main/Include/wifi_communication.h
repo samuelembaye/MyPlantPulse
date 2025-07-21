@@ -7,8 +7,8 @@
 
 
 // Configuration - MUST MODIFY THESE!
-#define ANTENNA_GPIO 16       // Verify with your board schematic
-#define USE_EXT_ANT  1        // 1=External, 0=Onboard
+// #define ANTENNA_GPIO 16       // Verify with your board schematic
+// #define USE_EXT_ANT  1        // 1=External, 0=Onboard
 // #define TARGET_SSID  "Sam"  // Your network name
 #define TARGET_SSID  "plant"  // Your network name
 #define TARGET_PASS  "123456qwert" // Your password
