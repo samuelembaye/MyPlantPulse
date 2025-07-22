@@ -81,3 +81,4 @@ bool send_multiple_telemetry(float temp, float humidity, int battery) {
             temp, humidity, battery);
     return perform_http_request(payload);
 }
+

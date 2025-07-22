@@ -18,16 +18,6 @@ const char* auth_mode_str(wifi_auth_mode_t auth) {
     }
 }
 
-void init_antenna() {
-    #if defined(ANTENNA_GPIO)
-    gpio_reset_pin(ANTENNA_GPIO);
-    gpio_set_direction(ANTENNA_GPIO, GPIO_MODE_OUTPUT);
-    gpio_set_level(ANTENNA_GPIO, USE_EXT_ANT);
-    ESP_LOGI(TAG, "Antenna: %s", USE_EXT_ANT ? "External" : "Onboard");
-    #else
-    ESP_LOGW(TAG, "No antenna GPIO defined");
-    #endif
-}
 
 void scan_networks() {
     wifi_scan_config_t scan_conf = {
@@ -107,4 +97,39 @@ void wifi_init() {
 bool wifi_is_connected(void) {
     wifi_ap_record_t ap_info;
     return (esp_wifi_sta_get_ap_info(&ap_info) == ESP_OK);
+}
+
+bool wait_for_network() {
+    esp_netif_t *netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    if (!netif) return false;
+
+    // Wait for IP assignment
+    for (int i = 0; i < 60; i++) { // 60s timeout (60000ms * 60)
+        esp_netif_ip_info_t ip_info;
+        if (esp_netif_get_ip_info(netif, &ip_info) == ESP_OK && ip_info.ip.addr != 0) {
+            ESP_LOGI(TAG, "Got IP: " IPSTR, IP2STR(&ip_info.ip));
+            
+            // >>> ADD THIS PING TEST HERE <<<
+            ESP_LOGI(TAG, "Testing internet connectivity...");
+            if (system("ping -c 2 8.8.8.8") == 0) {
+                ESP_LOGI(TAG, "Internet connection working!");
+                return true;
+            } else {
+                ESP_LOGW(TAG, "No internet access despite having IP");
+            }
+               ESP_LOGI(TAG, "Testing internet connectivity...");
+            if (system("ping -c 2 8.8.8.8") == 0) {
+                ESP_LOGI(TAG, "Internet connection working!");
+                return true;
+            } else {
+                ESP_LOGW(TAG, "No internet access despite having IP");
+            }
+            // >>> END OF ADDED CODE <<<
+            
+            return true;
+        }
+        vTaskDelay(pdMS_TO_TICKS(60000));
+    }
+    ESP_LOGE(TAG, "Network timeout");
+    return false;
 }

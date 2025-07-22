@@ -1,3 +1,41 @@
+// #include "sdkconfig.h" 
+// #include "sensor_init.h"
+// #include "sensor_reader.h"
+// #include "I2C_driver.h"
+// #include "spi_driver.h"
+// #include "freertos/task.h"
+// #include "esp_log.h"          // For ESP_LOGE and other logging functions
+// #include "esp_mac.h"          // For ESP-IDF 5.0+ compatibility
+// // #include "sdkconfig.h"        // For CONFIG_* definitions
+
+// void app_main(void) {
+//     spi_device_handle_t spi_handle;
+    
+
+    
+//     if (!init_all_sensors(&spi_handle)) {
+//         ESP_LOGE("MAIN", "Sensor initialization failed");
+//         while(1) { vTaskDelay(1000); }
+//     }
+
+//     start_sensor_reading(spi_handle);
+
+//     while (1) {
+//         sensor_history_t history;
+//         if (get_sensor_history(&history)) {
+//             ESP_LOGI("MAIN", "Latest Readings:");
+//             ESP_LOGI("MAIN", "I2C Temp: %.2f°C, Humidity: %.2f%%", 
+//                     history.temp_sensor1[SENSOR_HISTORY_SIZE-1], 
+//                     history.humidity_sensor1[SENSOR_HISTORY_SIZE-1]);
+//             ESP_LOGI("MAIN", "SPI Temp: %.2f°C, Humidity: %.2f%%", 
+//                     history.temp_sensor2[SENSOR_HISTORY_SIZE-1], 
+//                     history.humidity_sensor2[SENSOR_HISTORY_SIZE-1]);
+//             ESP_LOGI("MAIN", "analog soil moist: %.2hu,", history.analog_readings[SENSOR_HISTORY_SIZE-1]  );
+//         }
+//         vTaskDelay(pdMS_TO_TICKS(5000));
+//     }
+// }
+
 #include "wifi_communication.h"
 #include "data_sending.h"
 #include "nvs_flash.h"
@@ -9,40 +47,7 @@
 
 static const char *TAG = "Main";
 
-static bool wait_for_network() {
-    esp_netif_t *netif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
-    if (!netif) return false;
 
-    // Wait for IP assignment
-    for (int i = 0; i < 60; i++) { // 60s timeout (60000ms * 60)
-        esp_netif_ip_info_t ip_info;
-        if (esp_netif_get_ip_info(netif, &ip_info) == ESP_OK && ip_info.ip.addr != 0) {
-            ESP_LOGI(TAG, "Got IP: " IPSTR, IP2STR(&ip_info.ip));
-            
-            // >>> ADD THIS PING TEST HERE <<<
-            ESP_LOGI(TAG, "Testing internet connectivity...");
-            if (system("ping -c 2 8.8.8.8") == 0) {
-                ESP_LOGI(TAG, "Internet connection working!");
-                return true;
-            } else {
-                ESP_LOGW(TAG, "No internet access despite having IP");
-            }
-               ESP_LOGI(TAG, "Testing internet connectivity...");
-            if (system("ping -c 2 8.8.8.8") == 0) {
-                ESP_LOGI(TAG, "Internet connection working!");
-                return true;
-            } else {
-                ESP_LOGW(TAG, "No internet access despite having IP");
-            }
-            // >>> END OF ADDED CODE <<<
-            
-            return true;
-        }
-        vTaskDelay(pdMS_TO_TICKS(60000));
-    }
-    ESP_LOGE(TAG, "Network timeout");
-    return false;
-}
 
 
 void app_main() {
@@ -50,7 +55,6 @@ void app_main() {
     ESP_ERROR_CHECK(nvs_flash_init());
 
     // 2. WiFi Setup
-    init_antenna();
     wifi_init();
     scan_networks();
     connect_to_network();
