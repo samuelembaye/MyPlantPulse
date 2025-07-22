@@ -3,7 +3,9 @@ import type {
   UpdatePlantType,
   DeletePlantType,
 } from "../../types/PlantTypes.ts";
+import { useEffect, useState } from "react";
 import AIResponseCard from "./AIResponseCard.tsx";
+import WaterLevelCard from "./WaterLevelCard.tsx";
 
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -19,7 +21,8 @@ interface PlantCardProps {
 }
 
 const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
-  // Convert PlantType (null) to UpdatePlantType (undefined) for compatibility
+  const [waterLevel, setWaterLevel] = useState<number | null>(null);
+
   const handleUpdate = () => {
     const updateData: UpdatePlantType = {
       id: data.id,
@@ -34,6 +37,10 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
     };
     onUpdate(updateData);
   };
+
+  useEffect(() => {
+    // Fix water level parsing
+  }, [data]);
 
   return (
     <Card
@@ -57,14 +64,21 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
           <br />
           Light: {data.light_requirements || "Not specified"}
           <br />
-          Water Frequency: {data.water_frequency ? `Every ${data.water_frequency} days` : "Not specified"}
+          Water Frequency:{" "}
+          {data.water_frequency
+            ? `Every ${data.water_frequency} days`
+            : "Not specified"}
           <br />
-          Last Watered: {data.last_watered ? new Date(data.last_watered).toLocaleDateString() : "Never"}
+          Last Watered:{" "}
+          {data.last_watered
+            ? new Date(data.last_watered).toLocaleDateString()
+            : "Never"}
           <br />
           Location: {data.location || "Not specified"}
         </Typography>
       </CardContent>
       <AIResponseCard />
+      {waterLevel !== null ? <WaterLevelCard level={waterLevel} /> : <></>}
       <CardActions>
         <Box
           sx={{
@@ -72,11 +86,16 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
             justifyContent: "space-between",
             width: "100%",
             px: 2,
-          }}>
+          }}
+        >
           <Button size="small" color="primary" onClick={handleUpdate}>
             Update Plant
           </Button>
-          <Button size="small" color="error" onClick={() => onDelete({ id: data.id })}>
+          <Button
+            size="small"
+            color="error"
+            onClick={() => onDelete({ id: data.id })}
+          >
             Delete Plant
           </Button>
         </Box>

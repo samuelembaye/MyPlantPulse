@@ -59,8 +59,7 @@ const DashboardItems = ({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-6 p-4">
             {sortedPlants.map((item) => (
-              <div
-                key={item.id}              >
+              <div key={item.id}>
                 <PlantCard
                   key={item.id}
                   data={item}
