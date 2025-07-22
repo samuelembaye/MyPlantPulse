@@ -1,11 +1,11 @@
 idf_component_register(
     SRCS 
         "main.c"
-        # "src/analog_driver.c"
-        # "src/spi_driver.c"
-        # "src/I2C_driver.c"
-        # "src/sensor_init.c"
-        # "src/sensor_reader.c"
+        "src/analog_driver.c"
+        "src/spi_driver.c"
+        "src/I2C_driver.c"
+        "src/sensor_init.c"
+        "src/sensor_reader.c"
         "src/wifi_communication.c"
         "src/data_sending.c"
        
@@ -14,7 +14,7 @@ idf_component_register(
     REQUIRES 
         driver         # This replaces both spi_master and i2cdev
         freertos
-        # esp_adc 
+        esp_adc 
         esp_netif 
         esp_event 
         lwip 

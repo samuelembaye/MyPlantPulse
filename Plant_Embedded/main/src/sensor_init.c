@@ -8,6 +8,39 @@
 #include "freertos/task.h"
 
 static const char *TAG = "SENSOR_INIT";
+void wifi_http_init() {
+   
+    // 1. Storage Initialization
+    ESP_ERROR_CHECK(nvs_flash_init());
+
+    // 2. WiFi Setup
+    wifi_init();
+    scan_networks();
+    connect_to_network();
+    // 4. Data Sender Initialization
+    while (true) {
+        
+        if (wifi_is_connected()) {
+            ESP_LOGI(TAG, "WiFi is connected, initializing data sender...");
+            data_sender_init();            
+            ESP_LOGI(TAG, " initializing data sender wating...");
+            vTaskDelay(pdMS_TO_TICKS(1000));
+            break;
+        }
+
+        else {
+            ESP_LOGW(TAG, "WiFi not connected, waiting...");
+            vTaskDelay(pdMS_TO_TICKS(1000));
+        }
+    }
+
+    // 3. Critical Network Wait (VERIFIED)
+    if (!wait_for_network()) {
+        ESP_LOGE(TAG, "Aborting - network failed");
+        return; // Stop if network never comes up
+    }
+
+}
 
 bool init_all_sensors(spi_device_handle_t *spi_handle) {
     // Initialize Analog
@@ -48,6 +81,9 @@ bool init_all_sensors(spi_device_handle_t *spi_handle) {
         return false;
     }
 
+    // Initialize WiFi and HTTP
+    wifi_http_init();
+    
     ESP_LOGI(TAG, "All sensors initialized successfully");
     return true;
 }
