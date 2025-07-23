@@ -14,16 +14,51 @@ import Button from "@mui/material/Button";
 import CardActions from "@mui/material/CardActions";
 import Box from "@mui/material/Box";
 
-interface PlantCardProps {
-  data: PlantType;
-  onUpdate: (data: UpdatePlantType) => void;
-  onDelete: (data: DeletePlantType) => void;
-}
+type PlantCardProps =
+  | {
+      data: PlantType;
+      showActions: true;
+      onUpdate: (data: UpdatePlantType) => void;
+      onWaterPlant: (data: PlantType) => void;
+      onDelete: (data: DeletePlantType) => void;
+    }
+  | {
+      data: PlantType;
+      showActions?: false | undefined;
+      onUpdate?: never;
+      onWaterPlant?: never;
+      onDelete?: never;
+    };
 
-const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
+const PlantCard = ({
+  data,
+  showActions,
+  onUpdate,
+  onWaterPlant,
+  onDelete,
+}: PlantCardProps) => {
   const [waterLevel, setWaterLevel] = useState<number | null>(null);
+  const [AIResponse, setAIResponse] = useState<string | null>(null);
+  const [loadingAI, setLoadingAI] = useState(false);
+  const [AIError, setAIError] = useState<string | null>(null);
+
+  const handleAICalled = async () => {
+    setLoadingAI(true);
+    setAIError(null);
+
+    try {
+      const response = "Your plant is fine for 2-3 more days.";
+      setAIResponse(response);
+    } catch (err) {
+      console.error("AI request failed:", err);
+      setAIError("Failed to get AI feedback.");
+    } finally {
+      setLoadingAI(false);
+    }
+  };
 
   const handleUpdate = () => {
+    if (!onUpdate) return;
     const updateData: UpdatePlantType = {
       id: data.id,
       name: data.name,
@@ -77,29 +112,54 @@ const PlantCard = ({ data, onUpdate, onDelete }: PlantCardProps) => {
           Location: {data.location || "Not specified"}
         </Typography>
       </CardContent>
-      <AIResponseCard />
-      {waterLevel !== null ? <WaterLevelCard level={waterLevel} /> : <></>}
-      <CardActions>
-        <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            width: "100%",
-            px: 2,
-          }}
-        >
-          <Button size="small" color="primary" onClick={handleUpdate}>
-            Update Plant
-          </Button>
+      <Box sx={{ px: 2, pb: 1 }}>
+        {AIResponse ? (
+          <AIResponseCard data={AIResponse} />
+        ) : (
           <Button
             size="small"
-            color="error"
-            onClick={() => onDelete({ id: data.id })}
+            variant="contained"
+            onClick={handleAICalled}
+            disabled={loadingAI}
           >
-            Delete Plant
+            {loadingAI ? "Loading..." : "Get AI Feedback"}
           </Button>
-        </Box>
-      </CardActions>
+        )}
+        {AIError && (
+          <Typography color="error" variant="body2" sx={{ mt: 1 }}>
+            {AIError}
+          </Typography>
+        )}
+      </Box>
+
+      {waterLevel !== null ? <WaterLevelCard level={waterLevel} /> : <></>}
+      {showActions && (
+        <CardActions>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 2,
+              width: "100%",
+              px: 2,
+            }}
+          >
+            <Button size="small" color="primary" onClick={handleUpdate}>
+              Update Plant
+            </Button>
+            <Button size="small" color="secondary" onClick={() => onWaterPlant(data)}>
+              Water Plant
+            </Button>
+            <Button
+              size="small"
+              color="error"
+              onClick={() => onDelete({ id: data.id })}
+            >
+              Delete Plant
+            </Button>
+          </Box>
+        </CardActions>
+      )}
     </Card>
   );
 };

@@ -1,7 +1,11 @@
 import { useState } from "react";
 
-const AIResponseCard = () => {
-  const [result, setResult] = useState<string | null>(null);
+type AIResponseCardProps = {
+  data?: string | null;
+}
+
+const AIResponseCard = ( { data }: AIResponseCardProps) => {
+  const [result, setResult] = useState<string | null>(data ?? null);
   const [AIResponse, setAIResponse] = useState<string | null>(null);
 
   return (
