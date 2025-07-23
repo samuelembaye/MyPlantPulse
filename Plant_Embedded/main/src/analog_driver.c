@@ -1,7 +1,7 @@
 #include "analog_driver.h"
+#include "esp_mac.h"          // For ESP-IDF 5.0+ compatibility
 #include "esp_adc/adc_oneshot.h"
 #include "esp_log.h"
-#include "esp_mac.h"          // For ESP-IDF 5.0+ compatibility
 
 #define MAX_CHANNELS 8
 
