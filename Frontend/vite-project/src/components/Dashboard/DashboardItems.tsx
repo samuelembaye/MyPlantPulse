@@ -3,17 +3,20 @@ import { useState, useMemo } from "react";
 
 import PlantCard from "../Cards/PlantCard";
 import type {
+  PlantType,
   UpdatePlantType,
   DeletePlantType,
 } from "../../types/PlantTypes.ts";
 
 type DashboardItemsProps = {
   onUpdatePlant: (plantData: UpdatePlantType) => void;
+  onWaterPlant: (plantData: PlantType) => void;
   onDeletePlant: (plantData: DeletePlantType) => void;
 };
 
 const DashboardItems = ({
   onUpdatePlant,
+  onWaterPlant,
   onDeletePlant,
 }: DashboardItemsProps) => {
   const { plants } = usePlantData();
@@ -59,12 +62,13 @@ const DashboardItems = ({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-6 p-4">
             {sortedPlants.map((item) => (
-              <div
-                key={item.id}              >
+              <div key={item.id}>
                 <PlantCard
                   key={item.id}
                   data={item}
+                  showActions={true}
                   onUpdate={onUpdatePlant}
+                  onWaterPlant={onWaterPlant}
                   onDelete={onDeletePlant}
                 />
               </div>

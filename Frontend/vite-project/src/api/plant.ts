@@ -42,7 +42,7 @@ export const deletePlant = async (data: DeletePlantType) => {
   }
 };
 
-export const waterPlant = async (plantId: string, wateredAt?: Date) => {
+export const waterPlant = async (plantId: string, wateredAt?: Date): Promise<PlantType> => {
   try {
     const response = await api.post(`/plants/${plantId}/water`, {
       watered_at: wateredAt || new Date()

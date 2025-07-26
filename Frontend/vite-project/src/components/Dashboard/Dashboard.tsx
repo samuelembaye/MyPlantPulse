@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type {
+  PlantType,
   UpdatePlantType,
   DeletePlantType,
 } from "../../types/PlantTypes.ts";
@@ -10,6 +11,7 @@ import { usePlantData } from "../../context/PlantDataContext.tsx";
 import AddPlantForm from "../Forms/AddPlantForm.tsx";
 import UpdatePlantForm from "../Forms/UpdatePlantForm.tsx";
 import DashboardItems from "./DashboardItems.tsx";
+import PlantController from "./PlantController.tsx";
 
 const Dashboard: React.FC = () => {
   const { user } = useAuth();
@@ -18,9 +20,15 @@ const Dashboard: React.FC = () => {
     null
   );
 
-  const [view, setView] = useState<"default" | "add plant" | "update plant">(
-    "default"
-  );
+  const [view, setView] = useState<
+    "default" | "water plant" | "add plant" | "update plant"
+  >("default");
+  const [selectedPlant, setSelectedPlant] = useState<PlantType | null>(null);
+
+  const handleReturnToDashboard = () => {
+    setView("default");
+    setSelectedPlant(null);
+  };
 
   const handleAddPlant = () => {
     setView("add plant");
@@ -29,6 +37,11 @@ const Dashboard: React.FC = () => {
   const handleUpdatePlant = (plantData: UpdatePlantType) => {
     setOldPlantData(plantData);
     setView("update plant");
+  };
+
+  const handleWaterPlant = (data: PlantType) => {
+    setSelectedPlant(data);
+    setView("water plant");
   };
 
   const handleDeletePlant = async (plantData: DeletePlantType) => {
@@ -63,6 +76,7 @@ const Dashboard: React.FC = () => {
             <div>
               <DashboardItems
                 onUpdatePlant={handleUpdatePlant}
+                onWaterPlant={handleWaterPlant}
                 onDeletePlant={handleDeletePlant}
               />
             </div>
@@ -75,7 +89,12 @@ const Dashboard: React.FC = () => {
             </button>
           </>
         )}
-
+        {view === "water plant" && selectedPlant && (
+          <PlantController
+            data={selectedPlant}
+            returnToDashboard={handleReturnToDashboard}
+          />
+        )}
         {view === "add plant" && (
           <AddPlantForm
             onSuccess={async () => {
