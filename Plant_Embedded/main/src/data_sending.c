@@ -2,6 +2,8 @@
 #include "esp_log.h"
 #include "esp_http_client.h"
 #include <string.h>
+#include "cJSON.h"
+#include <math.h>
 
 static const char *TAG = "DataSender";
 static esp_http_client_handle_t client = NULL;
@@ -82,3 +84,46 @@ bool send_multiple_telemetry(float temp, float humidity, int battery) {
     return perform_http_request(payload);
 }
 
+bool data_send_plant_system(plant_system_t *system) {
+    if (!system || system->num_plants == 0) {
+        ESP_LOGE(TAG, "Invalid system data");
+        return false;
+    }
+
+    // Extract soil moisture values from plants
+    float soil_moistures[MAX_PLANTS];
+    for (size_t i = 0; i < system->num_plants; i++) {
+        soil_moistures[i] = system->plants[i].current_moisture;
+    }
+
+    cJSON *root = cJSON_CreateObject();
+    if (!root) return false;
+    
+    // Add system information
+    cJSON_AddNumberToObject(root, "num_plants", system->num_plants);
+    
+    // Add sensor data
+    if (!isnan(system->temp1)) cJSON_AddNumberToObject(root, "temp1", system->temp1);
+    if (!isnan(system->temp2)) cJSON_AddNumberToObject(root, "temp2", system->temp2);
+    if (!isnan(system->hum1)) cJSON_AddNumberToObject(root, "hum1", system->hum1);
+    if (!isnan(system->hum2)) cJSON_AddNumberToObject(root, "hum2", system->hum2);
+    
+    // Add plant moisture data
+    cJSON *moistures = cJSON_CreateArray();
+    for (size_t i = 0; i < system->num_plants; i++) {
+        if (isnan(soil_moistures[i])) continue;
+        
+        cJSON *plant = cJSON_CreateObject();
+        cJSON_AddNumberToObject(plant, "plant_id", i+1);
+        cJSON_AddNumberToObject(plant, "moisture", soil_moistures[i]);
+        cJSON_AddItemToArray(moistures, plant);
+    }
+    cJSON_AddItemToObject(root, "soil_moistures", moistures);
+    
+    char *payload = cJSON_PrintUnformatted(root);
+    bool result = perform_http_request(payload);
+    
+    cJSON_free(payload);
+    cJSON_Delete(root);
+    return result;
+}

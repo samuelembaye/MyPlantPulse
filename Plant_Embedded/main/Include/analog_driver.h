@@ -19,9 +19,9 @@
 #define  RAW_MAX  3296
 #define  RAW_MIN  1104
 
-esp_err_t analog_driver_init(void);
-esp_err_t analog_driver_init_channel(adc_channel_t channel);
-esp_err_t analog_driver_read(adc_channel_t channel, uint16_t *value);
+esp_err_t soil_moist_driver_init(void);
+esp_err_t soil_moist_driver_init_channel(adc_channel_t channel);
+esp_err_t soil_moist_driver_read(adc_channel_t channel, float *value);
 float moisture_raw_to_percent(uint16_t raw);
 
 #endif // ANALOG_DRIVER_H

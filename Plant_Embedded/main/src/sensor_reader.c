@@ -23,13 +23,13 @@ static bool read_i2c_sensor(float *temp, float *humidity) {
     uint8_t raw[3];
     bool success = false;
 
-    if (i2c_request_and_read(I2C_NUM_0, I2C_DEFAULT_ADDR, I2C_TEMP_CMD, raw, 3, 50) == ESP_OK) {
+    if (i2c_request_and_read(I2C_PORT, I2C_DEFAULT_ADDR, I2C_TEMP_CMD, raw, 3, 50) == ESP_OK) {
         uint16_t val = ((uint16_t)raw[0] << 8) | (raw[1] & 0xFC);
         *temp = -46.85 + (175.72 * val / 65536.0);
         success = true;
     }
 
-    if (i2c_request_and_read(I2C_NUM_0, I2C_DEFAULT_ADDR, I2C_HUMID_CMD, raw, 3, 50) == ESP_OK) {
+    if (i2c_request_and_read(I2C_PORT, I2C_DEFAULT_ADDR, I2C_HUMID_CMD, raw, 3, 50) == ESP_OK) {
         uint16_t val = ((uint16_t)raw[0] << 8) | (raw[1] & 0xFC);
         *humidity = -6.0 + (125.0 * val / 65536.0);
         success = true;
@@ -41,7 +41,7 @@ static bool read_i2c_sensor(float *temp, float *humidity) {
 static void sensor_reading_task(void *arg) {
     spi_device_handle_t spi_handle = *(spi_device_handle_t *)arg;
     float temp1, hum1, temp2, hum2;
-    uint16_t analog_value;
+    float soil_moist_level;
     bme680_calib_data calib;
 
     if (!bme680_read_calibration_data(spi_handle, &calib)) {
@@ -67,8 +67,8 @@ static void sensor_reading_task(void *arg) {
         }
 
         // Read analog sensor
-        if (analog_driver_read(DEFAULT_ANALOG_CHANNEL, &analog_value) == ESP_OK) {
-            update_history_uint16(sensor_history.analog_readings, moisture_raw_to_percent(analog_value));
+        if (soil_moist_driver_read(DEFAULT_ANALOG_CHANNEL, &soil_moist_level) == ESP_OK) {
+            update_history_float(sensor_history.soil_moist, soil_moist_level);
         }
 
         sensor_history.index = (sensor_history.index + 1) % SENSOR_HISTORY_SIZE;

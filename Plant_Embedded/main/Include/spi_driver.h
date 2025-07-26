@@ -90,12 +90,18 @@
 
 // SPI Host Device Types
 
-// SPI Configuration
+// // SPI Configuration
+// #define PRIMARY_SPI_HOST     SPI2_HOST
+// #define PRIMARY_MOSI_GPIO    4  // BME680 SDI (Serial Data In)
+// #define PRIMARY_MISO_GPIO    5  // BME680 SDO (Serial Data Out)
+// #define PRIMARY_SCLK_GPIO    6  // BME680 SCK (Serial Clock)
+// #define PRIMARY_CS_GPIO      8  // BME680 CS (Chip Select)
+
 #define PRIMARY_SPI_HOST     SPI2_HOST
-#define PRIMARY_MOSI_GPIO    4  // BME680 SDI (Serial Data In)
-#define PRIMARY_MISO_GPIO    5  // BME680 SDO (Serial Data Out)
-#define PRIMARY_SCLK_GPIO    6  // BME680 SCK (Serial Clock)
-#define PRIMARY_CS_GPIO      8  // BME680 CS (Chip Select)
+#define PRIMARY_MOSI_GPIO    18
+#define PRIMARY_MISO_GPIO    19
+#define PRIMARY_SCLK_GPIO    20
+#define PRIMARY_CS_GPIO      23  // Using GPIO23 (conflict-free)
 
 #define SPI_CLOCK_SPEED_HZ   1000000  // 1MHz
 #define SPI_MODE             0

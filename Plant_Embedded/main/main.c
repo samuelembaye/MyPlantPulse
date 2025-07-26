@@ -6,6 +6,7 @@
 #include "analog_driver.h"
 #include "wifi_communication.h"
 #include "data_sending.h"
+#include "plant_system.h"
 
 #include "nvs_flash.h"
 #include "freertos/FreeRTOS.h"
@@ -19,56 +20,42 @@
 static const char *TAG = "Main";
 void app_main(void) {
     spi_device_handle_t spi_handle;
-    
+    plant_system_t system;
+    plant_system_init(&system, PUMP_GPIO);
 
-    
     if (!init_all_sensors(&spi_handle)) {
         ESP_LOGE("MAIN", "Sensor initialization failed");
         while(1) { vTaskDelay(1000); }
     }
 
-    start_sensor_reading(spi_handle);
+    // start_sensor_reading(spi_handle);
 
-    float temp = 25.0f;  // Simulated temperature
-    float humidity = 50.0f; // Simulated humidity
-    int battery = 100; // Simulated battery level
-    // A. Send Data (with dual verification)
+    plant_system_add_plant(&system, 1, ADC_CHANNEL_4, 2, 30.0f, 2000);
+    plant_system_add_plant(&system, 2, ADC_CHANNEL_5, 11, 40.0f, 2000); 
+    plant_system_add_plant(&system, 3, ADC_CHANNEL_6, 10, 50.0f, 2000);
+
 
     // 5. Main Loop (TESTED)
     TickType_t last_wake = xTaskGetTickCount();
     while (1) {
-        sensor_history_t history;
-        if (get_sensor_history(&history)) {
-            ESP_LOGI("MAIN", "Latest Readings:");
-            ESP_LOGI("MAIN", "I2C Temp: %.2f°C, Humidity: %.2f%%", 
-                    history.temp_sensor1[SENSOR_HISTORY_SIZE-1], 
-                    history.humidity_sensor1[SENSOR_HISTORY_SIZE-1]);
-            // ESP_LOGI("MAIN", "SPI Temp: %.2f°C, Humidity: %.2f%%", 
-            //         history.temp_sensor2[SENSOR_HISTORY_SIZE-1], 
-            //         history.humidity_sensor2[SENSOR_HISTORY_SIZE-1]);
-            ESP_LOGI("MAIN", "analog soil moist: %.2hu,", history.analog_readings[SENSOR_HISTORY_SIZE-1]  );
-        }
-
+        
+        read_all_soil_moisture(&system);
+        read_environment_sensors(&system, I2C_NUM_0, spi_handle);
         // vTaskDelay(pdMS_TO_TICKS(5000));
 
-        temp = history.temp_sensor1[SENSOR_HISTORY_SIZE-1]; // Simulate temperature change
-        humidity = history.humidity_sensor1[SENSOR_HISTORY_SIZE-1]; // Simulate humidity change
-        ESP_LOGI(TAG, "Data sent: Temp=%.1f, Humidity=%.1f", temp, humidity);
         if (wifi_is_connected() && esp_netif_is_netif_up(esp_netif_get_handle_from_ifkey("WIFI_STA_DEF"))) {
-            // Your 45°C temperature payload
-            // if (!send_telemetry(45.0f)) {
-            //     ESP_LOGW(TAG, "Failed to send telemetry");
-            // }
-            if (send_multiple_telemetry(temp, humidity, battery)) {
-                ESP_LOGI(TAG, "Multiple telemetry data sent successfully");
+            ESP_LOGI(TAG, "Network is up, sending data...");
+             //  payload
+            if(data_send_plant_system(&system)) {
+                ESP_LOGI(TAG, "Data sent successfully");
             } else {
-                ESP_LOGW(TAG, "Failed to send multiple telemetry");     
-                // ESP_LOGI(TAG, "WiFi is connected, initializing data sender...");
-                // data_sender_init(); 
-
+                ESP_LOGE(TAG, "Failed to send data");
             }
+        } else {
+            ESP_LOGW(TAG, "Network not ready, skipping data send");
+        
         }
-
+           
         // B. Precise 30-second Interval (VALIDATED)
         vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(5000));
 

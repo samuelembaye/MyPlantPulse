@@ -5,9 +5,12 @@ idf_component_register(
         "src/spi_driver.c"
         "src/I2C_driver.c"
         "src/sensor_init.c"
-        "src/sensor_reader.c"
+        # "src/sensor_reader.c"
         "src/wifi_communication.c"
         "src/data_sending.c"
+        "src/plant_system.c"
+        # "src/init_all.c"
+
        
     INCLUDE_DIRS 
         "include"

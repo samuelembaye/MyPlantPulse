@@ -43,16 +43,6 @@ void wifi_http_init() {
 }
 
 bool init_all_sensors(spi_device_handle_t *spi_handle) {
-    // Initialize Analog
-    if (analog_driver_init() != ESP_OK) {
-        ESP_LOGE(TAG, "Analog initialization failed");
-        return false;
-    }
-    
-    if (analog_driver_init_channel(DEFAULT_ANALOG_CHANNEL) != ESP_OK) {
-        ESP_LOGE(TAG, "Analog channel initialization failed");
-        return false;
-    }
 
     // Initialize I2C
     if (i2c_master_simple_init(I2C_NUM_0, I2C_SDA_GPIO, I2C_SCL_GPIO, 
