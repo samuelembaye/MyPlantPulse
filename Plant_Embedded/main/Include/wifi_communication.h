@@ -7,8 +7,8 @@
 
 
 // Configuration - MUST MODIFY THESE!
-#define TARGET_SSID  "Sam"  // Your network name
-// #define TARGET_SSID  "plant"  // Your network name
+// #define TARGET_SSID  "Sam"  // Your network name
+#define TARGET_SSID  "plant"  // Your network name
 #define TARGET_PASS  "123456qwert" // Your password
 
 // Function declarations

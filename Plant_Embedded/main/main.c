@@ -18,8 +18,37 @@
 
 
 static const char *TAG = "Main";
+
+spi_device_handle_t spi_handle;
+// Task for sensor readings
+void sensor_read_task(void *pvParameters) {
+    plant_system_t *system = (plant_system_t *)pvParameters;
+    while (1) {
+        read_all_soil_moisture(system);
+        read_environment_sensors(system, I2C_NUM_0, spi_handle);
+        vTaskDelay(pdMS_TO_TICKS(60*1000));  // Yield between reads 60 seconds
+    }
+}
+
+// Task for data transmission
+void data_send_task(void *pvParameters) {
+    plant_system_t *system = (plant_system_t *)pvParameters;
+    while (1) {
+        if (wifi_is_connected() && 
+            esp_netif_is_netif_up(esp_netif_get_handle_from_ifkey("WIFI_STA_DEF"))) {
+            if (data_send_plant_system(system)) {
+                ESP_LOGI(TAG, "Data sent successfully");
+            } else {
+                ESP_LOGE(TAG, "Failed to send data");
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(60*1000));  // Send every 60 seconds
+    }
+}
+
+
+
 void app_main(void) {
-    spi_device_handle_t spi_handle;
     plant_system_t system;
     plant_system_init(&system, PUMP_GPIO);
 
@@ -29,41 +58,37 @@ void app_main(void) {
     }
 
     // start_sensor_reading(spi_handle);
-
     plant_system_add_plant(&system, 1, ADC_CHANNEL_4, 2, 30.0f, 2000);
     plant_system_add_plant(&system, 2, ADC_CHANNEL_5, 11, 40.0f, 2000); 
     plant_system_add_plant(&system, 3, ADC_CHANNEL_6, 10, 50.0f, 2000);
 
+    // Create tasks (adjust stack sizes as needed)
+        xTaskCreate(
+            sensor_read_task,   // Task function
+            "sensor_read",      // Task name
+            4096,               // Stack size (bytes)
+            &system,            // Pass system as parameter
+            2,                  // Priority (higher = more urgent)
+            NULL                // Task handle (optional)
+        );
 
-    // 5. Main Loop (TESTED)
-    TickType_t last_wake = xTaskGetTickCount();
+        xTaskCreate(
+            data_send_task,
+            "data_send",
+            4096,
+            &system,
+            1,                  // Lower priority than sensor reads
+            NULL
+        );
+
+        // Main loop now only handles network scans  
+    static uint8_t scan_count = 0;
     while (1) {
-        
-        read_all_soil_moisture(&system);
-        read_environment_sensors(&system, I2C_NUM_0, spi_handle);
-        // vTaskDelay(pdMS_TO_TICKS(5000));
-
-        if (wifi_is_connected() && esp_netif_is_netif_up(esp_netif_get_handle_from_ifkey("WIFI_STA_DEF"))) {
-            ESP_LOGI(TAG, "Network is up, sending data...");
-             //  payload
-            if(data_send_plant_system(&system)) {
-                ESP_LOGI(TAG, "Data sent successfully");
-            } else {
-                ESP_LOGE(TAG, "Failed to send data");
-            }
-        } else {
-            ESP_LOGW(TAG, "Network not ready, skipping data send");
-        
-        }
-           
-        // B. Precise 30-second Interval (VALIDATED)
-        vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(5000));
-
-        // C. Periodic Scan (every 2 minutes)
-        static uint8_t scan_count = 0;
-        if (++scan_count >= 4) {
+        if (++scan_count >= 24) {  // Scan every 2 mins (24*5s)
             scan_networks();
             scan_count = 0;
         }
+        vTaskDelay(pdMS_TO_TICKS(5000));  // 5-second delay
     }
+    
 }
