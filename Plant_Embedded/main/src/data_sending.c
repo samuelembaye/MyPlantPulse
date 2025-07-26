@@ -84,16 +84,53 @@ bool send_multiple_telemetry(float temp, float humidity, int battery) {
     return perform_http_request(payload);
 }
 
+// bool data_send_plant_system(plant_system_t *system) {
+//     if (!system || system->num_plants == 0) {
+//         ESP_LOGE(TAG, "Invalid system data");
+//         return false;
+//     }
+
+//     // Extract soil moisture values from plants
+//     float soil_moistures[MAX_PLANTS];
+//     for (size_t i = 0; i < system->num_plants; i++) {
+//         soil_moistures[i] = system->plants[i].current_moisture;
+//     }
+
+//     cJSON *root = cJSON_CreateObject();
+//     if (!root) return false;
+    
+//     // Add system information
+//     cJSON_AddNumberToObject(root, "num_plants", system->num_plants);
+    
+//     // Add sensor data
+//     if (!isnan(system->temp1)) cJSON_AddNumberToObject(root, "temp1", system->temp1);
+//     if (!isnan(system->temp2)) cJSON_AddNumberToObject(root, "temp2", system->temp2);
+//     if (!isnan(system->hum1)) cJSON_AddNumberToObject(root, "hum1", system->hum1);
+//     if (!isnan(system->hum2)) cJSON_AddNumberToObject(root, "hum2", system->hum2);
+    
+//     // Add plant moisture data
+//     cJSON *moistures = cJSON_CreateArray();
+//     for (size_t i = 0; i < system->num_plants; i++) {
+//         if (isnan(soil_moistures[i])) continue;
+        
+//         cJSON *plant = cJSON_CreateObject();
+//         cJSON_AddNumberToObject(plant, "plant_id", i+1);
+//         cJSON_AddNumberToObject(plant, "moisture", soil_moistures[i]);
+//         cJSON_AddItemToArray(moistures, plant);
+//     }
+//     cJSON_AddItemToObject(root, "soil_moistures", moistures);
+    
+//     char *payload = cJSON_PrintUnformatted(root);
+//     bool result = perform_http_request(payload);
+    
+//     cJSON_free(payload);
+//     cJSON_Delete(root);
+//     return result;
+// }
 bool data_send_plant_system(plant_system_t *system) {
     if (!system || system->num_plants == 0) {
         ESP_LOGE(TAG, "Invalid system data");
         return false;
-    }
-
-    // Extract soil moisture values from plants
-    float soil_moistures[MAX_PLANTS];
-    for (size_t i = 0; i < system->num_plants; i++) {
-        soil_moistures[i] = system->plants[i].current_moisture;
     }
 
     cJSON *root = cJSON_CreateObject();
@@ -102,23 +139,22 @@ bool data_send_plant_system(plant_system_t *system) {
     // Add system information
     cJSON_AddNumberToObject(root, "num_plants", system->num_plants);
     
-    // Add sensor data
+    // Add sensor data (temp/humidity)
     if (!isnan(system->temp1)) cJSON_AddNumberToObject(root, "temp1", system->temp1);
     if (!isnan(system->temp2)) cJSON_AddNumberToObject(root, "temp2", system->temp2);
     if (!isnan(system->hum1)) cJSON_AddNumberToObject(root, "hum1", system->hum1);
     if (!isnan(system->hum2)) cJSON_AddNumberToObject(root, "hum2", system->hum2);
     
-    // Add plant moisture data
-    cJSON *moistures = cJSON_CreateArray();
+    // Add plant moisture data with dynamic plant IDs
     for (size_t i = 0; i < system->num_plants; i++) {
-        if (isnan(soil_moistures[i])) continue;
+        if (isnan(system->plants[i].current_moisture)) continue;
         
-        cJSON *plant = cJSON_CreateObject();
-        cJSON_AddNumberToObject(plant, "plant_id", i+1);
-        cJSON_AddNumberToObject(plant, "moisture", soil_moistures[i]);
-        cJSON_AddItemToArray(moistures, plant);
+        // Use the actual plant ID instead of assuming i+1
+        char key[32];  // Buffer for "moisture_plant_<ID>"
+        snprintf(key, sizeof(key), "moisture_plant_%d", system->plants[i].plant_id);  // Assuming `id` is stored
+        
+        cJSON_AddNumberToObject(root, key, system->plants[i].current_moisture);
     }
-    cJSON_AddItemToObject(root, "soil_moistures", moistures);
     
     char *payload = cJSON_PrintUnformatted(root);
     bool result = perform_http_request(payload);
