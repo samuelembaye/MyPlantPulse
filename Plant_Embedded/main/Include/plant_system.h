@@ -61,9 +61,9 @@ esp_err_t plant_system_add_plant(plant_system_t *system, uint8_t plant_id,
 
 // Sensor and watering functions
 void read_all_soil_moisture(plant_system_t *system);
-void check_watering_needs(plant_system_t *system);
+void check_plants_moisture(plant_system_t *system);
 void water_queued_plants(plant_system_t *system);
+void check_watering_needs(plant_system_t *system);
 bool read_environment_sensors(plant_system_t* system, i2c_port_t i2c_port, spi_device_handle_t spi_handle);
 void log_environment_data(plant_system_t* system);
-
 #endif // PLANT_SYSTEM_H

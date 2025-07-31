@@ -91,45 +91,6 @@ void check_watering_needs(plant_system_t *system) {
     }
 }
 
-void water_queued_plants(plant_system_t *system) {
-    plant_t *plants_to_water[MAX_PLANTS];
-    uint8_t count = 0;
-    uint16_t max_duration = 0;
-    
-    // Get all plants that need watering
-    while (xQueueReceive(system->watering_queue, &plants_to_water[count], 0)) {
-        if (plants_to_water[count]->watering_duration_ms > max_duration) {
-            max_duration = plants_to_water[count]->watering_duration_ms;
-        }
-        count++;
-    }
-
-    if (count == 0) return;
-    
-    // Start watering
-    ESP_LOGI(TAG, "Watering %d plants", count);
-    gpio_set_level(system->pump_gpio, 1);
-    
-    // Open all valves
-    for (int i = 0; i < count; i++) {
-        gpio_set_level(plants_to_water[i]->valve_gpio, 1);
-        ESP_LOGI(TAG, "Opened valve for plant %d", plants_to_water[i]->plant_id);
-    }
-    
-    // Wait for longest duration
-    vTaskDelay(pdMS_TO_TICKS(max_duration));
-    
-    // Close all valves
-    for (int i = 0; i < count; i++) {
-        gpio_set_level(plants_to_water[i]->valve_gpio, 0);
-        plants_to_water[i]->last_watered = xTaskGetTickCount();
-        ESP_LOGI(TAG, "Closed valve for plant %d", plants_to_water[i]->plant_id);
-    }
-    
-    // Turn off pump
-    gpio_set_level(system->pump_gpio, 0);
-    ESP_LOGI(TAG, "Watering complete");
-}
 
 
 bool read_environment_sensors(plant_system_t* system, i2c_port_t i2c_port, spi_device_handle_t spi_handle) {
@@ -168,4 +129,74 @@ void log_environment_data(plant_system_t* system) {
     ESP_LOGI(TAG, "Environment Data:");
     ESP_LOGI(TAG, "I2C Sensor: %.1f°C, %.1f%% RH", system->temp1, system->hum1);
     ESP_LOGI(TAG, "SPI Sensor: %.1f°C, %.1f%% RH", system->temp2, system->hum2);
+}
+
+void check_plants_moisture(plant_system_t *system) {
+    for (int i = 0; i < system->num_plants; i++) {
+        plant_t *plant = &system->plants[i];
+        if (plant->current_moisture < plant->moisture_threshold) {
+            xQueueSend(system->watering_queue, &plant, portMAX_DELAY);
+            ESP_LOGI(TAG, "Plant %d needs watering (%.1f%% < %.1f%%)", 
+                    plant->plant_id, plant->current_moisture, plant->moisture_threshold);
+        }
+    }
+}
+
+void water_queued_plants(plant_system_t *system) {
+    plant_t *plants_to_water[MAX_PLANTS];
+    TickType_t stop_times[MAX_PLANTS];
+    bool valves_open[MAX_PLANTS] = {0};
+
+    uint8_t count = 0;
+    TickType_t latest_stop_time = 0;
+
+    // Get all plants that need watering
+    while (xQueueReceive(system->watering_queue, &plants_to_water[count], 0)) {
+        TickType_t stop_time = xTaskGetTickCount() + pdMS_TO_TICKS(plants_to_water[count]->watering_duration_ms);
+        stop_times[count] = stop_time;
+        if (stop_time > latest_stop_time) {
+            latest_stop_time = stop_time;
+        }
+        count++;
+    }
+
+    if (count == 0) return;
+
+    // Start pump and open valves
+    ESP_LOGI(TAG, "Watering %d plants", count);
+    gpio_set_level(system->pump_gpio, 1);
+
+    for (int i = 0; i < count; i++) {
+        gpio_set_level(plants_to_water[i]->valve_gpio, 1);
+        valves_open[i] = true;
+        ESP_LOGI(TAG, "Opened valve for plant %d", plants_to_water[i]->plant_id);
+    }
+
+    // Monitor watering duration
+    while (xTaskGetTickCount() < latest_stop_time) {
+        TickType_t now = xTaskGetTickCount();
+
+        for (int i = 0; i < count; i++) {
+            if (valves_open[i] && now >= stop_times[i]) {
+                gpio_set_level(plants_to_water[i]->valve_gpio, 0);
+                plants_to_water[i]->last_watered = now;
+                valves_open[i] = false;
+                ESP_LOGI(TAG, "Closed valve for plant %d", plants_to_water[i]->plant_id);
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(50));  // avoid tight loop
+    }
+
+    // Final cleanup: ensure all valves are closed
+    for (int i = 0; i < count; i++) {
+        if (valves_open[i]) {
+            gpio_set_level(plants_to_water[i]->valve_gpio, 0);
+            plants_to_water[i]->last_watered = xTaskGetTickCount();
+            ESP_LOGI(TAG, "Force-closed valve for plant %d", plants_to_water[i]->plant_id);
+        }
+    }
+
+    gpio_set_level(system->pump_gpio, 0);
+    ESP_LOGI(TAG, "Watering complete");
 }
