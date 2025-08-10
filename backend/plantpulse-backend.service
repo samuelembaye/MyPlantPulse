@@ -1,0 +1,41 @@
+[Unit]
+Description=PlantPulse Backend Service
+Documentation=https://github.com/your-repo/PlantPulse
+After=network.target
+Wants=network.target
+
+[Service]
+Type=forking
+User=www-data
+Group=www-data
+WorkingDirectory=/path/to/your/PlantPulse/backend
+ExecStart=/path/to/your/PlantPulse/backend/start_backend.sh start
+ExecStop=/path/to/your/PlantPulse/backend/start_backend.sh stop
+ExecReload=/path/to/your/PlantPulse/backend/start_backend.sh restart
+PIDFile=/path/to/your/PlantPulse/backend/backend.pid
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PYTHONPATH=/path/to/your/PlantPulse/backend
+EnvironmentFile=-/path/to/your/PlantPulse/backend/.env
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/path/to/your/PlantPulse/backend
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=plantpulse-backend
+
+[Install]
+WantedBy=multi-user.target
