@@ -22,7 +22,7 @@ fi
 # Ngrok domain settings (customize these)
 NGROK_DOMAIN="${NGROK_DOMAIN:-}"                    # Your custom domain (e.g., api.yourdomain.com)
 NGROK_SUBDOMAIN="${NGROK_SUBDOMAIN:-}"              # Free subdomain (e.g., plantpulse-yourname)
-NGROK_REGION="${NGROK_REGION:-us}"                  # Ngrok region: us, eu, ap, au, sa, jp, in
+NGROK_REGION="${NGROK_REGION:-}"                    # Optional: Ngrok region (us, eu, ap, au, sa, jp, in)
 
 # Colors
 RED='\033[0;31m'
@@ -133,13 +133,19 @@ create_ngrok_config() {
             tunnel_config="    # No custom domain - will use random URL"
         fi
         
+        # Build the config with optional region
+        local region_config=""
+        if [ -n "$NGROK_REGION" ]; then
+            region_config="region: $NGROK_REGION"
+        fi
+        
         cat > "$NGROK_CONFIG" << EOF
 version: "2"
 authtoken_from_env: true
 log_level: info
 log_format: logfmt
 log: $NGROK_LOG
-region: $NGROK_REGION
+$region_config
 
 tunnels:
   plantpulse:
