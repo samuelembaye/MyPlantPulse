@@ -1,0 +1,5 @@
+<map id="plant_system_add_plant" name="plant_system_add_plant">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,13,168,40"/>
+<area shape="rect" id="Node000002" href="$analog__driver_8c.html#abe9f7690023e77fbba6e478e0af2ec16" title="Initializes a specific ADC channel for soil moisture readings." alt="" coords="216,5,359,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,24,200,24,200,29,168,29"/>
+</map>

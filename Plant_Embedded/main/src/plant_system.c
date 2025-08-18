@@ -53,7 +53,7 @@ esp_err_t plant_system_add_plant(plant_system_t *system, uint8_t plant_id,
         .valve_gpio = valve_gpio,
         .moisture_threshold = moisture_threshold,
         .watering_duration_ms = watering_duration_ms,
-        .current_moisture = 0,
+        .current_moisture = 100,
         .last_watered = 0
     };
     
@@ -91,6 +91,10 @@ void check_watering_needs(plant_system_t *system) {
     }
 }
 
+static inline float filter_sensor_value(float new_value, float old_value) {
+   
+    return ALPHA_FILTER * new_value + (1.0f - ALPHA_FILTER) * old_value;
+}
 
 
 bool read_environment_sensors(plant_system_t* system, i2c_port_t i2c_port, spi_device_handle_t spi_handle) {
@@ -114,15 +118,22 @@ bool read_environment_sensors(plant_system_t* system, i2c_port_t i2c_port, spi_d
     system->hum1 = 100.0f * (hum_raw / 65535.0f);
 
     // Read SPI sensor
+    print_sensor_data(spi_handle);
+    // print_sensor_data(spi_handle);
     float temp, hum;
     if (!bme680_read_sensor_data(spi_handle, &temp, &hum)) {
         ESP_LOGE(TAG, "SPI read failed");
         return false;
     }
-    system->temp2 = temp;
-    system->hum2 = hum;
-
+    system->temp2 = filter_sensor_value(temp, system->temp2);
+    ESP_LOGI(TAG, "SPI Sensor: New_Temp=%.1f°, Filtered_Temp=%.1f°C", temp, system->temp2);
+    system->hum2 = filter_sensor_value(hum, system->hum2);
+    ESP_LOGI(TAG, "SPI Sensor: New_Hum=%.1f%%, Filtered_Hum=%.1f%%", hum, system->hum2);
+    ESP_LOGI(TAG, "SPI Sensor: Temp=%.1f°C, Hum=%.1f%%", temp, hum);
     return true;
+
+    
+
 }
 
 void log_environment_data(plant_system_t* system) {
@@ -200,3 +211,5 @@ void water_queued_plants(plant_system_t *system) {
     gpio_set_level(system->pump_gpio, 0);
     ESP_LOGI(TAG, "Watering complete");
 }
+
+

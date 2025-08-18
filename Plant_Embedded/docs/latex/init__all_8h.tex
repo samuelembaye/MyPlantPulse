@@ -1,0 +1,175 @@
+\doxysection{main/\+Include/init\+\_\+all.h File Reference}
+\hypertarget{init__all_8h}{}\label{init__all_8h}\index{main/Include/init\_all.h@{main/Include/init\_all.h}}
+{\ttfamily \#include "{}plant\+\_\+system.\+h"{}}\newline
+{\ttfamily \#include "{}wifi\+\_\+communication.\+h"{}}\newline
+{\ttfamily \#include "{}I2\+C\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}spi\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}analog\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}data\+\_\+sending.\+h"{}}\newline
+{\ttfamily \#include "{}driver/spi\+\_\+master.\+h"{}}\newline
+{\ttfamily \#include "{}driver/i2c.\+h"{}}\newline
+Include dependency graph for init\+\_\+all.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{init__all_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=191pt]{init__all_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}} \{ \newline
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}{INIT\+\_\+\+SUCCESS}} = 0
+, \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}{INIT\+\_\+\+INVALID\+\_\+\+PARAM}}
+, \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}{INIT\+\_\+\+WIFI\+\_\+\+FAILED}}
+, \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63}{INIT\+\_\+\+SENDER\+\_\+\+FAILED}}
+, \newline
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}{INIT\+\_\+\+PLANT\+\_\+\+SYSTEM\+\_\+\+FAILED}}
+, \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662}{INIT\+\_\+\+VERIFICATION\+\_\+\+FAILED}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}} \mbox{\hyperlink{init__all_8h_aadd58299296b2b0d50e87f0fb7610ccf}{init\+\_\+all\+\_\+systems}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle)
+\item 
+void \mbox{\hyperlink{init__all_8h_a44a5112bc27ada64102bca34cad1759e}{deinit\+\_\+all\+\_\+systems}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle)
+\end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{init__all_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}\index{init\_all.h@{init\_all.h}!init\_status\_t@{init\_status\_t}}
+\index{init\_status\_t@{init\_status\_t}!init\_all.h@{init\_all.h}}
+\doxysubsubsection{\texorpdfstring{init\_status\_t}{init\_status\_t}}
+{\footnotesize\ttfamily \label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b} 
+enum \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_SUCCESS@{INIT\_SUCCESS}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_SUCCESS@{INIT\_SUCCESS}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad} 
+INIT\+\_\+\+SUCCESS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_INVALID\_PARAM@{INIT\_INVALID\_PARAM}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_INVALID\_PARAM@{INIT\_INVALID\_PARAM}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7} 
+INIT\+\_\+\+INVALID\+\_\+\+PARAM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_WIFI\_FAILED@{INIT\_WIFI\_FAILED}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_WIFI\_FAILED@{INIT\_WIFI\_FAILED}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767} 
+INIT\+\_\+\+WIFI\+\_\+\+FAILED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_SENDER\_FAILED@{INIT\_SENDER\_FAILED}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_SENDER\_FAILED@{INIT\_SENDER\_FAILED}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63} 
+INIT\+\_\+\+SENDER\+\_\+\+FAILED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_PLANT\_SYSTEM\_FAILED@{INIT\_PLANT\_SYSTEM\_FAILED}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_PLANT\_SYSTEM\_FAILED@{INIT\_PLANT\_SYSTEM\_FAILED}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5} 
+INIT\+\_\+\+PLANT\+\_\+\+SYSTEM\+\_\+\+FAILED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{INIT\_VERIFICATION\_FAILED@{INIT\_VERIFICATION\_FAILED}!init\_all.h@{init\_all.h}}\index{init\_all.h@{init\_all.h}!INIT\_VERIFICATION\_FAILED@{INIT\_VERIFICATION\_FAILED}}}\Hypertarget{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662}\label{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662} 
+INIT\+\_\+\+VERIFICATION\+\_\+\+FAILED&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+Definition at line \mbox{\hyperlink{init__all_8h_source_l00013}{13}} of file \mbox{\hyperlink{init__all_8h_source}{init\+\_\+all.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}{INIT\_SUCCESS}}\ =\ 0,}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}{INIT\_INVALID\_PARAM}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}{INIT\_WIFI\_FAILED}},}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63}{INIT\_SENDER\_FAILED}},}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}{INIT\_PLANT\_SYSTEM\_FAILED}},}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662}{INIT\_VERIFICATION\_FAILED}}}
+\DoxyCodeLine{00020\ \}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\_status\_t}};}
+
+\end{DoxyCode}
+
+
+\label{doc-func-members}
+\Hypertarget{init__all_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{init__all_8h_a44a5112bc27ada64102bca34cad1759e}\index{init\_all.h@{init\_all.h}!deinit\_all\_systems@{deinit\_all\_systems}}
+\index{deinit\_all\_systems@{deinit\_all\_systems}!init\_all.h@{init\_all.h}}
+\doxysubsubsection{\texorpdfstring{deinit\_all\_systems()}{deinit\_all\_systems()}}
+{\footnotesize\ttfamily \label{init__all_8h_a44a5112bc27ada64102bca34cad1759e} 
+void deinit\+\_\+all\+\_\+systems (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00087}{87}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{if}\ (!sys\_handle)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{plant\_system\_initialized}})\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ plant\_system\_deinit(\&sys\_handle-\/>\mbox{\hyperlink{structsystem__handle__t_ab3760e0fd4f981a415898e43bd3e7054}{plant\_system}});}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{sender\_initialized}})\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8h_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}();}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{wifi\_initialized}})\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ wifi\_disconnect();}
+\DoxyCodeLine{00100\ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.spi\_initialized)\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ spi\_bus\_remove\_device(sys\_handle-\/>spi\_handle);}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ spi\_bus\_free(\mbox{\hyperlink{spi__driver_8h_a475479bbd3f430b2cee89f99e1b8c5b4}{PRIMARY\_SPI\_HOST}});}
+\DoxyCodeLine{00105\ \ \ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ memset(sys\_handle,\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}}));}
+\DoxyCodeLine{00108\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{data__sending_8c_source_l00012}{data\+\_\+sender\+\_\+cleanup()}}, \mbox{\hyperlink{init__all_8h_source_l00024}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system}}, \mbox{\hyperlink{init__all_8h_source_l00031}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system\+\_\+initialized}}, \mbox{\hyperlink{spi__driver_8h_source_l00100}{PRIMARY\+\_\+\+SPI\+\_\+\+HOST}}, \mbox{\hyperlink{init__all_8h_source_l00030}{system\+\_\+handle\+\_\+t\+::sender\+\_\+initialized}}, and \mbox{\hyperlink{init__all_8h_source_l00029}{system\+\_\+handle\+\_\+t\+::wifi\+\_\+initialized}}.
+
+
+
+Referenced by \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{init__all_8h_a44a5112bc27ada64102bca34cad1759e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{init__all_8h_a44a5112bc27ada64102bca34cad1759e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{init__all_8h_aadd58299296b2b0d50e87f0fb7610ccf}\index{init\_all.h@{init\_all.h}!init\_all\_systems@{init\_all\_systems}}
+\index{init\_all\_systems@{init\_all\_systems}!init\_all.h@{init\_all.h}}
+\doxysubsubsection{\texorpdfstring{init\_all\_systems()}{init\_all\_systems()}}
+{\footnotesize\ttfamily \label{init__all_8h_aadd58299296b2b0d50e87f0fb7610ccf} 
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}} init\+\_\+all\+\_\+systems (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{}\end{DoxyParamCaption})}
+

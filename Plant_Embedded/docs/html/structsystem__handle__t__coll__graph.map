@@ -1,0 +1,7 @@
+<map id="system_handle_t" name="system_handle_t">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,126,229"/>
+<area shape="rect" id="Node000002" href="$structplant__system__t.html" title=" " alt="" coords="10,104,121,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,146,68,202,63,202,63,146"/>
+<area shape="rect" id="Node000003" href="$structplant__t.html" title=" " alt="" coords="35,5,96,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="68,48,68,104,63,104,63,48"/>
+</map>

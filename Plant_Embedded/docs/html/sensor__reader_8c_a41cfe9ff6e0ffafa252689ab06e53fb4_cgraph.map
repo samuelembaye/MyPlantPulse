@@ -1,0 +1,26 @@
+<map id="sensor_reading_task" name="sensor_reading_task">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,107,147,133"/>
+<area shape="rect" id="Node000002" href="$spi__driver_8c.html#a6591fa7c313ce98e75381e72d8b3f483" title=" " alt="" coords="195,5,392,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,104,137,73,194,42,211,35,213,40,196,46,140,77,96,108"/>
+<area shape="rect" id="Node000004" href="$spi__driver_8c.html#abdb0bab7b7ad1b401d2e044d4a833132" title=" " alt="" coords="205,56,382,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="136,103,217,84,219,89,137,109"/>
+<area shape="rect" id="Node000006" href="$sensor__reader_8c.html#af190e63a3e126d9b9b5757860e7eb188" title=" " alt="" coords="235,107,352,133"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="147,117,219,117,219,123,147,123"/>
+<area shape="rect" id="Node000010" href="$analog__driver_8c.html#adf62603790db7baa6e0afa37f4884770" title="Reads and returns the soil moisture level from a specific ADC channel." alt="" coords="218,157,369,184"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="137,131,219,151,217,156,136,137"/>
+<area shape="rect" id="Node000012" href="$sensor__reader_8c.html#a740a429a59b26fd44ea4ed0fc6dbba0f" title=" " alt="" coords="224,208,362,235"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="96,132,140,163,196,194,213,200,211,205,194,198,137,167,93,136"/>
+<area shape="rect" id="Node000003" href="$spi__driver_8c.html#a42324a27aa264363ba8ff05206f4f0e4" title=" " alt="" coords="460,5,587,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="393,16,444,16,444,21,393,21"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="357,53,444,33,445,39,358,58"/>
+<area shape="rect" id="Node000005" href="$spi__driver_8c.html#ab13ce34de5da0107887ef920f465b3ac" title=" " alt="" coords="462,56,585,83"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="382,67,446,67,446,72,382,72"/>
+<area shape="rect" id="Node000007" href="$_i2_c__driver_8c.html#a95571d4154e8c1c332e70d97be239aa4" title="Write a command and then read back a response after optional delay." alt="" coords="450,107,598,133"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="352,117,434,117,434,123,352,123"/>
+<area shape="rect" id="Node000008" href="$_i2_c__driver_8c.html#ad69833b40fe7a02bba08f0d6625046ae" title="Read data from an I2C device." alt="" coords="657,81,727,108"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="598,106,641,100,642,105,599,111"/>
+<area shape="rect" id="Node000009" href="$_i2_c__driver_8c.html#a1e77487868bd901186531c7586e5b695" title="Write data to an I2C device." alt="" coords="655,132,729,159"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="599,129,641,135,640,140,598,134"/>
+<area shape="rect" id="Node000011" href="$analog__driver_8c.html#ac460e9f18fb2490079ba3b5b3f324166" title="Converts a raw ADC value to a percentage&#45;based soil moisture value." alt="" coords="440,157,607,184"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="369,168,424,168,424,173,369,173"/>
+</map>

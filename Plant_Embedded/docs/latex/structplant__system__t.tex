@@ -1,0 +1,176 @@
+\doxysection{plant\+\_\+system\+\_\+t Struct Reference}
+\hypertarget{structplant__system__t}{}\label{structplant__system__t}\index{plant\_system\_t@{plant\_system\_t}}
+
+
+{\ttfamily \#include $<$plant\+\_\+system.\+h$>$}
+
+
+
+Collaboration diagram for plant\+\_\+system\+\_\+t\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{structplant__system__t__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structplant__t}{plant\+\_\+t}} \mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}} \mbox{[}\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\+\_\+\+PLANTS}}\mbox{]}
+\item 
+size\+\_\+t \mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\+\_\+plants}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}{pump\+\_\+gpio}}
+\item 
+adc\+\_\+oneshot\+\_\+unit\+\_\+handle\+\_\+t \mbox{\hyperlink{structplant__system__t_a21c3ae14d9d9b10f0a7bd0d65d40100e}{adc\+\_\+handle}}
+\item 
+Queue\+Handle\+\_\+t \mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\+\_\+queue}}
+\item 
+float \mbox{\hyperlink{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}{temp1}}
+\item 
+float \mbox{\hyperlink{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}{temp2}}
+\item 
+float \mbox{\hyperlink{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}{hum1}}
+\item 
+float \mbox{\hyperlink{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}{hum2}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00055}{55}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+\label{doc-variable-members}
+\Hypertarget{structplant__system__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structplant__system__t_a21c3ae14d9d9b10f0a7bd0d65d40100e}\index{plant\_system\_t@{plant\_system\_t}!adc\_handle@{adc\_handle}}
+\index{adc\_handle@{adc\_handle}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{adc\_handle}{adc\_handle}}
+{\footnotesize\ttfamily \label{structplant__system__t_a21c3ae14d9d9b10f0a7bd0d65d40100e} 
+adc\+\_\+oneshot\+\_\+unit\+\_\+handle\+\_\+t plant\+\_\+system\+\_\+t\+::adc\+\_\+handle}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00059}{59}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+\Hypertarget{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}\index{plant\_system\_t@{plant\_system\_t}!hum1@{hum1}}
+\index{hum1@{hum1}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{hum1}{hum1}}
+{\footnotesize\ttfamily \label{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1} 
+float plant\+\_\+system\+\_\+t\+::hum1}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00063}{63}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00128}{log\+\_\+environment\+\_\+data()}}, and \mbox{\hyperlink{plant__system_8c_source_l00096}{read\+\_\+environment\+\_\+sensors()}}.
+
+\Hypertarget{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}\index{plant\_system\_t@{plant\_system\_t}!hum2@{hum2}}
+\index{hum2@{hum2}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{hum2}{hum2}}
+{\footnotesize\ttfamily \label{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f} 
+float plant\+\_\+system\+\_\+t\+::hum2}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00064}{64}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00128}{log\+\_\+environment\+\_\+data()}}, and \mbox{\hyperlink{plant__system_8c_source_l00096}{read\+\_\+environment\+\_\+sensors()}}.
+
+\Hypertarget{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}\index{plant\_system\_t@{plant\_system\_t}!num\_plants@{num\_plants}}
+\index{num\_plants@{num\_plants}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{num\_plants}{num\_plants}}
+{\footnotesize\ttfamily \label{structplant__system__t_a17797a9742606e03a82d525ff22b0af8} 
+size\+\_\+t plant\+\_\+system\+\_\+t\+::num\+\_\+plants}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00057}{57}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00134}{check\+\_\+plants\+\_\+moisture()}}, \mbox{\hyperlink{plant__system_8c_source_l00083}{check\+\_\+watering\+\_\+needs()}}, \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00034}{plant\+\_\+system\+\_\+add\+\_\+plant()}}, \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}, and \mbox{\hyperlink{plant__system_8c_source_l00072}{read\+\_\+all\+\_\+soil\+\_\+moisture()}}.
+
+\Hypertarget{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}\index{plant\_system\_t@{plant\_system\_t}!plants@{plants}}
+\index{plants@{plants}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{plants}{plants}}
+{\footnotesize\ttfamily \label{structplant__system__t_a7697c0f85940de2420e6989c31af7be9} 
+\mbox{\hyperlink{structplant__t}{plant\+\_\+t}} plant\+\_\+system\+\_\+t\+::plants\mbox{[}\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\+\_\+\+PLANTS}}\mbox{]}}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00056}{56}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00134}{check\+\_\+plants\+\_\+moisture()}}, \mbox{\hyperlink{plant__system_8c_source_l00083}{check\+\_\+watering\+\_\+needs()}}, \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00034}{plant\+\_\+system\+\_\+add\+\_\+plant()}}, and \mbox{\hyperlink{plant__system_8c_source_l00072}{read\+\_\+all\+\_\+soil\+\_\+moisture()}}.
+
+\Hypertarget{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}\index{plant\_system\_t@{plant\_system\_t}!pump\_gpio@{pump\_gpio}}
+\index{pump\_gpio@{pump\_gpio}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{pump\_gpio}{pump\_gpio}}
+{\footnotesize\ttfamily \label{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c} 
+uint8\+\_\+t plant\+\_\+system\+\_\+t\+::pump\+\_\+gpio}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00058}{58}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}, \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}, and \mbox{\hyperlink{plant__system_8c_source_l00145}{water\+\_\+queued\+\_\+plants()}}.
+
+\Hypertarget{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}\index{plant\_system\_t@{plant\_system\_t}!temp1@{temp1}}
+\index{temp1@{temp1}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{temp1}{temp1}}
+{\footnotesize\ttfamily \label{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee} 
+float plant\+\_\+system\+\_\+t\+::temp1}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00061}{61}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00128}{log\+\_\+environment\+\_\+data()}}, and \mbox{\hyperlink{plant__system_8c_source_l00096}{read\+\_\+environment\+\_\+sensors()}}.
+
+\Hypertarget{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}\index{plant\_system\_t@{plant\_system\_t}!temp2@{temp2}}
+\index{temp2@{temp2}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{temp2}{temp2}}
+{\footnotesize\ttfamily \label{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3} 
+float plant\+\_\+system\+\_\+t\+::temp2}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00062}{62}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{data__sending_8c_source_l00090}{data\+\_\+send\+\_\+plant\+\_\+system()}}, \mbox{\hyperlink{plant__system_8c_source_l00128}{log\+\_\+environment\+\_\+data()}}, and \mbox{\hyperlink{plant__system_8c_source_l00096}{read\+\_\+environment\+\_\+sensors()}}.
+
+\Hypertarget{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}\index{plant\_system\_t@{plant\_system\_t}!watering\_queue@{watering\_queue}}
+\index{watering\_queue@{watering\_queue}!plant\_system\_t@{plant\_system\_t}}
+\doxysubsubsection{\texorpdfstring{watering\_queue}{watering\_queue}}
+{\footnotesize\ttfamily \label{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883} 
+Queue\+Handle\+\_\+t plant\+\_\+system\+\_\+t\+::watering\+\_\+queue}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00060}{60}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00134}{check\+\_\+plants\+\_\+moisture()}}, \mbox{\hyperlink{plant__system_8c_source_l00083}{check\+\_\+watering\+\_\+needs()}}, \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}, and \mbox{\hyperlink{plant__system_8c_source_l00145}{water\+\_\+queued\+\_\+plants()}}.
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+main/\+Include/\mbox{\hyperlink{plant__system_8h}{plant\+\_\+system.\+h}}\end{DoxyCompactItemize}

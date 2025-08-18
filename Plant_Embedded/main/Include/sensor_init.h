@@ -7,9 +7,11 @@
 #include "nvs_flash.h"
 #include "I2C_driver.h"
 #include "spi_driver.h"
-#include "analog_driver.h"
 #include "wifi_communication.h"
 #include "data_sending.h"
+
+#include "freertos/task.h"
+#include "esp_log.h"
 
 bool init_all_sensors(spi_device_handle_t *spi_handle);
 

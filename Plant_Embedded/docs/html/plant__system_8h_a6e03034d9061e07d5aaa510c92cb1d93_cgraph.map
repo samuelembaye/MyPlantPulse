@@ -1,0 +1,15 @@
+<map id="read_environment_sensors" name="read_environment_sensors">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,183,108"/>
+<area shape="rect" id="Node000002" href="$spi__driver_8c.html#abdb0bab7b7ad1b401d2e044d4a833132" title=" " alt="" coords="231,56,408,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,82,215,78,215,84,183,87"/>
+<area shape="rect" id="Node000005" href="$_i2_c__driver_8c.html#a95571d4154e8c1c332e70d97be239aa4" title="Write a command and then read back a response after optional delay." alt="" coords="245,107,394,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="183,102,230,107,229,113,182,107"/>
+<area shape="rect" id="Node000003" href="$spi__driver_8c.html#a42324a27aa264363ba8ff05206f4f0e4" title=" " alt="" coords="456,5,583,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="375,53,449,34,450,39,376,58"/>
+<area shape="rect" id="Node000004" href="$spi__driver_8c.html#ab13ce34de5da0107887ef920f465b3ac" title=" " alt="" coords="458,56,581,83"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="409,67,442,67,442,72,409,72"/>
+<area shape="rect" id="Node000006" href="$_i2_c__driver_8c.html#ad69833b40fe7a02bba08f0d6625046ae" title="Read data from an I2C device." alt="" coords="484,107,555,133"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="394,117,469,117,469,123,394,123"/>
+<area shape="rect" id="Node000007" href="$_i2_c__driver_8c.html#a1e77487868bd901186531c7586e5b695" title="Write data to an I2C device." alt="" coords="483,157,556,184"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="376,131,469,155,467,160,375,137"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="bme680_init" name="bme680_init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="342,31,433,57"/>
+<area shape="rect" id="Node000002" href="$sensor__init_8c.html#a2940c78ab88bfe4f94ae3663d8f4c848" title=" " alt="" coords="176,5,287,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="326,37,287,30,288,25,327,32"/>
+<area shape="rect" id="Node000004" href="$init__all_8c.html#aa07d4769fa54c9490c236038ab51bcec" title=" " alt="" coords="169,56,294,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="327,56,295,62,294,57,326,51"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="24,5,102,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="160,21,102,21,102,16,160,16"/>
+<area shape="rect" id="Node000005" href="$init__all_8c.html#a2b7a0a4c483f18b1ae7f5617742d97e1" title=" " alt="" coords="5,56,121,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="153,72,121,72,121,67,153,67"/>
+</map>

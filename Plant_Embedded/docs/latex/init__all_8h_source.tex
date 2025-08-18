@@ -1,0 +1,43 @@
+\doxysection{init\+\_\+all.\+h}
+\hypertarget{init__all_8h_source}{}\label{init__all_8h_source}\index{main/Include/init\_all.h@{main/Include/init\_all.h}}
+\mbox{\hyperlink{init__all_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ INIT\_ALL\_H}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ INIT\_ALL\_H}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{plant__system_8h}{plant\_system.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{wifi__communication_8h}{wifi\_communication.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_i2_c__driver_8h}{I2C\_driver.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{spi__driver_8h}{spi\_driver.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{analog__driver_8h}{analog\_driver.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{data__sending_8h}{data\_sending.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}driver/spi\_master.h"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}driver/i2c.h"{}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00013}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{00013}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00014}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}{00014}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}{INIT\_SUCCESS}}\ =\ 0,}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00015}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}{00015}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}{INIT\_INVALID\_PARAM}},}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00016}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}{00016}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}{INIT\_WIFI\_FAILED}},}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00017}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63}{00017}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba98983102a3990c7f7cc60131dee17f63}{INIT\_SENDER\_FAILED}},}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00018}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}{00018}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}{INIT\_PLANT\_SYSTEM\_FAILED}},}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00019}\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662}{00019}}\ \ \ \ \ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba903582ba1d020db34f62382d1d912662}{INIT\_VERIFICATION\_FAILED}}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00020}00020\ \}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\_status\_t}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00022}\mbox{\hyperlink{structsystem__handle__t}{00022}}\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00023}00023\ \ \ \ \ \textcolor{comment}{//\ Subsystem\ handles}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00024}\mbox{\hyperlink{structsystem__handle__t_ab3760e0fd4f981a415898e43bd3e7054}{00024}}\ \ \ \ \ \mbox{\hyperlink{structplant__system__t}{plant\_system\_t}}\ \mbox{\hyperlink{structsystem__handle__t_ab3760e0fd4f981a415898e43bd3e7054}{plant\_system}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00025}\mbox{\hyperlink{structsystem__handle__t_a950c10c036bc9a43d1d5a0e6926dcdba}{00025}}\ \ \ \ \ wifi\_config\_t\ \mbox{\hyperlink{structsystem__handle__t_a950c10c036bc9a43d1d5a0e6926dcdba}{wifi\_config}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00026}\mbox{\hyperlink{structsystem__handle__t_a02d4059f267c5e1a1890d7c8bdec378c}{00026}}\ \ \ \ \ data\_sender\_config\_t\ \mbox{\hyperlink{structsystem__handle__t_a02d4059f267c5e1a1890d7c8bdec378c}{sender\_config}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00027}00027\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00028}00028\ \ \ \ \ \textcolor{comment}{//\ Initialization\ flags}}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00029}\mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{00029}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{wifi\_initialized}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00030}\mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{00030}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{sender\_initialized}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00031}\mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{00031}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{plant\_system\_initialized}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00032}00032\ \}\ \mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}};}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00034}\mbox{\hyperlink{init__all_8h_aadd58299296b2b0d50e87f0fb7610ccf}{00034}}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\_status\_t}}\ \mbox{\hyperlink{init__all_8h_aadd58299296b2b0d50e87f0fb7610ccf}{init\_all\_systems}}(\mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}}*\ sys\_handle);}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00035}00035\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{init__all_8h_a44a5112bc27ada64102bca34cad1759e}{deinit\_all\_systems}}(\mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}}*\ sys\_handle);}
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{init__all_8h_source_l00037}00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ INIT\_ALL\_H}}
+
+\end{DoxyCode}

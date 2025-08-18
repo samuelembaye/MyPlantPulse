@@ -1,0 +1,319 @@
+\doxysection{main/src/\+I2\+C\+\_\+driver.c File Reference}
+\hypertarget{_i2_c__driver_8c}{}\label{_i2_c__driver_8c}\index{main/src/I2C\_driver.c@{main/src/I2C\_driver.c}}
+{\ttfamily \#include "{}i2c\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+Include dependency graph for I2\+C\+\_\+driver.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=260pt]{_i2_c__driver_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{_i2_c__driver_8c_a078a8289ee51632c59b4429674177464}{i2c\+\_\+master\+\_\+simple\+\_\+init}} (i2c\+\_\+port\+\_\+t port, gpio\+\_\+num\+\_\+t sda\+\_\+pin, gpio\+\_\+num\+\_\+t scl\+\_\+pin, uint32\+\_\+t clk\+\_\+speed\+\_\+hz, bool pullup\+\_\+en)
+\begin{DoxyCompactList}\small\item\em Simplified I2C initialization. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{_i2_c__driver_8c_a1e77487868bd901186531c7586e5b695}{i2c\+\_\+write}} (i2c\+\_\+port\+\_\+t port, uint8\+\_\+t addr, const uint8\+\_\+t \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Write data to an I2C device. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{_i2_c__driver_8c_ad69833b40fe7a02bba08f0d6625046ae}{i2c\+\_\+read}} (i2c\+\_\+port\+\_\+t port, uint8\+\_\+t addr, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Read data from an I2C device. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{_i2_c__driver_8c_a95571d4154e8c1c332e70d97be239aa4}{i2c\+\_\+request\+\_\+and\+\_\+read}} (i2c\+\_\+port\+\_\+t port, uint8\+\_\+t addr, uint8\+\_\+t command, uint8\+\_\+t \texorpdfstring{$\ast$}{*}result\+\_\+buf, size\+\_\+t result\+\_\+len, uint32\+\_\+t delay\+\_\+ms)
+\begin{DoxyCompactList}\small\item\em Write a command and then read back a response after optional delay. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_i2_c__driver_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}I2\+C\+\_\+\+DRIVER"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{_i2_c__driver_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_i2_c__driver_8c_a078a8289ee51632c59b4429674177464}\index{I2C\_driver.c@{I2C\_driver.c}!i2c\_master\_simple\_init@{i2c\_master\_simple\_init}}
+\index{i2c\_master\_simple\_init@{i2c\_master\_simple\_init}!I2C\_driver.c@{I2C\_driver.c}}
+\doxysubsubsection{\texorpdfstring{i2c\_master\_simple\_init()}{i2c\_master\_simple\_init()}}
+{\footnotesize\ttfamily \label{_i2_c__driver_8c_a078a8289ee51632c59b4429674177464} 
+esp\+\_\+err\+\_\+t i2c\+\_\+master\+\_\+simple\+\_\+init (\begin{DoxyParamCaption}\item[{i2c\+\_\+port\+\_\+t}]{port}{, }\item[{gpio\+\_\+num\+\_\+t}]{sda\+\_\+pin}{, }\item[{gpio\+\_\+num\+\_\+t}]{scl\+\_\+pin}{, }\item[{uint32\+\_\+t}]{clk\+\_\+speed\+\_\+hz}{, }\item[{bool}]{pullup\+\_\+en}{}\end{DoxyParamCaption})}
+
+
+
+Simplified I2C initialization. 
+
+
+
+Definition at line \mbox{\hyperlink{_i2_c__driver_8c_source_l00007}{7}} of file \mbox{\hyperlink{_i2_c__driver_8c_source}{I2\+C\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00009\ \ \ \ \ i2c\_config\_t\ conf\ =\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ .mode\ =\ I2C\_MODE\_MASTER,}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ .sda\_io\_num\ =\ sda\_pin,}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ .scl\_io\_num\ =\ scl\_pin,}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ .sda\_pullup\_en\ =\ pullup\_en,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ .scl\_pullup\_en\ =\ pullup\_en,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ .master.clk\_speed\ =\ clk\_speed\_hz,}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ .clk\_flags\ =\ 0}
+\DoxyCodeLine{00017\ \ \ \ \ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ esp\_err\_t\ ret\ =\ i2c\_param\_config(port,\ \&conf);}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Param\ config\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00023\ \ \ \ \ \}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ ret\ =\ i2c\_driver\_install(port,\ conf.mode,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Driver\ install\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00031\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{sensor__init_8c_source_l00045}{init\+\_\+all\+\_\+sensors()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_i2_c__driver_8c_a078a8289ee51632c59b4429674177464_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{_i2_c__driver_8c_ad69833b40fe7a02bba08f0d6625046ae}\index{I2C\_driver.c@{I2C\_driver.c}!i2c\_read@{i2c\_read}}
+\index{i2c\_read@{i2c\_read}!I2C\_driver.c@{I2C\_driver.c}}
+\doxysubsubsection{\texorpdfstring{i2c\_read()}{i2c\_read()}}
+{\footnotesize\ttfamily \label{_i2_c__driver_8c_ad69833b40fe7a02bba08f0d6625046ae} 
+esp\+\_\+err\+\_\+t i2c\+\_\+read (\begin{DoxyParamCaption}\item[{i2c\+\_\+port\+\_\+t}]{port}{, }\item[{uint8\+\_\+t}]{addr}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Read data from an I2C device. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The I2C port to use \\
+\hline
+{\em addr} & The I2C address of the device \\
+\hline
+{\em buffer} & The buffer to store the read data \\
+\hline
+{\em len} & The length of the data to read \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{_i2_c__driver_8c_source_l00052}{52}} of file \mbox{\hyperlink{_i2_c__driver_8c_source}{I2\+C\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00053\ \ \ \ \ i2c\_cmd\_handle\_t\ cmd\ =\ i2c\_cmd\_link\_create();}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordflow}{if}\ (!cmd)\ \textcolor{keywordflow}{return}\ ESP\_FAIL;}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ i2c\_master\_start(cmd);}
+\DoxyCodeLine{00057\ \ \ \ \ i2c\_master\_write\_byte(cmd,\ (addr\ <<\ 1)\ |\ I2C\_MASTER\_READ,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordflow}{if}\ (len\ >\ 1)\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ i2c\_master\_read(cmd,\ buffer,\ len\ -\/\ 1,\ I2C\_MASTER\_ACK);}
+\DoxyCodeLine{00060\ \ \ \ \ \}}
+\DoxyCodeLine{00061\ \ \ \ \ i2c\_master\_read\_byte(cmd,\ buffer\ +\ len\ -\/\ 1,\ I2C\_MASTER\_NACK);}
+\DoxyCodeLine{00062\ \ \ \ \ i2c\_master\_stop(cmd);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ esp\_err\_t\ ret\ =\ i2c\_master\_cmd\_begin(port,\ cmd,\ pdMS\_TO\_TICKS(1000));}
+\DoxyCodeLine{00065\ \ \ \ \ i2c\_cmd\_link\_delete(cmd);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Read\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00069\ \ \ \ \ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00072\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{_i2_c__driver_8c_source_l00074}{i2c\+\_\+request\+\_\+and\+\_\+read()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_i2_c__driver_8c_ad69833b40fe7a02bba08f0d6625046ae_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{_i2_c__driver_8c_a95571d4154e8c1c332e70d97be239aa4}\index{I2C\_driver.c@{I2C\_driver.c}!i2c\_request\_and\_read@{i2c\_request\_and\_read}}
+\index{i2c\_request\_and\_read@{i2c\_request\_and\_read}!I2C\_driver.c@{I2C\_driver.c}}
+\doxysubsubsection{\texorpdfstring{i2c\_request\_and\_read()}{i2c\_request\_and\_read()}}
+{\footnotesize\ttfamily \label{_i2_c__driver_8c_a95571d4154e8c1c332e70d97be239aa4} 
+esp\+\_\+err\+\_\+t i2c\+\_\+request\+\_\+and\+\_\+read (\begin{DoxyParamCaption}\item[{i2c\+\_\+port\+\_\+t}]{port}{, }\item[{uint8\+\_\+t}]{addr}{, }\item[{uint8\+\_\+t}]{command}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{result\+\_\+buf}{, }\item[{size\+\_\+t}]{result\+\_\+len}{, }\item[{uint32\+\_\+t}]{delay\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Write a command and then read back a response after optional delay. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The I2C port to use \\
+\hline
+{\em addr} & The I2C address of the device \\
+\hline
+{\em command} & The command to send \\
+\hline
+{\em result\+\_\+buf} & The buffer to store the read data \\
+\hline
+{\em result\+\_\+len} & The length of the data to read \\
+\hline
+{\em delay\+\_\+ms} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{_i2_c__driver_8c_source_l00074}{74}} of file \mbox{\hyperlink{_i2_c__driver_8c_source}{I2\+C\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00076\ \ \ \ \ esp\_err\_t\ ret\ =\ \mbox{\hyperlink{_i2_c__driver_8c_a1e77487868bd901186531c7586e5b695}{i2c\_write}}(port,\ addr,\ \&command,\ 1);}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Command\ write\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{if}\ (delay\_ms\ >\ 0)\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ vTaskDelay(pdMS\_TO\_TICKS(delay\_ms));}
+\DoxyCodeLine{00084\ \ \ \ \ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ ret\ =\ \mbox{\hyperlink{_i2_c__driver_8c_ad69833b40fe7a02bba08f0d6625046ae}{i2c\_read}}(port,\ addr,\ result\_buf,\ result\_len);}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Data\ read\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00089\ \ \ \ \ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00092\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{_i2_c__driver_8c_source_l00052}{i2c\+\_\+read()}}, \mbox{\hyperlink{_i2_c__driver_8c_source_l00033}{i2c\+\_\+write()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00096}{read\+\_\+environment\+\_\+sensors()}}, and \mbox{\hyperlink{sensor__reader_8c_source_l00022}{read\+\_\+i2c\+\_\+sensor()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=282pt]{_i2_c__driver_8c_a95571d4154e8c1c332e70d97be239aa4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_i2_c__driver_8c_a95571d4154e8c1c332e70d97be239aa4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{_i2_c__driver_8c_a1e77487868bd901186531c7586e5b695}\index{I2C\_driver.c@{I2C\_driver.c}!i2c\_write@{i2c\_write}}
+\index{i2c\_write@{i2c\_write}!I2C\_driver.c@{I2C\_driver.c}}
+\doxysubsubsection{\texorpdfstring{i2c\_write()}{i2c\_write()}}
+{\footnotesize\ttfamily \label{_i2_c__driver_8c_a1e77487868bd901186531c7586e5b695} 
+esp\+\_\+err\+\_\+t i2c\+\_\+write (\begin{DoxyParamCaption}\item[{i2c\+\_\+port\+\_\+t}]{port}{, }\item[{uint8\+\_\+t}]{addr}{, }\item[{const uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Write data to an I2C device. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The I2C port to use \\
+\hline
+{\em addr} & The I2C address of the device \\
+\hline
+{\em data} & The data to write \\
+\hline
+{\em len} & The length of the data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{_i2_c__driver_8c_source_l00033}{33}} of file \mbox{\hyperlink{_i2_c__driver_8c_source}{I2\+C\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ i2c\_cmd\_handle\_t\ cmd\ =\ i2c\_cmd\_link\_create();}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordflow}{if}\ (!cmd)\ \textcolor{keywordflow}{return}\ ESP\_FAIL;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ i2c\_master\_start(cmd);}
+\DoxyCodeLine{00038\ \ \ \ \ i2c\_master\_write\_byte(cmd,\ (addr\ <<\ 1)\ |\ I2C\_MASTER\_WRITE,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00039\ \ \ \ \ i2c\_master\_write(cmd,\ data,\ len,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00040\ \ \ \ \ i2c\_master\_stop(cmd);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ esp\_err\_t\ ret\ =\ i2c\_master\_cmd\_begin(port,\ cmd,\ pdMS\_TO\_TICKS(1000));}
+\DoxyCodeLine{00043\ \ \ \ \ i2c\_cmd\_link\_delete(cmd);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Write\ failed:\ \%s"{}},\ esp\_err\_to\_name(ret));}
+\DoxyCodeLine{00047\ \ \ \ \ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00050\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{_i2_c__driver_8c_source_l00074}{i2c\+\_\+request\+\_\+and\+\_\+read()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{_i2_c__driver_8c_a1e77487868bd901186531c7586e5b695_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{_i2_c__driver_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{_i2_c__driver_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{I2C\_driver.c@{I2C\_driver.c}!TAG@{TAG}}
+\index{TAG@{TAG}!I2C\_driver.c@{I2C\_driver.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{_i2_c__driver_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}I2\+C\+\_\+\+DRIVER"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{_i2_c__driver_8c_source_l00005}{5}} of file \mbox{\hyperlink{_i2_c__driver_8c_source}{I2\+C\+\_\+driver.\+c}}.
+

@@ -1,0 +1,30 @@
+\doxysection{data\+\_\+sending.\+h}
+\hypertarget{data__sending_8h_source}{}\label{data__sending_8h_source}\index{main/Include/data\_sending.h@{main/Include/data\_sending.h}}
+\mbox{\hyperlink{data__sending_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ DATA\_SENDING\_H}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ DATA\_SENDING\_H}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{plant__system_8h}{plant\_system.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00007}00007\ \textcolor{comment}{//\ Initialize\ the\ data\ sender}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00008}00008\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8h_a499ab87794ec0dff62557552b4391cea}{data\_sender\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00010}00010\ \textcolor{comment}{//\ Configure\ ThingsBoard\ connection\ parameters}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00017}00017\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8h_ae64caee343488e6fcd0fc4c62835d065}{data\_sender\_configure}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ url,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ token);}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00019}00019\ \textcolor{comment}{//\ Send\ single\ telemetry\ value}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00026}00026\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8h_ace0e4e63c3c9d59ca99b009f66ce1b2c}{send\_telemetry}}(\textcolor{keywordtype}{float}\ temperature);}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00028}00028\ \textcolor{comment}{//\ Send\ multiple\ telemetry\ values\ in\ one\ payload}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00029}00029\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8h_ad428c7ad124470f28b7bd089ab303b3a}{send\_multiple\_telemetry}}(\textcolor{keywordtype}{float}\ temp,\ \textcolor{keywordtype}{float}\ humidity,\ \textcolor{keywordtype}{int}\ battery);}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00031}00031\ \textcolor{comment}{//\ Clean\ up\ resources}}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00038}00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8h_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00046}00046\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8h_a0e5d547949683da76ef30e7a1273c070}{data\_send\_plant\_system}}(\mbox{\hyperlink{structplant__system__t}{plant\_system\_t}}\ *system);}
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8h_source_l00048}00048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DATA\_SENDING\_H}}
+
+\end{DoxyCode}

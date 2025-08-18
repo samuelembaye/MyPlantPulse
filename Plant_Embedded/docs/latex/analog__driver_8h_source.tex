@@ -1,0 +1,34 @@
+\doxysection{analog\+\_\+driver.\+h}
+\hypertarget{analog__driver_8h_source}{}\label{analog__driver_8h_source}\index{main/Include/analog\_driver.h@{main/Include/analog\_driver.h}}
+\mbox{\hyperlink{analog__driver_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ ANALOG\_DRIVER\_H}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ ANALOG\_DRIVER\_H}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}sdkconfig.h"{}}\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00007}00007\ \textcolor{comment}{//\ \#include\ "{}driver/adc.h"{}}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00008}00008\ \textcolor{comment}{//\ Use\ the\ new\ ones:}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}esp\_adc/adc\_oneshot.h"{}}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}esp\_adc/adc\_cali.h"{}}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}esp\_adc/adc\_cali\_scheme.h"{}}\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00013}00013\ \textcolor{comment}{//\ Analog\ Configuration}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00014}\mbox{\hyperlink{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}{00014}}\ \textcolor{preprocessor}{\#define\ ANALOG\_MAX\_CHANNELS\ \ \ \ 8}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00015}\mbox{\hyperlink{analog__driver_8h_ab05e371a50a8fc11a27ecedf517f4824}{00015}}\ \textcolor{preprocessor}{\#define\ DEFAULT\_ANALOG\_CHANNEL\ ADC\_CHANNEL\_0\ \ }\textcolor{comment}{//\ \ if\ ADC1}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00016}\mbox{\hyperlink{analog__driver_8h_a37ddfc3df75d7b6dc95b7c9e914df4ed}{00016}}\ \textcolor{preprocessor}{\#define\ ANALOG\_ATTENUATION\ \ \ \ \ ADC\_ATTEN\_DB\_12}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00017}\mbox{\hyperlink{analog__driver_8h_a32cf51d076a233f9eb17378fa7d642f2}{00017}}\ \textcolor{preprocessor}{\#define\ ANALOG\_BITWIDTH\ \ \ \ \ \ \ \ ADC\_BITWIDTH\_DEFAULT}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00019}\mbox{\hyperlink{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557}{00019}}\ \textcolor{preprocessor}{\#define\ \ RAW\_MAX\ \ 3296}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00020}\mbox{\hyperlink{analog__driver_8h_af5b92503ba94b9dd0faba8f2f1e8e98c}{00020}}\ \textcolor{preprocessor}{\#define\ \ RAW\_MIN\ \ 1104}\textcolor{preprocessor}{}}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00029}00029\ esp\_err\_t\ \mbox{\hyperlink{analog__driver_8h_ae207d3189d465c80824c91a1192bb996}{soil\_moist\_driver\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00038}00038\ esp\_err\_t\ \mbox{\hyperlink{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16}{soil\_moist\_driver\_init\_channel}}(adc\_channel\_t\ channel);}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00049}00049\ esp\_err\_t\ \mbox{\hyperlink{analog__driver_8h_adf62603790db7baa6e0afa37f4884770}{soil\_moist\_driver\_read}}(adc\_channel\_t\ channel,\ \textcolor{keywordtype}{float}\ *value);}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00059}00059\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{analog__driver_8h_ac460e9f18fb2490079ba3b5b3f324166}{moisture\_raw\_to\_percent}}(uint16\_t\ raw);}
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{analog__driver_8h_source_l00061}00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ANALOG\_DRIVER\_H}}
+
+\end{DoxyCode}

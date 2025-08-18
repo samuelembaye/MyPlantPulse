@@ -1,11 +1,5 @@
 #include "sensor_init.h"
-#include "esp_log.h"
-#include "freertos/task.h"
-#include "I2C_driver.h"
-#include "spi_driver.h"
-#include "analog_driver.h"
-#include "esp_log.h"
-#include "freertos/task.h"
+
 
 static const char *TAG = "SENSOR_INIT";
 void wifi_http_init() {

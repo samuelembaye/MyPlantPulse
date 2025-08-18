@@ -1,0 +1,12 @@
+<map id="main/Include/sensor_init.h" name="main/Include/sensor_init.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="89,5,227,48"/>
+<area shape="rect" id="Node000002" href="$sensor__reader_8h.html" title=" " alt="" coords="89,96,227,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,64,161,96,156,96,156,64"/>
+<area shape="rect" id="Node000003" href="$main_8c.html" title=" " alt="" coords="5,187,98,213"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="115,60,95,77,79,97,68,120,61,145,55,187,49,186,56,144,63,119,75,95,91,73,111,56"/>
+<area shape="rect" id="Node000005" href="$sensor__init_8c.html" title=" " alt="" coords="252,104,401,131"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="212,53,303,101,301,106,210,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="120,151,70,188,67,184,117,146"/>
+<area shape="rect" id="Node000004" href="$sensor__reader_8c.html" title=" " alt="" coords="122,187,290,213"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="181,151,201,185,196,187,176,154"/>
+</map>

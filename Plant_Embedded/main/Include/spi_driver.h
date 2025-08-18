@@ -87,7 +87,12 @@
 #define BME680_REG_HUMID_MSB     0x25
 #define BME680_REG_RESET         0x60
 #define BME680_CHIP_ID          0x61
+#define PAGE_SELECT_BIT         (1 << 4) // Bit to select memory page
 
+
+
+#define BME680_REG_CALIB_START1 0x89
+#define BME680_REG_CALIB_START2 0xE1
 // SPI Host Device Types
 
 // // SPI Configuration
@@ -125,6 +130,14 @@ typedef struct {
     int8_t par_h7;
 } bme680_calib_data;
 
+typedef struct {
+    float temperature;
+    float pressure;
+    float humidity;
+    float gas_resistance;
+} bme680_data_t;
+// Global calibration variable
+extern bme680_calib_data g_calib;
 // SPI Configuration structure
 typedef struct {
     spi_host_device_t host;
@@ -150,5 +163,14 @@ bool bme680_read_sensor_data(spi_device_handle_t handle, float *temperature, flo
 // Debug/Test Functions
 void spi_test_gpio(gpio_num_t pin);
 void spi_print_config(const spi_config_t *config);
+bool bme680_read_all_sensors(spi_device_handle_t spi, bme680_data_t *data);
+void print_sensor_data(spi_device_handle_t spi) ;
+float compensate_temperature(int32_t raw_temp_adc, const bme680_calib_data *calib);
+float compensate_pressure(int32_t raw_pres_adc, const bme680_calib_data *calib);
+float compensate_humidity(int32_t raw_hum_adc, const bme680_calib_data *calib);
+float compensate_gas_resistance(uint16_t raw_gas_adc, uint8_t gas_range);
+bool bme680_trigger_forced_measurement(spi_device_handle_t spi);
+
+esp_err_t bme680_set_spi_mem_page(spi_device_handle_t handle, uint8_t page);
 
 #endif // SPI_DRIVER_H

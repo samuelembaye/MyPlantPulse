@@ -1,0 +1,30 @@
+\doxysection{wifi\+\_\+communication.\+h}
+\hypertarget{wifi__communication_8h_source}{}\label{wifi__communication_8h_source}\index{main/Include/wifi\_communication.h@{main/Include/wifi\_communication.h}}
+\mbox{\hyperlink{wifi__communication_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ WIFI\_COMMUNICATION\_H}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ WIFI\_COMMUNICATION\_H}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}esp\_wifi.h"{}}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}esp\_event.h"{}}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}esp\_netif.h"{}}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00009}00009\ \textcolor{comment}{//\ Configuration\ -\/\ MUST\ MODIFY\ THESE!}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00010}\mbox{\hyperlink{wifi__communication_8h_a4e435db1442c381ccba7d9208da49cd6}{00010}}\ \textcolor{preprocessor}{\#define\ TARGET\_SSID\ \ "{}Sam"{}\ \ }\textcolor{comment}{//\ Your\ network\ name}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00011}00011\ \textcolor{comment}{//\ \#define\ TARGET\_SSID\ \ "{}plant"{}\ \ //\ Your\ network\ name}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00012}\mbox{\hyperlink{wifi__communication_8h_a6173b6e17d8d31051307bc24e9a6a008}{00012}}\ \textcolor{preprocessor}{\#define\ TARGET\_PASS\ \ "{}123456qwert"{}\ }\textcolor{comment}{//\ Your\ password}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00014}00014\ \textcolor{comment}{//\ Function\ declarations}}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00015}00015\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{wifi__communication_8h_a46bd5cde5e4ebd8c011f7ad4ed4418ff}{auth\_mode\_str}}(wifi\_auth\_mode\_t\ auth);}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00016}00016\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wifi__communication_8h_ab66d55f181fffe773a349abe9066c51e}{scan\_networks}}();}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00017}00017\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wifi__communication_8h_a36e6b0804997bb59cfeb0aebbb486de6}{wifi\_event\_handler}}(\textcolor{keywordtype}{void}*\ arg,\ esp\_event\_base\_t\ event\_base,\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00018}00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int32\_t\ event\_id,\ \textcolor{keywordtype}{void}*\ event\_data);}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00019}00019\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wifi__communication_8h_a480ff1ac84313e1970dfe1f74d55f43d}{connect\_to\_network}}();}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00020}00020\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{wifi__communication_8h_af67410a15ecc24ecef0e5abce0c5b30c}{wifi\_init}}();}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00021}00021\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{wifi__communication_8h_ac2e99f68c3fb924e301871f4388ccc51}{wifi\_is\_connected}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00022}00022\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{wifi__communication_8h_acdb332fa2a49034eb27ad2002e815cca}{wait\_for\_network}}();}
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{wifi__communication_8h_source_l00024}00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WIFI\_COMMUNICATION\_H}}
+
+\end{DoxyCode}

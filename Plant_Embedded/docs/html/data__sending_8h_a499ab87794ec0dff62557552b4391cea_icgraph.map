@@ -1,0 +1,20 @@
+<map id="data_sender_init" name="data_sender_init">
+<area shape="rect" id="Node000001" title=" " alt="" coords="508,81,625,108"/>
+<area shape="rect" id="Node000002" href="$wifi__data__send__main_8c.html#abce06be17fc37d675118a678a8100a36" title=" " alt="" coords="338,5,416,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="525,76,459,46,416,32,417,27,461,42,527,72"/>
+<area shape="rect" id="Node000003" href="$data__sending_8c.html#a0e5d547949683da76ef30e7a1273c070" title="Send the plant system data to ThingsBoard." alt="" coords="294,56,460,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="493,88,461,83,461,78,493,82"/>
+<area shape="rect" id="Node000006" href="$init__all_8c.html#a5418ba27f0c8ed60987da060b7d4f9ea" title=" " alt="" coords="312,107,442,133"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="493,107,443,114,442,109,493,102"/>
+<area shape="rect" id="Node000008" href="$sensor__init_8c.html#a93693789be18b89d06f78b09a79c8d20" title=" " alt="" coords="330,157,424,184"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="527,118,461,148,426,160,424,155,459,143,525,113"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#aae81da9577bfb3b425098e2436391cf4" title=" " alt="" coords="132,56,245,83"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="279,72,245,72,245,67,279,67"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="5,107,83,133"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="135,91,84,109,82,104,133,86"/>
+<area shape="rect" id="Node000007" href="$init__all_8c.html#a2b7a0a4c483f18b1ae7f5617742d97e1" title=" " alt="" coords="131,107,246,133"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="297,123,246,123,246,117,297,117"/>
+<area shape="rect" id="Node000009" href="$sensor__init_8c.html#a2940c78ab88bfe4f94ae3663d8f4c848" title=" " alt="" coords="133,157,244,184"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="314,173,244,173,244,168,314,168"/>
+<area shape="poly" id="edge9_Node000009_Node000005" title=" " alt="" coords="133,154,82,136,84,131,135,149"/>
+</map>

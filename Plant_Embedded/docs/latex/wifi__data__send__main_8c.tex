@@ -1,0 +1,150 @@
+\doxysection{main/wifi\+\_\+data\+\_\+send\+\_\+main.c File Reference}
+\hypertarget{wifi__data__send__main_8c}{}\label{wifi__data__send__main_8c}\index{main/wifi\_data\_send\_main.c@{main/wifi\_data\_send\_main.c}}
+{\ttfamily \#include "{}wifi\+\_\+communication.\+h"{}}\newline
+{\ttfamily \#include "{}data\+\_\+sending.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/\+Free\+RTOS.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/task.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+netif.\+h"{}}\newline
+{\ttfamily \#include $<$netdb.\+h$>$}\newline
+Include dependency graph for wifi\+\_\+data\+\_\+send\+\_\+main.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__data__send__main_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{wifi__data__send__main_8c_abce06be17fc37d675118a678a8100a36}{app\+\_\+main}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{wifi__data__send__main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}Main"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{wifi__data__send__main_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{wifi__data__send__main_8c_abce06be17fc37d675118a678a8100a36}\index{wifi\_data\_send\_main.c@{wifi\_data\_send\_main.c}!app\_main@{app\_main}}
+\index{app\_main@{app\_main}!wifi\_data\_send\_main.c@{wifi\_data\_send\_main.c}}
+\doxysubsubsection{\texorpdfstring{app\_main()}{app\_main()}}
+{\footnotesize\ttfamily \label{wifi__data__send__main_8c_abce06be17fc37d675118a678a8100a36} 
+void app\+\_\+main (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{15}} of file \mbox{\hyperlink{wifi__data__send__main_8c_source}{wifi\+\_\+data\+\_\+send\+\_\+main.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ 1.\ Storage\ Initialization}}
+\DoxyCodeLine{00017\ \ \ \ \ ESP\_ERROR\_CHECK(nvs\_flash\_init());}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ 2.\ WiFi\ Setup}}
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{wifi__communication_8h_af67410a15ecc24ecef0e5abce0c5b30c}{wifi\_init}}();}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{wifi__communication_8h_ab66d55f181fffe773a349abe9066c51e}{scan\_networks}}();}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{wifi__communication_8h_a480ff1ac84313e1970dfe1f74d55f43d}{connect\_to\_network}}();}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ 3.\ Critical\ Network\ Wait\ (VERIFIED)}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ if\ (!wait\_for\_network())\ \{}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ ESP\_LOGE(TAG,\ "{}Aborting\ -\/\ network\ failed"{});}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ return;\ //\ Stop\ if\ network\ never\ comes\ up}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ 4.\ Data\ Sender\ Initialization}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{wifi__communication_8h_ac2e99f68c3fb924e301871f4388ccc51}{wifi\_is\_connected}}())\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}WiFi\ is\ connected,\ initializing\ data\ sender..."{}});}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8h_a499ab87794ec0dff62557552b4391cea}{data\_sender\_init}}();\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}\ initializing\ data\ sender\ wating..."{}});}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ vTaskDelay(pdMS\_TO\_TICKS(1000));}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}WiFi\ not\ connected,\ waiting..."{}});}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ vTaskDelay(pdMS\_TO\_TICKS(1000));}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00045\ \ \ \ \ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ 3.\ Critical\ Network\ Wait\ (VERIFIED)}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{wifi__communication_8h_acdb332fa2a49034eb27ad2002e815cca}{wait\_for\_network}}())\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Aborting\ -\/\ network\ failed"{}});}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\ \textcolor{comment}{//\ Stop\ if\ network\ never\ comes\ up}}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{float}\ temp\ =\ 25.0f;\ \ \textcolor{comment}{//\ Simulated\ temperature}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{float}\ humidity\ =\ 50.0f;\ \textcolor{comment}{//\ Simulated\ humidity}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{int}\ battery\ =\ 100;\ \textcolor{comment}{//\ Simulated\ battery\ level}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ A.\ Send\ Data\ (with\ dual\ verification)}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ 5.\ Main\ Loop\ (TESTED)}}
+\DoxyCodeLine{00059\ \ \ \ \ TickType\_t\ last\_wake\ =\ xTaskGetTickCount();}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordflow}{while}\ (1)\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{wifi__communication_8h_ac2e99f68c3fb924e301871f4388ccc51}{wifi\_is\_connected}}()\ \&\&\ esp\_netif\_is\_netif\_up(esp\_netif\_get\_handle\_from\_ifkey(\textcolor{stringliteral}{"{}WIFI\_STA\_DEF"{}})))\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Your\ 45°C\ temperature\ payload}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ (!send\_telemetry(45.0f))\ \{}}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \ \ \ \ ESP\_LOGW(TAG,\ "{}Failed\ to\ send\ telemetry"{});}}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data__sending_8h_ad428c7ad124470f28b7bd089ab303b3a}{send\_multiple\_telemetry}}(temp,\ humidity,\ battery))\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Multiple\ telemetry\ data\ sent\ successfully"{}});}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ send\ multiple\ telemetry"{}});\ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ESP\_LOGI(TAG,\ "{}WiFi\ is\ connected,\ initializing\ data\ sender..."{});}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ data\_sender\_init();\ }}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ temp\ +=\ 0.1f;\ \textcolor{comment}{//\ Simulate\ temperature\ change}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ humidity\ +=\ 0.2f;\ \textcolor{comment}{//\ Simulate\ humidity\ change}}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ battery\ -\/=\ 1;\ \textcolor{comment}{//\ Simulate\ battery\ drain}}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Data\ sent:\ Temp=\%.1f,\ Humidity=\%.1f,\ Battery=\%d\%\%"{}},\ temp,\ humidity,\ battery);}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ B.\ Precise\ 30-\/second\ Interval\ (VALIDATED)}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ vTaskDelayUntil(\&last\_wake,\ pdMS\_TO\_TICKS(5000));}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ C.\ Periodic\ Scan\ (every\ 2\ minutes)}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ uint8\_t\ scan\_count\ =\ 0;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (++scan\_count\ >=\ 4)\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{wifi__communication_8h_ab66d55f181fffe773a349abe9066c51e}{scan\_networks}}();}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ scan\_count\ =\ 0;}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \}}
+\DoxyCodeLine{00090\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{wifi__communication_8c_source_l00066}{connect\+\_\+to\+\_\+network()}}, \mbox{\hyperlink{data__sending_8c_source_l00026}{data\+\_\+sender\+\_\+init()}}, \mbox{\hyperlink{wifi__communication_8c_source_l00023}{scan\+\_\+networks()}}, \mbox{\hyperlink{data__sending_8c_source_l00082}{send\+\_\+multiple\+\_\+telemetry()}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, \mbox{\hyperlink{wifi__communication_8c_source_l00103}{wait\+\_\+for\+\_\+network()}}, \mbox{\hyperlink{wifi__communication_8c_source_l00086}{wifi\+\_\+init()}}, and \mbox{\hyperlink{wifi__communication_8c_source_l00098}{wifi\+\_\+is\+\_\+connected()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__data__send__main_8c_abce06be17fc37d675118a678a8100a36_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{wifi__data__send__main_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{wifi__data__send__main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{wifi\_data\_send\_main.c@{wifi\_data\_send\_main.c}!TAG@{TAG}}
+\index{TAG@{TAG}!wifi\_data\_send\_main.c@{wifi\_data\_send\_main.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{wifi__data__send__main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}Main"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__data__send__main_8c_source_l00010}{10}} of file \mbox{\hyperlink{wifi__data__send__main_8c_source}{wifi\+\_\+data\+\_\+send\+\_\+main.\+c}}.
+

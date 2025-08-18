@@ -1,0 +1,389 @@
+\doxysection{main/src/wifi\+\_\+communication.c File Reference}
+\hypertarget{wifi__communication_8c}{}\label{wifi__communication_8c}\index{main/src/wifi\_communication.c@{main/src/wifi\_communication.c}}
+{\ttfamily \#include "{}wifi\+\_\+communication.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+netif.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+{\ttfamily \#include "{}driver/gpio.\+h"{}}\newline
+Include dependency graph for wifi\+\_\+communication.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{wifi__communication_8c_a46bd5cde5e4ebd8c011f7ad4ed4418ff}{auth\+\_\+mode\+\_\+str}} (wifi\+\_\+auth\+\_\+mode\+\_\+t auth)
+\item 
+void \mbox{\hyperlink{wifi__communication_8c_ab66d55f181fffe773a349abe9066c51e}{scan\+\_\+networks}} ()
+\item 
+void \mbox{\hyperlink{wifi__communication_8c_a36e6b0804997bb59cfeb0aebbb486de6}{wifi\+\_\+event\+\_\+handler}} (void \texorpdfstring{$\ast$}{*}arg, esp\+\_\+event\+\_\+base\+\_\+t event\+\_\+base, int32\+\_\+t event\+\_\+id, void \texorpdfstring{$\ast$}{*}event\+\_\+data)
+\item 
+void \mbox{\hyperlink{wifi__communication_8c_a480ff1ac84313e1970dfe1f74d55f43d}{connect\+\_\+to\+\_\+network}} ()
+\item 
+void \mbox{\hyperlink{wifi__communication_8c_af67410a15ecc24ecef0e5abce0c5b30c}{wifi\+\_\+init}} ()
+\item 
+bool \mbox{\hyperlink{wifi__communication_8c_ac2e99f68c3fb924e301871f4388ccc51}{wifi\+\_\+is\+\_\+connected}} (void)
+\item 
+bool \mbox{\hyperlink{wifi__communication_8c_acdb332fa2a49034eb27ad2002e815cca}{wait\+\_\+for\+\_\+network}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{wifi__communication_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}Wi\+Fi\+Scanner"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{wifi__communication_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{wifi__communication_8c_a46bd5cde5e4ebd8c011f7ad4ed4418ff}\index{wifi\_communication.c@{wifi\_communication.c}!auth\_mode\_str@{auth\_mode\_str}}
+\index{auth\_mode\_str@{auth\_mode\_str}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{auth\_mode\_str()}{auth\_mode\_str()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_a46bd5cde5e4ebd8c011f7ad4ed4418ff} 
+const char \texorpdfstring{$\ast$}{*} auth\+\_\+mode\+\_\+str (\begin{DoxyParamCaption}\item[{wifi\+\_\+auth\+\_\+mode\+\_\+t}]{auth}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00011}{11}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordflow}{switch}(auth)\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ WIFI\_AUTH\_OPEN:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Open"{}};}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ WIFI\_AUTH\_WEP:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WEP"{}};}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ WIFI\_AUTH\_WPA\_PSK:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WPA"{}};}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ WIFI\_AUTH\_WPA2\_PSK:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WPA2"{}};}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ WIFI\_AUTH\_WPA\_WPA2\_PSK:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}WPA/WPA2"{}};}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Unknown"{}};}
+\DoxyCodeLine{00019\ \ \ \ \ \}}
+\DoxyCodeLine{00020\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \mbox{\hyperlink{wifi__communication_8c_source_l00023}{scan\+\_\+networks()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_a46bd5cde5e4ebd8c011f7ad4ed4418ff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_a480ff1ac84313e1970dfe1f74d55f43d}\index{wifi\_communication.c@{wifi\_communication.c}!connect\_to\_network@{connect\_to\_network}}
+\index{connect\_to\_network@{connect\_to\_network}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{connect\_to\_network()}{connect\_to\_network()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_a480ff1ac84313e1970dfe1f74d55f43d} 
+void connect\+\_\+to\+\_\+network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00066}{66}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ wifi\_config\_t\ wifi\_config\ =\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ .sta\ =\ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ .ssid\ =\ \mbox{\hyperlink{wifi__communication_8h_a4e435db1442c381ccba7d9208da49cd6}{TARGET\_SSID}},}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ .password\ =\ \mbox{\hyperlink{wifi__communication_8h_a6173b6e17d8d31051307bc24e9a6a008}{TARGET\_PASS}},}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ .threshold\ =\ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .authmode\ =\ WIFI\_AUTH\_WPA2\_PSK}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00075\ \ \ \ \ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_set\_config(ESP\_IF\_WIFI\_STA,\ \&wifi\_config));}
+\DoxyCodeLine{00078\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_event\_handler\_instance\_register(WIFI\_EVENT,\ ESP\_EVENT\_ANY\_ID,\ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{wifi__communication_8h_a36e6b0804997bb59cfeb0aebbb486de6}{wifi\_event\_handler}},\ NULL,\ NULL));}
+\DoxyCodeLine{00080\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_event\_handler\_instance\_register(IP\_EVENT,\ IP\_EVENT\_STA\_GOT\_IP,\ }
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{wifi__communication_8h_a36e6b0804997bb59cfeb0aebbb486de6}{wifi\_event\_handler}},\ NULL,\ NULL));}
+\DoxyCodeLine{00082\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Connecting\ to\ \%s..."{}},\ \mbox{\hyperlink{wifi__communication_8h_a4e435db1442c381ccba7d9208da49cd6}{TARGET\_SSID}});}
+\DoxyCodeLine{00083\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_connect());}
+\DoxyCodeLine{00084\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, \mbox{\hyperlink{wifi__communication_8h_source_l00012}{TARGET\+\_\+\+PASS}}, \mbox{\hyperlink{wifi__communication_8h_source_l00010}{TARGET\+\_\+\+SSID}}, and \mbox{\hyperlink{wifi__communication_8c_source_l00050}{wifi\+\_\+event\+\_\+handler()}}.
+
+
+
+Referenced by \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{app\+\_\+main()}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=317pt]{wifi__communication_8c_a480ff1ac84313e1970dfe1f74d55f43d_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_a480ff1ac84313e1970dfe1f74d55f43d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_ab66d55f181fffe773a349abe9066c51e}\index{wifi\_communication.c@{wifi\_communication.c}!scan\_networks@{scan\_networks}}
+\index{scan\_networks@{scan\_networks}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{scan\_networks()}{scan\_networks()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_ab66d55f181fffe773a349abe9066c51e} 
+void scan\+\_\+networks (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00023}{23}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00024\ \ \ \ \ wifi\_scan\_config\_t\ scan\_conf\ =\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ .ssid\ =\ NULL,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ .bssid\ =\ NULL,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ .channel\ =\ 0,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ .scan\_time\ =\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ .active\ =\ \{\ .min\ =\ 120,\ .max\ =\ 300\ \},}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ .passive\ =\ 300}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \},}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ .show\_hidden\ =\ \textcolor{keyword}{true}}
+\DoxyCodeLine{00033\ \ \ \ \ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Scanning..."{}});}
+\DoxyCodeLine{00036\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_scan\_start(\&scan\_conf,\ \textcolor{keyword}{true}));}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ uint16\_t\ ap\_count\ =\ 10;}
+\DoxyCodeLine{00039\ \ \ \ \ wifi\_ap\_record\_t\ ap\_info[10];}
+\DoxyCodeLine{00040\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_scan\_get\_ap\_records(\&ap\_count,\ ap\_info));}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Found\ \%d\ networks:"{}},\ ap\_count);}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ ap\_count;\ i++)\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}\%02d.\ \%-\/32s\ RSSI:\ \%3d\ dBm\ |\ Channel:\ \%2d\ |\ Auth:\ \%s"{}},}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i+1,\ ap\_info[i].ssid,\ ap\_info[i].rssi,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ap\_info[i].primary,\ \mbox{\hyperlink{wifi__communication_8c_a46bd5cde5e4ebd8c011f7ad4ed4418ff}{auth\_mode\_str}}(ap\_info[i].authmode));}
+\DoxyCodeLine{00047\ \ \ \ \ \}}
+\DoxyCodeLine{00048\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{wifi__communication_8c_source_l00011}{auth\+\_\+mode\+\_\+str()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{app\+\_\+main()}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=279pt]{wifi__communication_8c_ab66d55f181fffe773a349abe9066c51e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_ab66d55f181fffe773a349abe9066c51e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_acdb332fa2a49034eb27ad2002e815cca}\index{wifi\_communication.c@{wifi\_communication.c}!wait\_for\_network@{wait\_for\_network}}
+\index{wait\_for\_network@{wait\_for\_network}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{wait\_for\_network()}{wait\_for\_network()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_acdb332fa2a49034eb27ad2002e815cca} 
+bool wait\+\_\+for\+\_\+network (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00103}{103}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00104\ \ \ \ \ esp\_netif\_t\ *netif\ =\ esp\_netif\_get\_handle\_from\_ifkey(\textcolor{stringliteral}{"{}WIFI\_STA\_DEF"{}});}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordflow}{if}\ (!netif)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ Wait\ for\ IP\ assignment}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 60;\ i++)\ \{\ \textcolor{comment}{//\ 60s\ timeout\ (60000ms\ *\ 60)}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ esp\_netif\_ip\_info\_t\ ip\_info;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (esp\_netif\_get\_ip\_info(netif,\ \&ip\_info)\ ==\ ESP\_OK\ \&\&\ ip\_info.ip.addr\ !=\ 0)\ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Got\ IP:\ "{}}\ IPSTR,\ IP2STR(\&ip\_info.ip));}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ >>>\ ADD\ THIS\ PING\ TEST\ HERE\ <<<}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Testing\ internet\ connectivity..."{}});}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (system(\textcolor{stringliteral}{"{}ping\ -\/c\ 2\ 8.8.8.8"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Internet\ connection\ working!"{}});}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}No\ internet\ access\ despite\ having\ IP"{}});}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Testing\ internet\ connectivity..."{}});}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (system(\textcolor{stringliteral}{"{}ping\ -\/c\ 2\ 8.8.8.8"{}})\ ==\ 0)\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Internet\ connection\ working!"{}});}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}No\ internet\ access\ despite\ having\ IP"{}});}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ >>>\ END\ OF\ ADDED\ CODE\ <<<}}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ vTaskDelay(pdMS\_TO\_TICKS(60000));}
+\DoxyCodeLine{00133\ \ \ \ \ \}}
+\DoxyCodeLine{00134\ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Network\ timeout"{}});}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00136\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{app\+\_\+main()}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_acdb332fa2a49034eb27ad2002e815cca_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_a36e6b0804997bb59cfeb0aebbb486de6}\index{wifi\_communication.c@{wifi\_communication.c}!wifi\_event\_handler@{wifi\_event\_handler}}
+\index{wifi\_event\_handler@{wifi\_event\_handler}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{wifi\_event\_handler()}{wifi\_event\_handler()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_a36e6b0804997bb59cfeb0aebbb486de6} 
+void wifi\+\_\+event\+\_\+handler (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{, }\item[{esp\+\_\+event\+\_\+base\+\_\+t}]{event\+\_\+base}{, }\item[{int32\+\_\+t}]{event\+\_\+id}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{event\+\_\+data}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00050}{50}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{if}\ (event\_base\ ==\ WIFI\_EVENT)\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (event\_id\ ==\ WIFI\_EVENT\_STA\_CONNECTED)\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Connected\ to\ \%s"{}},\ \mbox{\hyperlink{wifi__communication_8h_a4e435db1442c381ccba7d9208da49cd6}{TARGET\_SSID}});}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (event\_id\ ==\ WIFI\_EVENT\_STA\_DISCONNECTED)\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ wifi\_event\_sta\_disconnected\_t*\ disc\ =\ (wifi\_event\_sta\_disconnected\_t*)\ event\_data;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Disconnected\ (Reason:\ \%d),\ reconnecting..."{}},\ disc-\/>reason);}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ esp\_wifi\_connect();}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00060\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (event\_base\ ==\ IP\_EVENT\ \&\&\ event\_id\ ==\ IP\_EVENT\_STA\_GOT\_IP)\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ ip\_event\_got\_ip\_t*\ \textcolor{keyword}{event}\ =\ (ip\_event\_got\_ip\_t*)\ event\_data;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Got\ IP:\ "{}}\ IPSTR,\ IP2STR(\&event-\/>ip\_info.ip));}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{wifi__communication_8h_source_l00010}{TARGET\+\_\+\+SSID}}.
+
+
+
+Referenced by \mbox{\hyperlink{wifi__communication_8c_source_l00066}{connect\+\_\+to\+\_\+network()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_a36e6b0804997bb59cfeb0aebbb486de6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_af67410a15ecc24ecef0e5abce0c5b30c}\index{wifi\_communication.c@{wifi\_communication.c}!wifi\_init@{wifi\_init}}
+\index{wifi\_init@{wifi\_init}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{wifi\_init()}{wifi\_init()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_af67410a15ecc24ecef0e5abce0c5b30c} 
+void wifi\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00086}{86}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00087\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_netif\_init());}
+\DoxyCodeLine{00088\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_event\_loop\_create\_default());}
+\DoxyCodeLine{00089\ \ \ \ \ esp\_netif\_create\_default\_wifi\_sta();}
+\DoxyCodeLine{00090\ \ \ \ \ }
+\DoxyCodeLine{00091\ \ \ \ \ wifi\_init\_config\_t\ cfg\ =\ WIFI\_INIT\_CONFIG\_DEFAULT();}
+\DoxyCodeLine{00092\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_init(\&cfg));}
+\DoxyCodeLine{00093\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_set\_mode(WIFI\_MODE\_STA));}
+\DoxyCodeLine{00094\ \ \ \ \ ESP\_ERROR\_CHECK(esp\_wifi\_start());}
+\DoxyCodeLine{00095\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{app\+\_\+main()}}, \mbox{\hyperlink{init__all_8c_source_l00037}{init\+\_\+network\+\_\+stack()}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_af67410a15ecc24ecef0e5abce0c5b30c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{wifi__communication_8c_ac2e99f68c3fb924e301871f4388ccc51}\index{wifi\_communication.c@{wifi\_communication.c}!wifi\_is\_connected@{wifi\_is\_connected}}
+\index{wifi\_is\_connected@{wifi\_is\_connected}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{wifi\_is\_connected()}{wifi\_is\_connected()}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_ac2e99f68c3fb924e301871f4388ccc51} 
+bool wifi\+\_\+is\+\_\+connected (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00098}{98}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00099\ \ \ \ \ wifi\_ap\_record\_t\ ap\_info;}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordflow}{return}\ (esp\_wifi\_sta\_get\_ap\_info(\&ap\_info)\ ==\ ESP\_OK);}
+\DoxyCodeLine{00101\ \}}
+
+\end{DoxyCode}
+
+
+Referenced by \mbox{\hyperlink{wifi__data__send__main_8c_source_l00015}{app\+\_\+main()}}, \mbox{\hyperlink{main_8c_source_l00043}{data\+\_\+send\+\_\+task()}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{wifi__communication_8c_ac2e99f68c3fb924e301871f4388ccc51_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-var-members}
+\Hypertarget{wifi__communication_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{wifi__communication_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{wifi\_communication.c@{wifi\_communication.c}!TAG@{TAG}}
+\index{TAG@{TAG}!wifi\_communication.c@{wifi\_communication.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{wifi__communication_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}Wi\+Fi\+Scanner"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{wifi__communication_8c_source_l00009}{9}} of file \mbox{\hyperlink{wifi__communication_8c_source}{wifi\+\_\+communication.\+c}}.
+

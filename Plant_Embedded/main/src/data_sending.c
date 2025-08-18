@@ -129,3 +129,55 @@ bool data_send_plant_system(plant_system_t *system) {
     cJSON_Delete(root);
     return result;
 }
+
+bool fetch_and_process_rpc(plant_system_t *system) {
+    esp_http_client_config_t config = {
+        .url = tb_url,
+        .method = HTTP_METHOD_GET,
+        .timeout_ms = 10000,
+    };
+
+    esp_http_client_handle_t rpc_client = esp_http_client_init(&config);
+    if (!rpc_client) {
+        ESP_LOGE("RPC", "Failed to init RPC client");
+        return false;
+    }
+
+    esp_err_t err = esp_http_client_perform(rpc_client);
+    if (err != ESP_OK) {
+        ESP_LOGE("RPC", "HTTP GET failed: %s", esp_err_to_name(err));
+        esp_http_client_cleanup(rpc_client);
+        return false;
+    }
+
+    int len = esp_http_client_get_content_length(rpc_client);
+    char *buffer = malloc(len + 1);
+    if (buffer) {
+        esp_http_client_read(rpc_client, buffer, len);
+        buffer[len] = '\0';
+        ESP_LOGI("RPC", "Received RPC: %s", buffer);
+
+        cJSON *root = cJSON_Parse(buffer);
+        if (root) {
+            cJSON *method = cJSON_GetObjectItem(root, "method");
+            cJSON *params = cJSON_GetObjectItem(root, "params");
+
+            if (cJSON_IsString(method)) {
+                if (strcmp(method->valuestring, "turnOnPump") == 0) {
+                    ESP_LOGI("RPC", "Turning on pump");
+                    pump_on(); // your plant_system pump control
+                }
+                else if (strcmp(method->valuestring, "waterPlant") == 0 && cJSON_IsNumber(params)) {
+                    int plant_id = params->valueint;
+                    ESP_LOGI("RPC", "Watering plant %d", plant_id);
+                    water_specific_plant(system, plant_id);
+                }
+            }
+            cJSON_Delete(root);
+        }
+        free(buffer);
+    }
+
+    esp_http_client_cleanup(rpc_client);
+    return true;
+}

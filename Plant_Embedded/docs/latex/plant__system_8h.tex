@@ -1,0 +1,547 @@
+\doxysection{main/\+Include/plant\+\_\+system.h File Reference}
+\hypertarget{plant__system_8h}{}\label{plant__system_8h}\index{main/Include/plant\_system.h@{main/Include/plant\_system.h}}
+{\ttfamily \#include "{}freertos/\+Free\+RTOS.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/queue.\+h"{}}\newline
+{\ttfamily \#include "{}driver/gpio.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+adc/adc\+\_\+oneshot.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}driver/spi\+\_\+master.\+h"{}}\newline
+{\ttfamily \#include "{}driver/i2c.\+h"{}}\newline
+{\ttfamily \#include "{}I2\+C\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}spi\+\_\+driver.\+h"{}}\newline
+Include dependency graph for plant\+\_\+system.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structplant__t}{plant\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{structplant__config__t}{plant\+\_\+config\+\_\+t}}
+\item 
+struct \mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{plant__system_8h_a19425d6d52ccedd1639dd04684e4acf0}{PUMP\+\_\+\+GPIO}}~9
+\begin{DoxyCompactList}\small\item\em GPIO pin for the water pump. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\+\_\+\+PLANTS}}~8
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{plant__system_8h_a84197955ef33595fe24ec528cfa2e580}{plant\+\_\+system\+\_\+init}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system, uint8\+\_\+t pump\+\_\+gpio)
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{plant__system_8h_a28a7e27ebd611e644252354116c1b4ca}{plant\+\_\+system\+\_\+add\+\_\+plant}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system, uint8\+\_\+t plant\+\_\+id, adc\+\_\+channel\+\_\+t moisture\+\_\+channel, uint8\+\_\+t valve\+\_\+gpio, float moisture\+\_\+threshold, uint16\+\_\+t watering\+\_\+duration\+\_\+ms)
+\item 
+void \mbox{\hyperlink{plant__system_8h_adade0cf458264c3071a0aa1f867f193b}{read\+\_\+all\+\_\+soil\+\_\+moisture}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system)
+\item 
+void \mbox{\hyperlink{plant__system_8h_a3435a8e7c141934659ae2e3bda1e7f4f}{check\+\_\+plants\+\_\+moisture}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system)
+\item 
+void \mbox{\hyperlink{plant__system_8h_a8933f71a073df54f3654ee6570ca746a}{water\+\_\+queued\+\_\+plants}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system)
+\item 
+void \mbox{\hyperlink{plant__system_8h_a8bce087578d0c66954b6e2696f88cfb4}{check\+\_\+watering\+\_\+needs}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system)
+\item 
+bool \mbox{\hyperlink{plant__system_8h_a6e03034d9061e07d5aaa510c92cb1d93}{read\+\_\+environment\+\_\+sensors}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system, i2c\+\_\+port\+\_\+t i2c\+\_\+port, spi\+\_\+device\+\_\+handle\+\_\+t \mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\+\_\+handle}})
+\item 
+void \mbox{\hyperlink{plant__system_8h_a5a18877d2ef4482c70c684c9f86dca41}{log\+\_\+environment\+\_\+data}} (\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}system)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{plant__system_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{plant__system_8h_a01435511ebac0efae460100a8fe03580}\index{plant\_system.h@{plant\_system.h}!MAX\_PLANTS@{MAX\_PLANTS}}
+\index{MAX\_PLANTS@{MAX\_PLANTS}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_PLANTS}{MAX\_PLANTS}}
+{\footnotesize\ttfamily \label{plant__system_8h_a01435511ebac0efae460100a8fe03580} 
+\#define MAX\+\_\+\+PLANTS~8}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00018}{18}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00034}{plant\+\_\+system\+\_\+add\+\_\+plant()}}, \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}, and \mbox{\hyperlink{plant__system_8c_source_l00145}{water\+\_\+queued\+\_\+plants()}}.
+
+\Hypertarget{plant__system_8h_a19425d6d52ccedd1639dd04684e4acf0}\index{plant\_system.h@{plant\_system.h}!PUMP\_GPIO@{PUMP\_GPIO}}
+\index{PUMP\_GPIO@{PUMP\_GPIO}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{PUMP\_GPIO}{PUMP\_GPIO}}
+{\footnotesize\ttfamily \label{plant__system_8h_a19425d6d52ccedd1639dd04684e4acf0} 
+\#define PUMP\+\_\+\+GPIO~9}
+
+
+
+GPIO pin for the water pump. 
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8h_source_l00017}{17}} of file \mbox{\hyperlink{plant__system_8h_source}{plant\+\_\+system.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00088}{app\+\_\+main()}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{plant__system_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{plant__system_8h_a3435a8e7c141934659ae2e3bda1e7f4f}\index{plant\_system.h@{plant\_system.h}!check\_plants\_moisture@{check\_plants\_moisture}}
+\index{check\_plants\_moisture@{check\_plants\_moisture}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{check\_plants\_moisture()}{check\_plants\_moisture()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a3435a8e7c141934659ae2e3bda1e7f4f} 
+void check\+\_\+plants\+\_\+moisture (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00134}{134}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}};\ i++)\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structplant__t}{plant\_t}}\ *plant\ =\ \&system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i];}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (plant-\/>\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}}\ <\ plant-\/>\mbox{\hyperlink{structplant__t_ac2a3920c7e5cc826c02671ef112291af}{moisture\_threshold}})\ \{}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ xQueueSend(system-\/>\mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\_queue}},\ \&plant,\ portMAX\_DELAY);}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Plant\ \%d\ needs\ watering\ (\%.1f\%\%\ <\ \%.1f\%\%)"{}},\ }
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ plant-\/>\mbox{\hyperlink{structplant__t_a2942c2457cb3a8d8dd577417c658a359}{plant\_id}},\ plant-\/>\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}},\ plant-\/>\mbox{\hyperlink{structplant__t_ac2a3920c7e5cc826c02671ef112291af}{moisture\_threshold}});}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00142\ \ \ \ \ \}}
+\DoxyCodeLine{00143\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00033}{plant\+\_\+t\+::current\+\_\+moisture}}, \mbox{\hyperlink{plant__system_8h_source_l00029}{plant\+\_\+t\+::moisture\+\_\+threshold}}, \mbox{\hyperlink{plant__system_8h_source_l00057}{plant\+\_\+system\+\_\+t\+::num\+\_\+plants}}, \mbox{\hyperlink{plant__system_8h_source_l00026}{plant\+\_\+t\+::plant\+\_\+id}}, \mbox{\hyperlink{plant__system_8h_source_l00056}{plant\+\_\+system\+\_\+t\+::plants}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{plant__system_8h_source_l00060}{plant\+\_\+system\+\_\+t\+::watering\+\_\+queue}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00069}{check\+\_\+plants\+\_\+moisture\+\_\+task()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_a3435a8e7c141934659ae2e3bda1e7f4f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{plant__system_8h_a8bce087578d0c66954b6e2696f88cfb4}\index{plant\_system.h@{plant\_system.h}!check\_watering\_needs@{check\_watering\_needs}}
+\index{check\_watering\_needs@{check\_watering\_needs}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{check\_watering\_needs()}{check\_watering\_needs()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a8bce087578d0c66954b6e2696f88cfb4} 
+void check\+\_\+watering\+\_\+needs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00083}{83}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}};\ i++)\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structplant__t}{plant\_t}}\ *plant\ =\ \&system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i];}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (plant-\/>\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}}\ <\ plant-\/>\mbox{\hyperlink{structplant__t_ac2a3920c7e5cc826c02671ef112291af}{moisture\_threshold}})\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ xQueueSend(system-\/>\mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\_queue}},\ \&plant,\ portMAX\_DELAY);}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Plant\ \%d\ needs\ watering\ (\%.1f\%\%\ <\ \%.1f\%\%)"{}},\ }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ plant-\/>\mbox{\hyperlink{structplant__t_a2942c2457cb3a8d8dd577417c658a359}{plant\_id}},\ plant-\/>\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}},\ plant-\/>\mbox{\hyperlink{structplant__t_ac2a3920c7e5cc826c02671ef112291af}{moisture\_threshold}});}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00091\ \ \ \ \ \}}
+\DoxyCodeLine{00092\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00033}{plant\+\_\+t\+::current\+\_\+moisture}}, \mbox{\hyperlink{plant__system_8h_source_l00029}{plant\+\_\+t\+::moisture\+\_\+threshold}}, \mbox{\hyperlink{plant__system_8h_source_l00057}{plant\+\_\+system\+\_\+t\+::num\+\_\+plants}}, \mbox{\hyperlink{plant__system_8h_source_l00026}{plant\+\_\+t\+::plant\+\_\+id}}, \mbox{\hyperlink{plant__system_8h_source_l00056}{plant\+\_\+system\+\_\+t\+::plants}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{plant__system_8h_source_l00060}{plant\+\_\+system\+\_\+t\+::watering\+\_\+queue}}.
+
+\Hypertarget{plant__system_8h_a5a18877d2ef4482c70c684c9f86dca41}\index{plant\_system.h@{plant\_system.h}!log\_environment\_data@{log\_environment\_data}}
+\index{log\_environment\_data@{log\_environment\_data}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{log\_environment\_data()}{log\_environment\_data()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a5a18877d2ef4482c70c684c9f86dca41} 
+void log\+\_\+environment\+\_\+data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00128}{128}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Environment\ Data:"{}});}
+\DoxyCodeLine{00130\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}I2C\ Sensor:\ \%.1f°C,\ \%.1f\%\%\ RH"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}{temp1}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}{hum1}});}
+\DoxyCodeLine{00131\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}SPI\ Sensor:\ \%.1f°C,\ \%.1f\%\%\ RH"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}{temp2}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}{hum2}});}
+\DoxyCodeLine{00132\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00063}{plant\+\_\+system\+\_\+t\+::hum1}}, \mbox{\hyperlink{plant__system_8h_source_l00064}{plant\+\_\+system\+\_\+t\+::hum2}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, \mbox{\hyperlink{plant__system_8h_source_l00061}{plant\+\_\+system\+\_\+t\+::temp1}}, and \mbox{\hyperlink{plant__system_8h_source_l00062}{plant\+\_\+system\+\_\+t\+::temp2}}.
+
+\Hypertarget{plant__system_8h_a28a7e27ebd611e644252354116c1b4ca}\index{plant\_system.h@{plant\_system.h}!plant\_system\_add\_plant@{plant\_system\_add\_plant}}
+\index{plant\_system\_add\_plant@{plant\_system\_add\_plant}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{plant\_system\_add\_plant()}{plant\_system\_add\_plant()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a28a7e27ebd611e644252354116c1b4ca} 
+esp\+\_\+err\+\_\+t plant\+\_\+system\+\_\+add\+\_\+plant (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{, }\item[{uint8\+\_\+t}]{plant\+\_\+id}{, }\item[{adc\+\_\+channel\+\_\+t}]{moisture\+\_\+channel}{, }\item[{uint8\+\_\+t}]{valve\+\_\+gpio}{, }\item[{float}]{moisture\+\_\+threshold}{, }\item[{uint16\+\_\+t}]{watering\+\_\+duration\+\_\+ms}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00034}{34}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordflow}{if}\ (system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}}\ >=\ \mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\_PLANTS}})\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Max\ plants\ reached"{}});}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_ERR\_NO\_MEM;}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ Initialize\ ADC\ channel\ for\ this\ plant}}
+\DoxyCodeLine{00043\ \ \ \ \ esp\_err\_t\ ret\ =\ \mbox{\hyperlink{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16}{soil\_moist\_driver\_init\_channel}}(moisture\_channel);}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ init\ ADC\ channel\ \%d"{}},\ moisture\_channel);}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00047\ \ \ \ \ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ Configure\ the\ plant}}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{structplant__t}{plant\_t}}\ new\_plant\ =\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ .plant\_id\ =\ plant\_id,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ .moisture\_channel\ =\ moisture\_channel,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ .valve\_gpio\ =\ valve\_gpio,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ .moisture\_threshold\ =\ moisture\_threshold,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ .watering\_duration\_ms\ =\ watering\_duration\_ms,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ .current\_moisture\ =\ 0,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ .last\_watered\ =\ 0}
+\DoxyCodeLine{00058\ \ \ \ \ \};}
+\DoxyCodeLine{00059\ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}}++]\ =\ new\_plant;}
+\DoxyCodeLine{00061\ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ Initialize\ valve\ GPIO}}
+\DoxyCodeLine{00063\ \ \ \ \ gpio\_reset\_pin(valve\_gpio);}
+\DoxyCodeLine{00064\ \ \ \ \ gpio\_set\_direction(valve\_gpio,\ GPIO\_MODE\_OUTPUT);}
+\DoxyCodeLine{00065\ \ \ \ \ gpio\_set\_level(valve\_gpio,\ 0);}
+\DoxyCodeLine{00066\ \ \ \ \ }
+\DoxyCodeLine{00067\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Added\ plant\ \%d\ (ADC\ CH\%d,\ Valve\ GPIO\%d)"{}},\ }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \ \ \ \ plant\_id,\ moisture\_channel,\ valve\_gpio);}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00070\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00018}{MAX\+\_\+\+PLANTS}}, \mbox{\hyperlink{plant__system_8h_source_l00057}{plant\+\_\+system\+\_\+t\+::num\+\_\+plants}}, \mbox{\hyperlink{plant__system_8h_source_l00056}{plant\+\_\+system\+\_\+t\+::plants}}, \mbox{\hyperlink{analog__driver_8c_source_l00036}{soil\+\_\+moist\+\_\+driver\+\_\+init\+\_\+channel()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00088}{app\+\_\+main()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=345pt]{plant__system_8h_a28a7e27ebd611e644252354116c1b4ca_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=296pt]{plant__system_8h_a28a7e27ebd611e644252354116c1b4ca_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{plant__system_8h_a84197955ef33595fe24ec528cfa2e580}\index{plant\_system.h@{plant\_system.h}!plant\_system\_init@{plant\_system\_init}}
+\index{plant\_system\_init@{plant\_system\_init}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{plant\_system\_init()}{plant\_system\_init()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a84197955ef33595fe24ec528cfa2e580} 
+esp\+\_\+err\+\_\+t plant\+\_\+system\+\_\+init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{, }\item[{uint8\+\_\+t}]{pump\+\_\+gpio}{}\end{DoxyParamCaption})}
+
+
+\begin{DoxyParams}{Parameters}
+{\em system} & \\
+\hline
+{\em pump\+\_\+gpio} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+esp\+\_\+err\+\_\+t 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00007}{7}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{comment}{//\ Initialize\ ADC}}
+\DoxyCodeLine{00009\ \ \ \ \ esp\_err\_t\ ret\ =\ \mbox{\hyperlink{analog__driver_8h_ae207d3189d465c80824c91a1192bb996}{soil\_moist\_driver\_init}}();}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ initialize\ ADC"{}});}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00013\ \ \ \ \ \}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Initialize\ system}}
+\DoxyCodeLine{00016\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}}\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}{pump\_gpio}}\ =\ pump\_gpio;}
+\DoxyCodeLine{00018\ \ \ \ \ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ Initialize\ pump\ GPIO}}
+\DoxyCodeLine{00020\ \ \ \ \ gpio\_reset\_pin(pump\_gpio);}
+\DoxyCodeLine{00021\ \ \ \ \ gpio\_set\_direction(pump\_gpio,\ GPIO\_MODE\_OUTPUT);}
+\DoxyCodeLine{00022\ \ \ \ \ gpio\_set\_level(pump\_gpio,\ 0);}
+\DoxyCodeLine{00023\ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Create\ watering\ queue}}
+\DoxyCodeLine{00025\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\_queue}}\ =\ xQueueCreate(\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\_PLANTS}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structplant__t}{plant\_t}}\ *));}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{if}\ (!system-\/>\mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\_queue}})\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ create\ watering\ queue"{}});}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_ERR\_NO\_MEM;}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+\DoxyCodeLine{00030\ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00032\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00018}{MAX\+\_\+\+PLANTS}}, \mbox{\hyperlink{plant__system_8h_source_l00057}{plant\+\_\+system\+\_\+t\+::num\+\_\+plants}}, \mbox{\hyperlink{plant__system_8h_source_l00058}{plant\+\_\+system\+\_\+t\+::pump\+\_\+gpio}}, \mbox{\hyperlink{analog__driver_8c_source_l00013}{soil\+\_\+moist\+\_\+driver\+\_\+init()}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{plant__system_8h_source_l00060}{plant\+\_\+system\+\_\+t\+::watering\+\_\+queue}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00088}{app\+\_\+main()}}, and \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=316pt]{plant__system_8h_a84197955ef33595fe24ec528cfa2e580_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=295pt]{plant__system_8h_a84197955ef33595fe24ec528cfa2e580_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{plant__system_8h_adade0cf458264c3071a0aa1f867f193b}\index{plant\_system.h@{plant\_system.h}!read\_all\_soil\_moisture@{read\_all\_soil\_moisture}}
+\index{read\_all\_soil\_moisture@{read\_all\_soil\_moisture}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{read\_all\_soil\_moisture()}{read\_all\_soil\_moisture()}}
+{\footnotesize\ttfamily \label{plant__system_8h_adade0cf458264c3071a0aa1f867f193b} 
+void read\+\_\+all\+\_\+soil\+\_\+moisture (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00072}{72}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}};\ i++)\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structplant__t}{plant\_t}}\ *plant\ =\ \&system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i];}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ moisture;}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{analog__driver_8h_adf62603790db7baa6e0afa37f4884770}{soil\_moist\_driver\_read}}(plant-\/>\mbox{\hyperlink{structplant__t_a18b630f00cac26f6558f7ec1b46d9e30}{moisture\_channel}},\ \&moisture)\ ==\ ESP\_OK)\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ plant-\/>\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}}\ =\ moisture;}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Plant\ \%d\ moisture:\ \%.1f\%\%"{}},\ plant-\/>\mbox{\hyperlink{structplant__t_a2942c2457cb3a8d8dd577417c658a359}{plant\_id}},\ moisture);}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00033}{plant\+\_\+t\+::current\+\_\+moisture}}, \mbox{\hyperlink{plant__system_8h_source_l00027}{plant\+\_\+t\+::moisture\+\_\+channel}}, \mbox{\hyperlink{plant__system_8h_source_l00057}{plant\+\_\+system\+\_\+t\+::num\+\_\+plants}}, \mbox{\hyperlink{plant__system_8h_source_l00026}{plant\+\_\+t\+::plant\+\_\+id}}, \mbox{\hyperlink{plant__system_8h_source_l00056}{plant\+\_\+system\+\_\+t\+::plants}}, \mbox{\hyperlink{analog__driver_8c_source_l00081}{soil\+\_\+moist\+\_\+driver\+\_\+read()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00033}{sensor\+\_\+read\+\_\+task()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_adade0cf458264c3071a0aa1f867f193b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_adade0cf458264c3071a0aa1f867f193b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{plant__system_8h_a6e03034d9061e07d5aaa510c92cb1d93}\index{plant\_system.h@{plant\_system.h}!read\_environment\_sensors@{read\_environment\_sensors}}
+\index{read\_environment\_sensors@{read\_environment\_sensors}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{read\_environment\_sensors()}{read\_environment\_sensors()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a6e03034d9061e07d5aaa510c92cb1d93} 
+bool read\+\_\+environment\+\_\+sensors (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{, }\item[{i2c\+\_\+port\+\_\+t}]{i2c\+\_\+port}{, }\item[{spi\+\_\+device\+\_\+handle\+\_\+t}]{spi\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00096}{96}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00097\ \ \ \ \ uint8\_t\ temp\_data[3];\ \ \textcolor{comment}{//\ Buffer\ for\ temperature\ (2\ bytes\ +\ CRC\ if\ needed)}}
+\DoxyCodeLine{00098\ \ \ \ \ uint8\_t\ hum\_data[3];\ \ \ \textcolor{comment}{//\ Buffer\ for\ humidity\ (2\ bytes\ +\ CRC\ if\ needed)}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Read\ Temperature\ -\/-\/-\/}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{_i2_c__driver_8h_a95571d4154e8c1c332e70d97be239aa4}{i2c\_request\_and\_read}}(i2c\_port,\ \mbox{\hyperlink{_i2_c__driver_8h_a8196fe47a89f5c5f221640937167825d}{I2C\_DEFAULT\_ADDR}},\ \mbox{\hyperlink{_i2_c__driver_8h_ad30d111b760f43d877e9263dd9567743}{I2C\_TEMP\_CMD}},\ temp\_data,\ 3,\ 50)\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}I2C\ temperature\ read\ failed"{}});}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00104\ \ \ \ \ \}}
+\DoxyCodeLine{00105\ \ \ \ \ uint16\_t\ temp\_raw\ =\ (temp\_data[0]\ <<\ 8)\ |\ temp\_data[1];}
+\DoxyCodeLine{00106\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}{temp1}}\ =\ -\/45.0f\ +\ 175.0f\ *\ (temp\_raw\ /\ 65535.0f);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ Read\ Humidity\ -\/-\/-\/}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{_i2_c__driver_8h_a95571d4154e8c1c332e70d97be239aa4}{i2c\_request\_and\_read}}(i2c\_port,\ \mbox{\hyperlink{_i2_c__driver_8h_a8196fe47a89f5c5f221640937167825d}{I2C\_DEFAULT\_ADDR}},\ \mbox{\hyperlink{_i2_c__driver_8h_ab1a82f2a3a5d5c5d415be97efd4a9ee7}{I2C\_HUMID\_CMD}},\ hum\_data,\ 3,\ 50)\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}I2C\ humidity\ read\ failed"{}});}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00112\ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ uint16\_t\ hum\_raw\ =\ (hum\_data[0]\ <<\ 8)\ |\ hum\_data[1];}
+\DoxyCodeLine{00114\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}{hum1}}\ =\ 100.0f\ *\ (hum\_raw\ /\ 65535.0f);}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{comment}{//\ Read\ SPI\ sensor}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{float}\ temp,\ hum;}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{spi__driver_8h_abdb0bab7b7ad1b401d2e044d4a833132}{bme680\_read\_sensor\_data}}(\mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\_handle}},\ \&temp,\ \&hum))\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}SPI\ read\ failed"{}});}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00121\ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}{temp2}}\ =\ temp;}
+\DoxyCodeLine{00123\ \ \ \ \ system-\/>\mbox{\hyperlink{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}{hum2}}\ =\ hum;}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00126\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{spi__driver_8c_source_l00370}{bme680\+\_\+read\+\_\+sensor\+\_\+data()}}, \mbox{\hyperlink{plant__system_8h_source_l00063}{plant\+\_\+system\+\_\+t\+::hum1}}, \mbox{\hyperlink{plant__system_8h_source_l00064}{plant\+\_\+system\+\_\+t\+::hum2}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00022}{I2\+C\+\_\+\+DEFAULT\+\_\+\+ADDR}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00013}{I2\+C\+\_\+\+HUMID\+\_\+\+CMD}}, \mbox{\hyperlink{_i2_c__driver_8c_source_l00074}{i2c\+\_\+request\+\_\+and\+\_\+read()}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00012}{I2\+C\+\_\+\+TEMP\+\_\+\+CMD}}, \mbox{\hyperlink{main_8c_source_l00031}{spi\+\_\+handle}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, \mbox{\hyperlink{plant__system_8h_source_l00061}{plant\+\_\+system\+\_\+t\+::temp1}}, and \mbox{\hyperlink{plant__system_8h_source_l00062}{plant\+\_\+system\+\_\+t\+::temp2}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00033}{sensor\+\_\+read\+\_\+task()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_a6e03034d9061e07d5aaa510c92cb1d93_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_a6e03034d9061e07d5aaa510c92cb1d93_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{plant__system_8h_a8933f71a073df54f3654ee6570ca746a}\index{plant\_system.h@{plant\_system.h}!water\_queued\_plants@{water\_queued\_plants}}
+\index{water\_queued\_plants@{water\_queued\_plants}!plant\_system.h@{plant\_system.h}}
+\doxysubsubsection{\texorpdfstring{water\_queued\_plants()}{water\_queued\_plants()}}
+{\footnotesize\ttfamily \label{plant__system_8h_a8933f71a073df54f3654ee6570ca746a} 
+void water\+\_\+queued\+\_\+plants (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structplant__system__t}{plant\+\_\+system\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{system}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{plant__system_8c_source_l00145}{145}} of file \mbox{\hyperlink{plant__system_8c_source}{plant\+\_\+system.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00145\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \mbox{\hyperlink{structplant__t}{plant\_t}}\ *plants\_to\_water[\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\_PLANTS}}];}
+\DoxyCodeLine{00147\ \ \ \ \ TickType\_t\ stop\_times[\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\_PLANTS}}];}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{bool}\ valves\_open[\mbox{\hyperlink{plant__system_8h_a01435511ebac0efae460100a8fe03580}{MAX\_PLANTS}}]\ =\ \{0\};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ uint8\_t\ count\ =\ 0;}
+\DoxyCodeLine{00151\ \ \ \ \ TickType\_t\ latest\_stop\_time\ =\ 0;}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{comment}{//\ Get\ all\ plants\ that\ need\ watering}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordflow}{while}\ (xQueueReceive(system-\/>\mbox{\hyperlink{structplant__system__t_a0b4b8f77324c95981b3e3a312c85b883}{watering\_queue}},\ \&plants\_to\_water[count],\ 0))\ \{}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \ \ TickType\_t\ stop\_time\ =\ xTaskGetTickCount()\ +\ pdMS\_TO\_TICKS(plants\_to\_water[count]-\/>watering\_duration\_ms);}
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ stop\_times[count]\ =\ stop\_time;}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (stop\_time\ >\ latest\_stop\_time)\ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ latest\_stop\_time\ =\ stop\_time;}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ count++;}
+\DoxyCodeLine{00161\ \ \ \ \ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordflow}{if}\ (count\ ==\ 0)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ Start\ pump\ and\ open\ valves}}
+\DoxyCodeLine{00166\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Watering\ \%d\ plants"{}},\ count);}
+\DoxyCodeLine{00167\ \ \ \ \ gpio\_set\_level(system-\/>\mbox{\hyperlink{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}{pump\_gpio}},\ 1);}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ gpio\_set\_level(plants\_to\_water[i]-\/>valve\_gpio,\ 1);}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ valves\_open[i]\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Opened\ valve\ for\ plant\ \%d"{}},\ plants\_to\_water[i]-\/>plant\_id);}
+\DoxyCodeLine{00173\ \ \ \ \ \}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{comment}{//\ Monitor\ watering\ duration}}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordflow}{while}\ (xTaskGetTickCount()\ <\ latest\_stop\_time)\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ TickType\_t\ now\ =\ xTaskGetTickCount();}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (valves\_open[i]\ \&\&\ now\ >=\ stop\_times[i])\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ gpio\_set\_level(plants\_to\_water[i]-\/>valve\_gpio,\ 0);}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ plants\_to\_water[i]-\/>\mbox{\hyperlink{structplant__t_a77c045817506b8eed359e72983d971e3}{last\_watered}}\ =\ now;}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ valves\_open[i]\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Closed\ valve\ for\ plant\ \%d"{}},\ plants\_to\_water[i]-\/>plant\_id);}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ vTaskDelay(pdMS\_TO\_TICKS(50));\ \ \textcolor{comment}{//\ avoid\ tight\ loop}}
+\DoxyCodeLine{00189\ \ \ \ \ \}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ Final\ cleanup:\ ensure\ all\ valves\ are\ closed}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ count;\ i++)\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (valves\_open[i])\ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ gpio\_set\_level(plants\_to\_water[i]-\/>valve\_gpio,\ 0);}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ plants\_to\_water[i]-\/>\mbox{\hyperlink{structplant__t_a77c045817506b8eed359e72983d971e3}{last\_watered}}\ =\ xTaskGetTickCount();}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Force-\/closed\ valve\ for\ plant\ \%d"{}},\ plants\_to\_water[i]-\/>plant\_id);}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00198\ \ \ \ \ \}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \ \ \ \ gpio\_set\_level(system-\/>\mbox{\hyperlink{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}{pump\_gpio}},\ 0);}
+\DoxyCodeLine{00201\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Watering\ complete"{}});}
+\DoxyCodeLine{00202\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{plant__system_8h_source_l00034}{plant\+\_\+t\+::last\+\_\+watered}}, \mbox{\hyperlink{plant__system_8h_source_l00018}{MAX\+\_\+\+PLANTS}}, \mbox{\hyperlink{plant__system_8h_source_l00058}{plant\+\_\+system\+\_\+t\+::pump\+\_\+gpio}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{plant__system_8h_source_l00060}{plant\+\_\+system\+\_\+t\+::watering\+\_\+queue}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00079}{water\+\_\+plants\+\_\+task()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{plant__system_8h_a8933f71a073df54f3654ee6570ca746a_icgraph}
+\end{center}
+\end{figure}

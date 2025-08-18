@@ -1,0 +1,7 @@
+<map id="i2c_request_and_read" name="i2c_request_and_read">
+<area shape="rect" id="Node000001" title="Write a command and then read back a response after optional delay." alt="" coords="5,31,154,57"/>
+<area shape="rect" id="Node000002" href="$_i2_c__driver_8c.html#ad69833b40fe7a02bba08f0d6625046ae" title="Read data from an I2C device." alt="" coords="203,5,274,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,30,187,24,188,29,154,35"/>
+<area shape="rect" id="Node000003" href="$_i2_c__driver_8c.html#a1e77487868bd901186531c7586e5b695" title="Write data to an I2C device." alt="" coords="202,56,275,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,53,187,58,186,64,153,58"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="init_spi_peripheral" name="init_spi_peripheral">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,131,83"/>
+<area shape="rect" id="Node000002" href="$spi__driver_8c.html#af6def83cdb41e2e14a6224b1883d071d" title=" " alt="" coords="179,56,270,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,67,163,67,163,72,131,72"/>
+<area shape="rect" id="Node000003" href="$spi__driver_8c.html#a6591fa7c313ce98e75381e72d8b3f483" title=" " alt="" coords="318,5,515,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="270,55,348,34,349,39,271,60"/>
+<area shape="rect" id="Node000004" href="$spi__driver_8c.html#a42324a27aa264363ba8ff05206f4f0e4" title=" " alt="" coords="563,31,691,57"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="270,64,548,46,548,52,271,69"/>
+<area shape="rect" id="Node000005" href="$spi__driver_8c.html#ab13ce34de5da0107887ef920f465b3ac" title=" " alt="" coords="355,107,478,133"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="271,79,349,99,348,105,270,84"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="516,28,548,32,547,37,515,33"/>
+</map>

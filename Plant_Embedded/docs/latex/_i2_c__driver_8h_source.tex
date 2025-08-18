@@ -1,0 +1,33 @@
+\doxysection{I2\+C\+\_\+driver.\+h}
+\hypertarget{_i2_c__driver_8h_source}{}\label{_i2_c__driver_8h_source}\index{main/Include/I2C\_driver.h@{main/Include/I2C\_driver.h}}
+\mbox{\hyperlink{_i2_c__driver_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ I2C\_DRIVER\_H}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ I2C\_DRIVER\_H}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}driver/i2c.h"{}}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}esp\_err.h"{}}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00007}00007\ \textcolor{comment}{//\ I2C\ Commands}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00012}\mbox{\hyperlink{_i2_c__driver_8h_ad30d111b760f43d877e9263dd9567743}{00012}}\ \textcolor{preprocessor}{\#define\ I2C\_TEMP\_CMD\ \ \ \ 0xE3}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00013}\mbox{\hyperlink{_i2_c__driver_8h_ab1a82f2a3a5d5c5d415be97efd4a9ee7}{00013}}\ \textcolor{preprocessor}{\#define\ I2C\_HUMID\_CMD\ \ \ 0xE5}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00015}00015\ \textcolor{comment}{//\ I2C\ Configuration}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00020}\mbox{\hyperlink{_i2_c__driver_8h_a56a400d44f9c7b62ece94e70db3e56e7}{00020}}\ \textcolor{preprocessor}{\#define\ I2C\_SDA\_GPIO\ \ \ \ \ 21}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00021}\mbox{\hyperlink{_i2_c__driver_8h_a7e5bcef62396394e7ac27ee64b544734}{00021}}\ \textcolor{preprocessor}{\#define\ I2C\_SCL\_GPIO\ \ \ \ \ 22}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00022}\mbox{\hyperlink{_i2_c__driver_8h_a8196fe47a89f5c5f221640937167825d}{00022}}\ \textcolor{preprocessor}{\#define\ I2C\_DEFAULT\_ADDR\ 0x40}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00023}\mbox{\hyperlink{_i2_c__driver_8h_adae481ae836114b3f0098b333d2f6368}{00023}}\ \textcolor{preprocessor}{\#define\ I2C\_CLK\_SPEED\ \ \ \ 100000\ }\textcolor{comment}{//\ 100\ kHz}}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00028}00028\ esp\_err\_t\ \mbox{\hyperlink{_i2_c__driver_8h_a078a8289ee51632c59b4429674177464}{i2c\_master\_simple\_init}}(i2c\_port\_t\ port,\ gpio\_num\_t\ sda\_pin,\ gpio\_num\_t\ scl\_pin,}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ clk\_speed\_hz,\ \textcolor{keywordtype}{bool}\ pullup\_en);}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00039}00039\ esp\_err\_t\ \mbox{\hyperlink{_i2_c__driver_8h_a1e77487868bd901186531c7586e5b695}{i2c\_write}}(i2c\_port\_t\ port,\ uint8\_t\ addr,\ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00049}00049\ esp\_err\_t\ \mbox{\hyperlink{_i2_c__driver_8h_ad69833b40fe7a02bba08f0d6625046ae}{i2c\_read}}(i2c\_port\_t\ port,\ uint8\_t\ addr,\ uint8\_t\ *buffer,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00061}00061\ esp\_err\_t\ \mbox{\hyperlink{_i2_c__driver_8h_a95571d4154e8c1c332e70d97be239aa4}{i2c\_request\_and\_read}}(i2c\_port\_t\ port,\ uint8\_t\ addr,\ uint8\_t\ command,}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00062}00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *result\_buf,\ \textcolor{keywordtype}{size\_t}\ result\_len,\ uint32\_t\ delay\_ms);}
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{_i2_c__driver_8h_source_l00064}00064\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ I2C\_DRIVER\_H}}
+
+\end{DoxyCode}

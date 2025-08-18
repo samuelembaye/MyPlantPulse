@@ -1,0 +1,28 @@
+<map id="spi_read_registers" name="spi_read_registers">
+<area shape="rect" id="Node000001" title=" " alt="" coords="830,107,957,133"/>
+<area shape="rect" id="Node000002" href="$spi__driver_8c.html#af6def83cdb41e2e14a6224b1883d071d" title=" " alt="" coords="402,56,493,83"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="823,105,781,97,623,80,494,73,494,68,624,75,782,92,824,100"/>
+<area shape="rect" id="Node000007" href="$spi__driver_8c.html#a6591fa7c313ce98e75381e72d8b3f483" title=" " alt="" coords="584,107,782,133"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="814,123,782,123,782,117,814,117"/>
+<area shape="rect" id="Node000010" href="$spi__driver_8c.html#abdb0bab7b7ad1b401d2e044d4a833132" title=" " alt="" coords="594,157,772,184"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="821,140,742,159,741,154,819,135"/>
+<area shape="rect" id="Node000003" href="$sensor__init_8c.html#a2940c78ab88bfe4f94ae3663d8f4c848" title=" " alt="" coords="184,56,296,83"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="387,72,296,72,296,67,387,67"/>
+<area shape="rect" id="Node000005" href="$init__all_8c.html#aa07d4769fa54c9490c236038ab51bcec" title=" " alt="" coords="177,5,302,32"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="387,57,297,35,298,30,388,52"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="24,107,102,133"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,90,103,112,102,106,175,85"/>
+<area shape="rect" id="Node000006" href="$init__all_8c.html#a2b7a0a4c483f18b1ae7f5617742d97e1" title=" " alt="" coords="5,5,121,32"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="161,21,121,21,121,16,161,16"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="602,105,493,82,494,76,603,100"/>
+<area shape="rect" id="Node000008" href="$sensor__reader_8c.html#a41cfe9ff6e0ffafa252689ab06e53fb4" title=" " alt="" coords="377,107,518,133"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="569,123,519,123,519,117,569,117"/>
+<area shape="rect" id="Node000009" href="$sensor__reader_8c.html#a6534f8409bb3ee4eb1f6f80a09becb7a" title=" " alt="" coords="169,107,311,133"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="362,123,312,123,312,117,362,117"/>
+<area shape="poly" id="edge14_Node000010_Node000008" title=" " alt="" coords="602,156,512,137,514,131,603,151"/>
+<area shape="rect" id="Node000011" href="$plant__system_8c.html#a6e03034d9061e07d5aaa510c92cb1d93" title=" " alt="" coords="359,157,536,184"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="579,173,537,173,537,168,579,168"/>
+<area shape="rect" id="Node000012" href="$main_8c.html#a4109cb80254afa519586eeb21340b4a1" title=" " alt="" coords="178,157,302,184"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="344,173,302,173,302,168,344,168"/>
+<area shape="poly" id="edge13_Node000012_Node000004" title=" " alt="" coords="175,155,102,134,103,128,177,150"/>
+</map>

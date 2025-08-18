@@ -19,8 +19,8 @@
 
 
 // === Task Timing Configuration ===
-#define SOIL_READ_INTERVAL_MS         (10* 60* 1000)    // 10 minutes
-#define DATA_SEND_INTERVAL_MS         (10* 60 * 1000)   // 10 minutes  
+#define SOIL_READ_INTERVAL_MS         ( 30000)    // 10 minutes
+#define DATA_SEND_INTERVAL_MS         (30000)   // 10 minutes  
 #define MOISTURE_CHECK_INTERVAL_MS    (30* 60* 1000)    // 30 minutes
 #define WATERING_INTERVAL_MS          (60* 60*1000)     // 1 hour
 
@@ -28,11 +28,15 @@
 static const char *TAG = "Main";
 plant_system_t plant_sys;
 
+
 spi_device_handle_t spi_handle;
 // Task for sensor readings
 void sensor_read_task(void *pvParameters) {
     plant_system_t *plant_sys = (plant_system_t *)pvParameters;
     while (1) {
+        if (!bme680_read_calibration_data(spi_handle, &g_calib)) {
+            ESP_LOGE(TAG, "Calibration read failed");
+        }
         read_all_soil_moisture(plant_sys);
         read_environment_sensors(plant_sys, I2C_NUM_0, spi_handle);
         vTaskDelay(pdMS_TO_TICKS(SOIL_READ_INTERVAL_MS));  // Yield between reads
@@ -76,14 +80,23 @@ void check_plants_moisture_task(void *pvParameters) {
     }
 }
 
+// Watering Task
 void water_plants_task(void *pvParameters) {
     plant_system_t *plant_sys = (plant_system_t *)pvParameters;
     while(1){
         water_queued_plants(plant_sys);
-        vTaskDelay(pdMS_TO_TICKS(WATERING_INTERVAL_MS));  // Water every 24 hours
+        vTaskDelay(pdMS_TO_TICKS(WATERING_INTERVAL_MS));  // Water every 12 hours
     }
 }
 
+// RPC Task
+void rpc_task(void *pvParameters) {
+    plant_system_t *plant_sys = (plant_system_t *)pvParameters;
+    while (1) {
+        fetch_and_process_rpc(plant_sys);
+        vTaskDelay(pdMS_TO_TICKS(5000)); // poll every 5 seconds
+    }
+}
 
 void app_main(void) {
 
@@ -96,13 +109,13 @@ void app_main(void) {
     // start_sensor_reading(spi_handle);
    esp_err_t ret;
 
-    ret = plant_system_add_plant(&plant_sys, 1, ADC_CHANNEL_4, 2, 30.0f, 2000);
+    ret = plant_system_add_plant(&plant_sys, 1, ADC_CHANNEL_4, 2, 30.0f, 10000);
     if (ret != ESP_OK) ESP_LOGE(TAG, "Failed to add plant 1");
 
-    ret = plant_system_add_plant(&plant_sys, 2, ADC_CHANNEL_5, 10, 40.0f, 2000);
+    ret = plant_system_add_plant(&plant_sys, 2, ADC_CHANNEL_5, 10, 40.0f, 10000);
     if (ret != ESP_OK) ESP_LOGE(TAG, "Failed to add plant 2");
 
-    ret = plant_system_add_plant(&plant_sys, 3, ADC_CHANNEL_6, 11, 50.0f, 2000);
+    ret = plant_system_add_plant(&plant_sys, 3, ADC_CHANNEL_6, 11, 50.0f, 10000);
     if (ret != ESP_OK) ESP_LOGE(TAG, "Failed to add plant 3");
     ESP_LOGI(TAG, "Added %d plants", plant_sys.num_plants);
 
@@ -117,13 +130,15 @@ void app_main(void) {
         ESP_LOGI(TAG, "Plant %d: ID %d, Valve GPIO %d, Moisture threshold %.2f",
                 i, p->plant_id, p->valve_gpio, p->moisture_threshold);
     }
-
+    
 
     // Create tasks (adjust stack sizes as needed)
     xTaskCreate(sensor_read_task, "sensor_read", 4096, &plant_sys, 2, NULL);
     xTaskCreate(data_send_task, "data_send", 4096, &plant_sys, 1, NULL);
     xTaskCreate(check_plants_moisture_task, "check_moisture", 2048, &plant_sys, 1, NULL);
     xTaskCreate(water_plants_task, "water_plants", 4096, &plant_sys, 5, NULL);
+    xTaskCreate(rpc_task, "rpc_task", 4096, &plant_sys, 1, NULL);
+
 
     
 }

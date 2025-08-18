@@ -1,0 +1,5 @@
+<map id="deinit_all_systems" name="deinit_all_systems">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,135,32"/>
+<area shape="rect" id="Node000002" href="$data__sending_8c.html#a5ffaebe7e52d5d49d6461057c753d21d" title="Clean up the data sender resources. This function should be called when the application is done using..." alt="" coords="183,5,327,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,16,167,16,167,21,135,21"/>
+</map>

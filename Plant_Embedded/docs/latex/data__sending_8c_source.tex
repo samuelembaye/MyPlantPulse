@@ -1,0 +1,137 @@
+\doxysection{data\+\_\+sending.\+c}
+\hypertarget{data__sending_8c_source}{}\label{data__sending_8c_source}\index{main/src/data\_sending.c@{main/src/data\_sending.c}}
+\mbox{\hyperlink{data__sending_8c}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{data__sending_8h}{data\_sending.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}esp\_log.h"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}esp\_http\_client.h"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}cJSON.h"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00008}\mbox{\hyperlink{data__sending_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{00008}}\ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}}\ =\ \textcolor{stringliteral}{"{}DataSender"{}};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00009}\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{00009}}\ \textcolor{keyword}{static}\ esp\_http\_client\_handle\_t\ \mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00010}\mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{00010}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{tb\_url}}[256]\ =\ \textcolor{stringliteral}{"{}http://thingsboard.cloud/api/v1/66SWoZ5EI5tCcMdiGmM9/telemetry"{}};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00012}\mbox{\hyperlink{data__sending_8h_a5ffaebe7e52d5d49d6461057c753d21d}{00012}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8c_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00013}00013\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00014}00014\ \ \ \ \ \ \ \ \ esp\_http\_client\_cleanup(\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00015}00015\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}}\ =\ NULL;}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00016}00016\ \ \ \ \ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}HTTP\ client\ cleaned\ up"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00017}00017\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00018}00018\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00020}\mbox{\hyperlink{data__sending_8h_ae64caee343488e6fcd0fc4c62835d065}{00020}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8c_ae64caee343488e6fcd0fc4c62835d065}{data\_sender\_configure}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ url,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ token)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00021}00021\ \ \ \ \ \mbox{\hyperlink{data__sending_8c_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}();}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00022}00022\ \ \ \ \ snprintf(\mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{tb\_url}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{tb\_url}}),\ \textcolor{stringliteral}{"{}\%s/api/v1/\%s/telemetry"{}},\ url,\ token);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00023}00023\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Configured\ for\ URL:\ \%s"{}},\ \mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{tb\_url}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00024}00024\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00026}\mbox{\hyperlink{data__sending_8h_a499ab87794ec0dff62557552b4391cea}{00026}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{data__sending_8c_a499ab87794ec0dff62557552b4391cea}{data\_sender\_init}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00027}00027\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00028}00028\ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Data\ sender\ already\ initialized"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00029}00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00030}00030\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00032}00032\ \ \ \ \ esp\_http\_client\_config\_t\ config\ =\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00033}00033\ \ \ \ \ \ \ \ \ .url\ =\ \mbox{\hyperlink{data__sending_8c_a7c188f22c1ef32236505d4f981aa2e0f}{tb\_url}},}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00034}00034\ \ \ \ \ \ \ \ \ .method\ =\ HTTP\_METHOD\_POST,}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00035}00035\ \ \ \ \ \ \ \ \ .timeout\_ms\ =\ 10000,}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00036}00036\ \ \ \ \ \ \ \ \ .disable\_auto\_redirect\ =\ \textcolor{keyword}{false},}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00037}00037\ \ \ \ \ \ \ \ \ .max\_redirection\_count\ =\ 10,}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00038}00038\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00040}00040\ \ \ \ \ \mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}}\ =\ esp\_http\_client\_init(\&config);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00041}00041\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00042}00042\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ initialize\ HTTP\ client"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00043}00043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00044}00044\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00046}00046\ \ \ \ \ esp\_http\_client\_set\_header(\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}},\ \textcolor{stringliteral}{"{}Content-\/Type"{}},\ \textcolor{stringliteral}{"{}application/json"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00047}00047\ \ \ \ \ \textcolor{comment}{//\ esp\_http\_client\_set\_header(client,\ "{}Connection"{},\ "{}keep-\/alive"{});}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00048}00048\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Data\ sender\ initialized"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00049}00049\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00051}\mbox{\hyperlink{data__sending_8c_aeebc1d40852ac3d8434ed9e9f7354305}{00051}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8c_aeebc1d40852ac3d8434ed9e9f7354305}{perform\_http\_request}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ payload)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00053}00053\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}HTTP\ client\ not\ initialized"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00054}00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00055}00055\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00057}00057\ \ \ \ \ esp\_http\_client\_set\_post\_field(\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}},\ payload,\ strlen(payload));}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00058}00058\ \ \ \ \ esp\_err\_t\ err\ =\ esp\_http\_client\_perform(\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00060}00060\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00061}00061\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}HTTP\ request\ failed:\ \%s"{}},\ esp\_err\_to\_name(err));}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00062}00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8c_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}();}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00063}00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00064}00064\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00066}00066\ \ \ \ \ \textcolor{keywordtype}{int}\ status\ =\ esp\_http\_client\_get\_status\_code(\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00067}00067\ \ \ \ \ \mbox{\hyperlink{data__sending_8c_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}();}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00069}00069\ \ \ \ \ \textcolor{keywordflow}{if}\ (status\ !=\ 200)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00070}00070\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}HTTP\ Status:\ \%d"{}},\ status);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00071}00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00072}00072\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00074}00074\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00076}\mbox{\hyperlink{data__sending_8h_ace0e4e63c3c9d59ca99b009f66ce1b2c}{00076}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8c_ace0e4e63c3c9d59ca99b009f66ce1b2c}{send\_telemetry}}(\textcolor{keywordtype}{float}\ temperature)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00077}00077\ \ \ \ \ \textcolor{keywordtype}{char}\ payload[64];}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00078}00078\ \ \ \ \ snprintf(payload,\ \textcolor{keyword}{sizeof}(payload),\ \textcolor{stringliteral}{"{}\{\(\backslash\)"{}temperature\(\backslash\)"{}:\%.1f\}"{}},\ temperature);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00079}00079\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data__sending_8c_aeebc1d40852ac3d8434ed9e9f7354305}{perform\_http\_request}}(payload);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00080}00080\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00082}\mbox{\hyperlink{data__sending_8h_ad428c7ad124470f28b7bd089ab303b3a}{00082}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8c_ad428c7ad124470f28b7bd089ab303b3a}{send\_multiple\_telemetry}}(\textcolor{keywordtype}{float}\ temp,\ \textcolor{keywordtype}{float}\ humidity,\ \textcolor{keywordtype}{int}\ battery)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00083}00083\ \ \ \ \ \textcolor{keywordtype}{char}\ payload[128];}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00084}00084\ \ \ \ \ snprintf(payload,\ \textcolor{keyword}{sizeof}(payload),\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\{\(\backslash\)"{}temp\(\backslash\)"{}:\%.1f,\(\backslash\)"{}hum\(\backslash\)"{}:\%.1f,\(\backslash\)"{}batt\(\backslash\)"{}:\%d\}"{}},\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ temp,\ humidity,\ battery);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00087}00087\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{data__sending_8c_aeebc1d40852ac3d8434ed9e9f7354305}{perform\_http\_request}}(payload);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00088}00088\ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00090}\mbox{\hyperlink{data__sending_8h_a0e5d547949683da76ef30e7a1273c070}{00090}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{data__sending_8c_a0e5d547949683da76ef30e7a1273c070}{data\_send\_plant\_system}}(\mbox{\hyperlink{structplant__system__t}{plant\_system\_t}}\ *system)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00091}00091\ \ \ \ \ \textcolor{keywordflow}{if}\ (!system\ ||\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}}\ ==\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00092}00092\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Invalid\ system\ data"{}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00093}00093\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00094}00094\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00096}00096\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00097}00097\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8c_a499ab87794ec0dff62557552b4391cea}{data\_sender\_init}}();}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00098}00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{data__sending_8c_ab181aa0d97b5367faa44a4748e932363}{client}})\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00099}00099\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00100}00100\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00101}00101\ \ \ \ \ \textcolor{comment}{//\ Create\ JSON\ object}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00102}00102\ \ \ \ \ cJSON\ *root\ =\ cJSON\_CreateObject();}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00103}00103\ \ \ \ \ \textcolor{keywordflow}{if}\ (!root)\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00104}00104\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00105}00105\ \ \ \ \ \textcolor{comment}{//\ Add\ system\ information}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00106}00106\ \ \ \ \ cJSON\_AddNumberToObject(root,\ \textcolor{stringliteral}{"{}num\_plants"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00107}00107\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00108}00108\ \ \ \ \ \textcolor{comment}{//\ Add\ sensor\ data\ (temp/humidity)}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00109}00109\ \ \ \ \ \textcolor{keywordflow}{if}\ (!isnan(system-\/>\mbox{\hyperlink{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}{temp1}}))\ cJSON\_AddNumberToObject(root,\ \textcolor{stringliteral}{"{}temp1"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a7b6643a81e2490f28176820ed5d7a8ee}{temp1}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00110}00110\ \ \ \ \ \textcolor{keywordflow}{if}\ (!isnan(system-\/>\mbox{\hyperlink{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}{temp2}}))\ cJSON\_AddNumberToObject(root,\ \textcolor{stringliteral}{"{}temp2"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_aef7ed9ac113bae1f6c49086dcedaa8c3}{temp2}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{if}\ (!isnan(system-\/>\mbox{\hyperlink{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}{hum1}}))\ cJSON\_AddNumberToObject(root,\ \textcolor{stringliteral}{"{}hum1"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a2ff1a405224c1dc167279f8a7169ece1}{hum1}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00112}00112\ \ \ \ \ \textcolor{keywordflow}{if}\ (!isnan(system-\/>\mbox{\hyperlink{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}{hum2}}))\ cJSON\_AddNumberToObject(root,\ \textcolor{stringliteral}{"{}hum2"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a97a42f53471eb2b857ad3d9f280f1f4f}{hum2}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00113}00113\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00114}00114\ \ \ \ \ \textcolor{comment}{//\ Add\ plant\ moisture\ data\ with\ dynamic\ plant\ IDs}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00115}00115\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ system-\/>\mbox{\hyperlink{structplant__system__t_a17797a9742606e03a82d525ff22b0af8}{num\_plants}};\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00116}00116\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (isnan(system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i].\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}}))\ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00117}00117\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00118}00118\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Use\ the\ actual\ plant\ ID\ instead\ of\ assuming\ i+1}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00119}00119\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ key[32];\ \ \textcolor{comment}{//\ Buffer\ for\ "{}moisture\_plant\_<ID>"{}}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00120}00120\ \ \ \ \ \ \ \ \ snprintf(key,\ \textcolor{keyword}{sizeof}(key),\ \textcolor{stringliteral}{"{}moisture\_plant\_\%d"{}},\ system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i].\mbox{\hyperlink{structplant__t_a2942c2457cb3a8d8dd577417c658a359}{plant\_id}});\ \ \textcolor{comment}{//\ Assuming\ \`{}id`\ is\ stored}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00121}00121\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00122}00122\ \ \ \ \ \ \ \ \ cJSON\_AddNumberToObject(root,\ key,\ system-\/>\mbox{\hyperlink{structplant__system__t_a7697c0f85940de2420e6989c31af7be9}{plants}}[i].\mbox{\hyperlink{structplant__t_a1df50932e9f581ddb4b7674929b5aec1}{current\_moisture}});}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00123}00123\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00124}00124\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00125}00125\ \ \ \ \ \textcolor{keywordtype}{char}\ *payload\ =\ cJSON\_PrintUnformatted(root);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00126}00126\ \ \ \ \ \textcolor{keywordtype}{bool}\ result\ =\ \mbox{\hyperlink{data__sending_8c_aeebc1d40852ac3d8434ed9e9f7354305}{perform\_http\_request}}(payload);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00127}00127\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00128}00128\ \ \ \ \ cJSON\_free(payload);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00129}00129\ \ \ \ \ cJSON\_Delete(root);}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00130}00130\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{data__sending_8c_source_l00131}00131\ \}}
+
+\end{DoxyCode}

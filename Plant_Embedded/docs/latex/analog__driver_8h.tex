@@ -1,0 +1,394 @@
+\doxysection{main/\+Include/analog\+\_\+driver.h File Reference}
+\hypertarget{analog__driver_8h}{}\label{analog__driver_8h}\index{main/Include/analog\_driver.h@{main/Include/analog\_driver.h}}
+{\ttfamily \#include "{}sdkconfig.\+h"{}}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+adc/adc\+\_\+oneshot.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+adc/adc\+\_\+cali.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+adc/adc\+\_\+cali\+\_\+scheme.\+h"{}}\newline
+Include dependency graph for analog\+\_\+driver.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}{ANALOG\+\_\+\+MAX\+\_\+\+CHANNELS}}~8
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_ab05e371a50a8fc11a27ecedf517f4824}{DEFAULT\+\_\+\+ANALOG\+\_\+\+CHANNEL}}~ADC\+\_\+\+CHANNEL\+\_\+0
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_a37ddfc3df75d7b6dc95b7c9e914df4ed}{ANALOG\+\_\+\+ATTENUATION}}~ADC\+\_\+\+ATTEN\+\_\+\+DB\+\_\+12
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_a32cf51d076a233f9eb17378fa7d642f2}{ANALOG\+\_\+\+BITWIDTH}}~ADC\+\_\+\+BITWIDTH\+\_\+\+DEFAULT
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557}{RAW\+\_\+\+MAX}}~3296
+\item 
+\#define \mbox{\hyperlink{analog__driver_8h_af5b92503ba94b9dd0faba8f2f1e8e98c}{RAW\+\_\+\+MIN}}~1104
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{analog__driver_8h_ae207d3189d465c80824c91a1192bb996}{soil\+\_\+moist\+\_\+driver\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the soil moisture driver and ADC calibration. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16}{soil\+\_\+moist\+\_\+driver\+\_\+init\+\_\+channel}} (adc\+\_\+channel\+\_\+t channel)
+\begin{DoxyCompactList}\small\item\em Initializes a specific ADC channel for soil moisture readings. \end{DoxyCompactList}\item 
+esp\+\_\+err\+\_\+t \mbox{\hyperlink{analog__driver_8h_adf62603790db7baa6e0afa37f4884770}{soil\+\_\+moist\+\_\+driver\+\_\+read}} (adc\+\_\+channel\+\_\+t channel, float \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Reads and returns the soil moisture level from a specific ADC channel. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{analog__driver_8h_ac460e9f18fb2490079ba3b5b3f324166}{moisture\+\_\+raw\+\_\+to\+\_\+percent}} (uint16\+\_\+t raw)
+\begin{DoxyCompactList}\small\item\em Converts a raw ADC value to a percentage-\/based soil moisture value. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{analog__driver_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{analog__driver_8h_a37ddfc3df75d7b6dc95b7c9e914df4ed}\index{analog\_driver.h@{analog\_driver.h}!ANALOG\_ATTENUATION@{ANALOG\_ATTENUATION}}
+\index{ANALOG\_ATTENUATION@{ANALOG\_ATTENUATION}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{ANALOG\_ATTENUATION}{ANALOG\_ATTENUATION}}
+{\footnotesize\ttfamily \label{analog__driver_8h_a37ddfc3df75d7b6dc95b7c9e914df4ed} 
+\#define ANALOG\+\_\+\+ATTENUATION~ADC\+\_\+\+ATTEN\+\_\+\+DB\+\_\+12}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00016}{16}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+\Hypertarget{analog__driver_8h_a32cf51d076a233f9eb17378fa7d642f2}\index{analog\_driver.h@{analog\_driver.h}!ANALOG\_BITWIDTH@{ANALOG\_BITWIDTH}}
+\index{ANALOG\_BITWIDTH@{ANALOG\_BITWIDTH}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{ANALOG\_BITWIDTH}{ANALOG\_BITWIDTH}}
+{\footnotesize\ttfamily \label{analog__driver_8h_a32cf51d076a233f9eb17378fa7d642f2} 
+\#define ANALOG\+\_\+\+BITWIDTH~ADC\+\_\+\+BITWIDTH\+\_\+\+DEFAULT}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00017}{17}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+\Hypertarget{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}\index{analog\_driver.h@{analog\_driver.h}!ANALOG\_MAX\_CHANNELS@{ANALOG\_MAX\_CHANNELS}}
+\index{ANALOG\_MAX\_CHANNELS@{ANALOG\_MAX\_CHANNELS}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{ANALOG\_MAX\_CHANNELS}{ANALOG\_MAX\_CHANNELS}}
+{\footnotesize\ttfamily \label{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557} 
+\#define ANALOG\+\_\+\+MAX\+\_\+\+CHANNELS~8}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00014}{14}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{analog__driver_8c_source_l00036}{soil\+\_\+moist\+\_\+driver\+\_\+init\+\_\+channel()}}, and \mbox{\hyperlink{analog__driver_8c_source_l00081}{soil\+\_\+moist\+\_\+driver\+\_\+read()}}.
+
+\Hypertarget{analog__driver_8h_ab05e371a50a8fc11a27ecedf517f4824}\index{analog\_driver.h@{analog\_driver.h}!DEFAULT\_ANALOG\_CHANNEL@{DEFAULT\_ANALOG\_CHANNEL}}
+\index{DEFAULT\_ANALOG\_CHANNEL@{DEFAULT\_ANALOG\_CHANNEL}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_ANALOG\_CHANNEL}{DEFAULT\_ANALOG\_CHANNEL}}
+{\footnotesize\ttfamily \label{analog__driver_8h_ab05e371a50a8fc11a27ecedf517f4824} 
+\#define DEFAULT\+\_\+\+ANALOG\+\_\+\+CHANNEL~ADC\+\_\+\+CHANNEL\+\_\+0}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00015}{15}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{sensor__reader_8c_source_l00041}{sensor\+\_\+reading\+\_\+task()}}.
+
+\Hypertarget{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557}\index{analog\_driver.h@{analog\_driver.h}!RAW\_MAX@{RAW\_MAX}}
+\index{RAW\_MAX@{RAW\_MAX}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{RAW\_MAX}{RAW\_MAX}}
+{\footnotesize\ttfamily \label{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557} 
+\#define RAW\+\_\+\+MAX~3296}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00019}{19}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{analog__driver_8c_source_l00074}{moisture\+\_\+raw\+\_\+to\+\_\+percent()}}.
+
+\Hypertarget{analog__driver_8h_af5b92503ba94b9dd0faba8f2f1e8e98c}\index{analog\_driver.h@{analog\_driver.h}!RAW\_MIN@{RAW\_MIN}}
+\index{RAW\_MIN@{RAW\_MIN}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{RAW\_MIN}{RAW\_MIN}}
+{\footnotesize\ttfamily \label{analog__driver_8h_af5b92503ba94b9dd0faba8f2f1e8e98c} 
+\#define RAW\+\_\+\+MIN~1104}
+
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8h_source_l00020}{20}} of file \mbox{\hyperlink{analog__driver_8h_source}{analog\+\_\+driver.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{analog__driver_8c_source_l00074}{moisture\+\_\+raw\+\_\+to\+\_\+percent()}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{analog__driver_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{analog__driver_8h_ac460e9f18fb2490079ba3b5b3f324166}\index{analog\_driver.h@{analog\_driver.h}!moisture\_raw\_to\_percent@{moisture\_raw\_to\_percent}}
+\index{moisture\_raw\_to\_percent@{moisture\_raw\_to\_percent}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{moisture\_raw\_to\_percent()}{moisture\_raw\_to\_percent()}}
+{\footnotesize\ttfamily \label{analog__driver_8h_ac460e9f18fb2490079ba3b5b3f324166} 
+float moisture\+\_\+raw\+\_\+to\+\_\+percent (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{raw}{}\end{DoxyParamCaption})}
+
+
+
+Converts a raw ADC value to a percentage-\/based soil moisture value. 
+
+Uses predefined RAW\+\_\+\+MIN and RAW\+\_\+\+MAX values to scale the result.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em raw} & The raw ADC value (typically between RAW\+\_\+\+MIN and RAW\+\_\+\+MAX). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The corresponding moisture percentage (0.\+0–100.0). 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8c_source_l00074}{74}} of file \mbox{\hyperlink{analog__driver_8c_source}{analog\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{float}\ percent\ =\ 100.0f\ *\ (\mbox{\hyperlink{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557}{RAW\_MAX}}\ -\/\ raw)\ /\ (\mbox{\hyperlink{analog__driver_8h_ab59456f09b89de19e73b88e9d5f1a557}{RAW\_MAX}}\ -\/\ \mbox{\hyperlink{analog__driver_8h_af5b92503ba94b9dd0faba8f2f1e8e98c}{RAW\_MIN}});}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (percent\ >\ 100.0f)\ percent\ =\ 100.0f;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordflow}{if}\ (percent\ <\ 0.0f)\ percent\ =\ 0.0f;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{return}\ percent;}
+\DoxyCodeLine{00079\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{analog__driver_8h_source_l00019}{RAW\+\_\+\+MAX}}, and \mbox{\hyperlink{analog__driver_8h_source_l00020}{RAW\+\_\+\+MIN}}.
+
+
+
+Referenced by \mbox{\hyperlink{analog__driver_8c_source_l00081}{soil\+\_\+moist\+\_\+driver\+\_\+read()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h_ac460e9f18fb2490079ba3b5b3f324166_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{analog__driver_8h_ae207d3189d465c80824c91a1192bb996}\index{analog\_driver.h@{analog\_driver.h}!soil\_moist\_driver\_init@{soil\_moist\_driver\_init}}
+\index{soil\_moist\_driver\_init@{soil\_moist\_driver\_init}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{soil\_moist\_driver\_init()}{soil\_moist\_driver\_init()}}
+{\footnotesize\ttfamily \label{analog__driver_8h_ae207d3189d465c80824c91a1192bb996} 
+esp\+\_\+err\+\_\+t soil\+\_\+moist\+\_\+driver\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the soil moisture driver and ADC calibration. 
+
+This function sets up the ADC configuration and prepares the system for reading soil moisture values from multiple channels.
+
+\begin{DoxyReturn}{Returns}
+ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8c_source_l00013}{13}} of file \mbox{\hyperlink{analog__driver_8c_source}{analog\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}}\ !=\ NULL)\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}ADC\ already\ initialized"{}});}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;\ \ \textcolor{comment}{//\ Idempotent\ -\/\ ok\ to\ call\ multiple\ times}}
+\DoxyCodeLine{00017\ \ \ \ \ \}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ adc\_oneshot\_unit\_init\_cfg\_t\ unit\_cfg\ =\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ .unit\_id\ =\ ADC\_UNIT\_1,}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ .ulp\_mode\ =\ ADC\_ULP\_MODE\_DISABLE\ \ \textcolor{comment}{//\ Explicitly\ disabled\ unless\ needed}}
+\DoxyCodeLine{00022\ \ \ \ \ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ esp\_err\_t\ ret\ =\ adc\_oneshot\_new\_unit(\&unit\_cfg,\ \&\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}});}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}ADC\ init\ failed\ (0x\%x)"{}},\ ret);}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}}\ =\ NULL;\ \ \textcolor{comment}{//\ Ensure\ handle\ remains\ NULL\ on\ failure}}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ret;}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}ADC\ Unit\ 1\ initialized"{}});}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00033\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{analog__driver_8c_source_l00009}{adc\+\_\+handle}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h_ae207d3189d465c80824c91a1192bb996_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16}\index{analog\_driver.h@{analog\_driver.h}!soil\_moist\_driver\_init\_channel@{soil\_moist\_driver\_init\_channel}}
+\index{soil\_moist\_driver\_init\_channel@{soil\_moist\_driver\_init\_channel}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{soil\_moist\_driver\_init\_channel()}{soil\_moist\_driver\_init\_channel()}}
+{\footnotesize\ttfamily \label{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16} 
+esp\+\_\+err\+\_\+t soil\+\_\+moist\+\_\+driver\+\_\+init\+\_\+channel (\begin{DoxyParamCaption}\item[{adc\+\_\+channel\+\_\+t}]{channel}{}\end{DoxyParamCaption})}
+
+
+
+Initializes a specific ADC channel for soil moisture readings. 
+
+This function enables and prepares the given ADC channel.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em channel} & The ADC channel to initialize. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8c_source_l00036}{36}} of file \mbox{\hyperlink{analog__driver_8c_source}{analog\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00037\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ Validate\ ADC\ unit\ initialization}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}}\ ==\ NULL)\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}ADC\ unit\ not\ initialized.\ Call\ soil\_moist\_driver\_init()\ first"{}});}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_ERR\_INVALID\_STATE;}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Validate\ channel\ number}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordflow}{if}\ (channel\ <\ 0\ ||\ channel\ >=\ \mbox{\hyperlink{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}{ANALOG\_MAX\_CHANNELS}})\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Invalid\ channel\ \%d\ (max\ \%d)"{}},\ channel,\ \mbox{\hyperlink{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}{ANALOG\_MAX\_CHANNELS}}-\/1);}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_ERR\_INVALID\_ARG;}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ Check\ if\ channel\ already\ initialized}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{analog__driver_8c_a324beed05569060d7130638da37713f4}{channel\_initialized}}[channel])\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ ESP\_LOGW(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Channel\ \%d\ already\ initialized"{}},\ channel);}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ Channel\ configuration}}
+\DoxyCodeLine{00057\ \ \ \ \ adc\_oneshot\_chan\_cfg\_t\ chan\_cfg\ =\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ .bitwidth\ =\ ADC\_BITWIDTH\_12,\ \ \ \ \ \ \ \textcolor{comment}{//\ Explicit\ 12-\/bit\ resolution}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ .atten\ =\ ADC\_ATTEN\_DB\_12\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Recommended\ for\ most\ soil\ sensors}}
+\DoxyCodeLine{00060\ \ \ \ \ \};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ Configure\ channel}}
+\DoxyCodeLine{00063\ \ \ \ \ esp\_err\_t\ err\ =\ adc\_oneshot\_config\_channel(\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}},\ channel,\ \&chan\_cfg);}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Failed\ to\ configure\ channel\ \%d\ (err:\ 0x\%x)"{}},\ channel,\ err);}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ err;}
+\DoxyCodeLine{00067\ \ \ \ \ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \mbox{\hyperlink{analog__driver_8c_a324beed05569060d7130638da37713f4}{channel\_initialized}}[channel]\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00070\ \ \ \ \ ESP\_LOGD(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Successfully\ initialized\ channel\ \%d"{}},\ channel);}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00072\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{analog__driver_8c_source_l00009}{adc\+\_\+handle}}, \mbox{\hyperlink{analog__driver_8h_source_l00014}{ANALOG\+\_\+\+MAX\+\_\+\+CHANNELS}}, \mbox{\hyperlink{analog__driver_8c_source_l00010}{channel\+\_\+initialized}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00034}{plant\+\_\+system\+\_\+add\+\_\+plant()}}.
+
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h_abe9f7690023e77fbba6e478e0af2ec16_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{analog__driver_8h_adf62603790db7baa6e0afa37f4884770}\index{analog\_driver.h@{analog\_driver.h}!soil\_moist\_driver\_read@{soil\_moist\_driver\_read}}
+\index{soil\_moist\_driver\_read@{soil\_moist\_driver\_read}!analog\_driver.h@{analog\_driver.h}}
+\doxysubsubsection{\texorpdfstring{soil\_moist\_driver\_read()}{soil\_moist\_driver\_read()}}
+{\footnotesize\ttfamily \label{analog__driver_8h_adf62603790db7baa6e0afa37f4884770} 
+esp\+\_\+err\+\_\+t soil\+\_\+moist\+\_\+driver\+\_\+read (\begin{DoxyParamCaption}\item[{adc\+\_\+channel\+\_\+t}]{channel}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})}
+
+
+
+Reads and returns the soil moisture level from a specific ADC channel. 
+
+Performs a calibrated ADC read and returns the result as a float (0.\+0–100.0\%).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em channel} & The ADC channel to read from. \\
+\hline
+\mbox{\texttt{out}}  & {\em value} & Pointer to the float where the moisture percentage will be stored. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+ESP\+\_\+\+OK on success, or an error code on failure. 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{analog__driver_8c_source_l00081}{81}} of file \mbox{\hyperlink{analog__driver_8c_source}{analog\+\_\+driver.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{int}\ raw;}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}}\ ||\ !value)\ \textcolor{keywordflow}{return}\ ESP\_ERR\_INVALID\_STATE;}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (channel\ <\ 0\ ||\ channel\ >=\ \mbox{\hyperlink{analog__driver_8h_a1438ef70edcae7b325eca32c3bf2c557}{ANALOG\_MAX\_CHANNELS}}\ ||\ !\mbox{\hyperlink{analog__driver_8c_a324beed05569060d7130638da37713f4}{channel\_initialized}}[channel])\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}ADC\ channel\ \%d\ not\ initialized"{}},\ channel);}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_ERR\_INVALID\_ARG;}
+\DoxyCodeLine{00087\ \ \ \ \ \}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ esp\_err\_t\ err\ =\ adc\_oneshot\_read(\mbox{\hyperlink{analog__driver_8c_a574554647b831c66115ed6322e1faae4}{adc\_handle}},\ channel,\ \&raw);}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\ ==\ ESP\_OK)\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ *value\ =\ \mbox{\hyperlink{analog__driver_8c_ac460e9f18fb2490079ba3b5b3f324166}{moisture\_raw\_to\_percent}}(raw);}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{return}\ err;}
+\DoxyCodeLine{00094\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{analog__driver_8c_source_l00009}{adc\+\_\+handle}}, \mbox{\hyperlink{analog__driver_8h_source_l00014}{ANALOG\+\_\+\+MAX\+\_\+\+CHANNELS}}, \mbox{\hyperlink{analog__driver_8c_source_l00010}{channel\+\_\+initialized}}, \mbox{\hyperlink{analog__driver_8c_source_l00074}{moisture\+\_\+raw\+\_\+to\+\_\+percent()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{plant__system_8c_source_l00072}{read\+\_\+all\+\_\+soil\+\_\+moisture()}}, and \mbox{\hyperlink{sensor__reader_8c_source_l00041}{sensor\+\_\+reading\+\_\+task()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h_adf62603790db7baa6e0afa37f4884770_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{analog__driver_8h_adf62603790db7baa6e0afa37f4884770_icgraph}
+\end{center}
+\end{figure}

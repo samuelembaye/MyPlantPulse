@@ -1,0 +1,41 @@
+# --- Project Info ---
+PROJECT_NAME           = "Plant Monitoring System"
+PROJECT_BRIEF          = "ESP32-based system for automated plant watering using FreeRTOS and ESP-IDF"
+OUTPUT_DIRECTORY       = docs
+HTML_OUTPUT            = html
+LATEX_OUTPUT           = latex
+INPUT                  = main src include
+FILE_PATTERNS          = *.c *.h
+RECURSIVE              = YES
+
+# --- Output ---
+GENERATE_HTML          = YES
+GENERATE_LATEX         = YES
+
+# --- Extraction Settings ---
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_ANON_NSPACES   = YES
+
+# --- Source Browsing ---
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+REFERENCES_RELATION    = YES
+REFERENCED_BY_RELATION = YES
+
+# --- Graphs (optional but helpful) ---
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_IMAGE_FORMAT       = svg
+
+# --- Markdown & README.md ---
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTENSION_MAPPING      = md=markdown
+
+# --- Warnings ---
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES
+QUIET                  = NO

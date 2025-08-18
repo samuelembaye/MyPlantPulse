@@ -1,0 +1,130 @@
+\doxysection{main/\+Include/sensor\+\_\+reader.h File Reference}
+\hypertarget{sensor__reader_8h}{}\label{sensor__reader_8h}\index{main/Include/sensor\_reader.h@{main/Include/sensor\_reader.h}}
+{\ttfamily \#include "{}sdkconfig.\+h"{}}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}driver/spi\+\_\+master.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/task.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/\+Free\+RTOS.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+mac.\+h"{}}\newline
+{\ttfamily \#include "{}i2c\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}spi\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}sensor\+\_\+init.\+h"{}}\newline
+{\ttfamily \#include "{}analog\+\_\+driver.\+h"{}}\newline
+Include dependency graph for sensor\+\_\+reader.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sensor__reader_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{sensor__reader_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structsensor__history__t}{sensor\+\_\+history\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{sensor__reader_8h_acd45ee145b8743312dfd455001bc63d8}{SENSOR\+\_\+\+HISTORY\+\_\+\+SIZE}}~10
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{sensor__reader_8h_a6534f8409bb3ee4eb1f6f80a09becb7a}{start\+\_\+sensor\+\_\+reading}} (spi\+\_\+device\+\_\+handle\+\_\+t \mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\+\_\+handle}})
+\item 
+bool \mbox{\hyperlink{sensor__reader_8h_a2e3010f1293272adc80098f68b93a448}{get\+\_\+sensor\+\_\+history}} (\mbox{\hyperlink{structsensor__history__t}{sensor\+\_\+history\+\_\+t}} \texorpdfstring{$\ast$}{*}history)
+\end{DoxyCompactItemize}
+
+
+\label{doc-define-members}
+\Hypertarget{sensor__reader_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{sensor__reader_8h_acd45ee145b8743312dfd455001bc63d8}\index{sensor\_reader.h@{sensor\_reader.h}!SENSOR\_HISTORY\_SIZE@{SENSOR\_HISTORY\_SIZE}}
+\index{SENSOR\_HISTORY\_SIZE@{SENSOR\_HISTORY\_SIZE}!sensor\_reader.h@{sensor\_reader.h}}
+\doxysubsubsection{\texorpdfstring{SENSOR\_HISTORY\_SIZE}{SENSOR\_HISTORY\_SIZE}}
+{\footnotesize\ttfamily \label{sensor__reader_8h_acd45ee145b8743312dfd455001bc63d8} 
+\#define SENSOR\+\_\+\+HISTORY\+\_\+\+SIZE~10}
+
+
+
+Definition at line \mbox{\hyperlink{sensor__reader_8h_source_l00018}{18}} of file \mbox{\hyperlink{sensor__reader_8h_source}{sensor\+\_\+reader.\+h}}.
+
+
+
+Referenced by \mbox{\hyperlink{sensor__reader_8c_source_l00041}{sensor\+\_\+reading\+\_\+task()}}, \mbox{\hyperlink{sensor__reader_8c_source_l00012}{update\+\_\+history\+\_\+float()}}, and \mbox{\hyperlink{sensor__reader_8c_source_l00017}{update\+\_\+history\+\_\+uint16()}}.
+
+
+
+\label{doc-func-members}
+\Hypertarget{sensor__reader_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{sensor__reader_8h_a2e3010f1293272adc80098f68b93a448}\index{sensor\_reader.h@{sensor\_reader.h}!get\_sensor\_history@{get\_sensor\_history}}
+\index{get\_sensor\_history@{get\_sensor\_history}!sensor\_reader.h@{sensor\_reader.h}}
+\doxysubsubsection{\texorpdfstring{get\_sensor\_history()}{get\_sensor\_history()}}
+{\footnotesize\ttfamily \label{sensor__reader_8h_a2e3010f1293272adc80098f68b93a448} 
+bool get\+\_\+sensor\+\_\+history (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsensor__history__t}{sensor\+\_\+history\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{history}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{sensor__reader_8c_source_l00083}{83}} of file \mbox{\hyperlink{sensor__reader_8c_source}{sensor\+\_\+reader.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{sensor__reader_8c_a3fff3aa3e4bfb84709696a705ec7cb72}{sensor\_history}}.initialized)\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00086\ \ \ \ \ \}}
+\DoxyCodeLine{00087\ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{static}\ portMUX\_TYPE\ mux\ =\ portMUX\_INITIALIZER\_UNLOCKED;}
+\DoxyCodeLine{00089\ \ \ \ \ portENTER\_CRITICAL(\&mux);}
+\DoxyCodeLine{00090\ \ \ \ \ memcpy(history,\ \&\mbox{\hyperlink{sensor__reader_8c_a3fff3aa3e4bfb84709696a705ec7cb72}{sensor\_history}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structsensor__history__t}{sensor\_history\_t}}));}
+\DoxyCodeLine{00091\ \ \ \ \ portEXIT\_CRITICAL(\&mux);}
+\DoxyCodeLine{00092\ \ \ \ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00094\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{sensor__reader_8c_source_l00010}{sensor\+\_\+history}}.
+
+\Hypertarget{sensor__reader_8h_a6534f8409bb3ee4eb1f6f80a09becb7a}\index{sensor\_reader.h@{sensor\_reader.h}!start\_sensor\_reading@{start\_sensor\_reading}}
+\index{start\_sensor\_reading@{start\_sensor\_reading}!sensor\_reader.h@{sensor\_reader.h}}
+\doxysubsubsection{\texorpdfstring{start\_sensor\_reading()}{start\_sensor\_reading()}}
+{\footnotesize\ttfamily \label{sensor__reader_8h_a6534f8409bb3ee4eb1f6f80a09becb7a} 
+void start\+\_\+sensor\+\_\+reading (\begin{DoxyParamCaption}\item[{spi\+\_\+device\+\_\+handle\+\_\+t}]{spi\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{sensor__reader_8c_source_l00079}{79}} of file \mbox{\hyperlink{sensor__reader_8c_source}{sensor\+\_\+reader.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00080\ \ \ \ \ xTaskCreate(\mbox{\hyperlink{sensor__reader_8c_a41cfe9ff6e0ffafa252689ab06e53fb4}{sensor\_reading\_task}},\ \textcolor{stringliteral}{"{}sensor\_reader"{}},\ 4096,\ \&\mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\_handle}},\ 5,\ NULL);}
+\DoxyCodeLine{00081\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{sensor__reader_8c_source_l00041}{sensor\+\_\+reading\+\_\+task()}}, and \mbox{\hyperlink{main_8c_source_l00031}{spi\+\_\+handle}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sensor__reader_8h_a6534f8409bb3ee4eb1f6f80a09becb7a_cgraph}
+\end{center}
+\end{figure}

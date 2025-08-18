@@ -1,0 +1,20 @@
+<map id="main/src/wifi_communication.c" name="main/src/wifi_communication.c">
+<area shape="rect" id="Node000001" title=" " alt="" coords="284,5,485,32"/>
+<area shape="rect" id="Node000002" href="$wifi__communication_8h.html" title=" " alt="" coords="84,80,231,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="345,35,212,77,211,72,344,30"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="227,155,312,181"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="356,35,324,54,296,82,282,110,275,140,269,139,277,109,291,78,321,50,353,30"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="305,80,370,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="378,34,356,68,351,66,374,31"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="394,80,471,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="395,31,418,66,413,69,390,34"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="495,80,583,107"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="412,30,499,71,497,75,410,35"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="607,80,700,107"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="432,30,593,73,591,78,430,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,86,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,109,79,148,76,144,137,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="110,155,202,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="160,107,159,139,154,139,155,107"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="178,105,239,144,236,148,176,109"/>
+</map>

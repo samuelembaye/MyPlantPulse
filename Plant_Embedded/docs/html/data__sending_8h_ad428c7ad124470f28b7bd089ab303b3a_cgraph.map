@@ -1,0 +1,7 @@
+<map id="send_multiple_telemetry" name="send_multiple_telemetry">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,168,32"/>
+<area shape="rect" id="Node000002" href="$data__sending_8c.html#aeebc1d40852ac3d8434ed9e9f7354305" title=" " alt="" coords="216,5,360,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,16,201,16,201,21,168,21"/>
+<area shape="rect" id="Node000003" href="$data__sending_8c.html#a5ffaebe7e52d5d49d6461057c753d21d" title="Clean up the data sender resources. This function should be called when the application is done using..." alt="" coords="408,5,552,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="360,16,393,16,393,21,360,21"/>
+</map>

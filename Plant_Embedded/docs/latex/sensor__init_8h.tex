@@ -1,0 +1,110 @@
+\doxysection{main/\+Include/sensor\+\_\+init.h File Reference}
+\hypertarget{sensor__init_8h}{}\label{sensor__init_8h}\index{main/Include/sensor\_init.h@{main/Include/sensor\_init.h}}
+{\ttfamily \#include "{}driver/spi\+\_\+master.\+h"{}}\newline
+{\ttfamily \#include "{}driver/i2c.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+err.\+h"{}}\newline
+{\ttfamily \#include "{}nvs\+\_\+flash.\+h"{}}\newline
+{\ttfamily \#include "{}I2\+C\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}spi\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}analog\+\_\+driver.\+h"{}}\newline
+{\ttfamily \#include "{}wifi\+\_\+communication.\+h"{}}\newline
+{\ttfamily \#include "{}data\+\_\+sending.\+h"{}}\newline
+Include dependency graph for sensor\+\_\+init.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sensor__init_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sensor__init_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{sensor__init_8h_a2940c78ab88bfe4f94ae3663d8f4c848}{init\+\_\+all\+\_\+sensors}} (spi\+\_\+device\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\+\_\+handle}})
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{sensor__init_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{sensor__init_8h_a2940c78ab88bfe4f94ae3663d8f4c848}\index{sensor\_init.h@{sensor\_init.h}!init\_all\_sensors@{init\_all\_sensors}}
+\index{init\_all\_sensors@{init\_all\_sensors}!sensor\_init.h@{sensor\_init.h}}
+\doxysubsubsection{\texorpdfstring{init\_all\_sensors()}{init\_all\_sensors()}}
+{\footnotesize\ttfamily \label{sensor__init_8h_a2940c78ab88bfe4f94ae3663d8f4c848} 
+bool init\+\_\+all\+\_\+sensors (\begin{DoxyParamCaption}\item[{spi\+\_\+device\+\_\+handle\+\_\+t \texorpdfstring{$\ast$}{*}}]{spi\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{sensor__init_8c_source_l00045}{45}} of file \mbox{\hyperlink{sensor__init_8c_source}{sensor\+\_\+init.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ Initialize\ I2C}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{_i2_c__driver_8h_a078a8289ee51632c59b4429674177464}{i2c\_master\_simple\_init}}(I2C\_NUM\_0,\ \mbox{\hyperlink{_i2_c__driver_8h_a56a400d44f9c7b62ece94e70db3e56e7}{I2C\_SDA\_GPIO}},\ \mbox{\hyperlink{_i2_c__driver_8h_a7e5bcef62396394e7ac27ee64b544734}{I2C\_SCL\_GPIO}},\ }
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{_i2_c__driver_8h_adae481ae836114b3f0098b333d2f6368}{I2C\_CLK\_SPEED}},\ \textcolor{keyword}{true})\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}I2C\ initialization\ failed"{}});}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ Initialize\ SPI}}
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{structspi__config__t}{spi\_config\_t}}\ spi\_cfg\ =\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ .host\ =\ \mbox{\hyperlink{spi__driver_8h_a475479bbd3f430b2cee89f99e1b8c5b4}{PRIMARY\_SPI\_HOST}},}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ .mosi\_pin\ =\ \mbox{\hyperlink{spi__driver_8h_a7aa146db118b1c9b28b6fdd9a84072fc}{PRIMARY\_MOSI\_GPIO}},}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ .miso\_pin\ =\ \mbox{\hyperlink{spi__driver_8h_a175391b95db0a4878958ea7aa8e0cf01}{PRIMARY\_MISO\_GPIO}},}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ .sclk\_pin\ =\ \mbox{\hyperlink{spi__driver_8h_acc1b0ff205bd8830d41361b76facd290}{PRIMARY\_SCLK\_GPIO}},}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ .cs\_pin\ =\ \mbox{\hyperlink{spi__driver_8h_ad48592965101e9b078f3b660b6fc6c9e}{PRIMARY\_CS\_GPIO}}}
+\DoxyCodeLine{00061\ \ \ \ \ \};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{spi__driver_8h_a4a3698e20c293813d9be9792933eca17}{spi\_controller\_init}}(\&spi\_cfg,\ \mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\_handle}})\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}SPI\ initialization\ failed"{}});}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00066\ \ \ \ \ \}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ Initialize\ BME680}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{spi__driver_8h_af6def83cdb41e2e14a6224b1883d071d}{bme680\_init}}(*\mbox{\hyperlink{main_8c_a805cfba6efbab00f398be9bc6a71ba7e}{spi\_handle}}))\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}BME680\ initialization\ failed"{}});}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ Initialize\ WiFi\ and\ HTTP}}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{sensor__init_8c_a93693789be18b89d06f78b09a79c8d20}{wifi\_http\_init}}();}
+\DoxyCodeLine{00076\ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}All\ sensors\ initialized\ successfully"{}});}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00079\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{spi__driver_8c_source_l00303}{bme680\+\_\+init()}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00023}{I2\+C\+\_\+\+CLK\+\_\+\+SPEED}}, \mbox{\hyperlink{_i2_c__driver_8c_source_l00007}{i2c\+\_\+master\+\_\+simple\+\_\+init()}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00021}{I2\+C\+\_\+\+SCL\+\_\+\+GPIO}}, \mbox{\hyperlink{_i2_c__driver_8h_source_l00020}{I2\+C\+\_\+\+SDA\+\_\+\+GPIO}}, \mbox{\hyperlink{spi__driver_8h_source_l00104}{PRIMARY\+\_\+\+CS\+\_\+\+GPIO}}, \mbox{\hyperlink{spi__driver_8h_source_l00102}{PRIMARY\+\_\+\+MISO\+\_\+\+GPIO}}, \mbox{\hyperlink{spi__driver_8h_source_l00101}{PRIMARY\+\_\+\+MOSI\+\_\+\+GPIO}}, \mbox{\hyperlink{spi__driver_8h_source_l00103}{PRIMARY\+\_\+\+SCLK\+\_\+\+GPIO}}, \mbox{\hyperlink{spi__driver_8h_source_l00100}{PRIMARY\+\_\+\+SPI\+\_\+\+HOST}}, \mbox{\hyperlink{spi__driver_8c_source_l00244}{spi\+\_\+controller\+\_\+init()}}, \mbox{\hyperlink{main_8c_source_l00031}{spi\+\_\+handle}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, and \mbox{\hyperlink{sensor__init_8c_source_l00011}{wifi\+\_\+http\+\_\+init()}}.
+
+
+
+Referenced by \mbox{\hyperlink{main_8c_source_l00088}{app\+\_\+main()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{sensor__init_8h_a2940c78ab88bfe4f94ae3663d8f4c848_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=258pt]{sensor__init_8h_a2940c78ab88bfe4f94ae3663d8f4c848_icgraph}
+\end{center}
+\end{figure}

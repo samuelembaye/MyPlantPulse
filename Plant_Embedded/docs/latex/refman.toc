@@ -1,0 +1,318 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\contentsline {chapter}{\numberline {1}Class Index}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Class List}{1}{section.1.1}%
+\contentsline {chapter}{\numberline {2}File Index}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}File List}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Class Documentation}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}bme680\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}calib\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}data Struct Reference}{5}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Detailed Description}{5}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Member Data Documentation}{5}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.1}par\_h1}{5}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {3.1.2.2}par\_h2}{6}{subsubsection.3.1.2.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.3}par\_h3}{6}{subsubsection.3.1.2.3}%
+\contentsline {subsubsection}{\numberline {3.1.2.4}par\_h4}{6}{subsubsection.3.1.2.4}%
+\contentsline {subsubsection}{\numberline {3.1.2.5}par\_h5}{6}{subsubsection.3.1.2.5}%
+\contentsline {subsubsection}{\numberline {3.1.2.6}par\_h6}{6}{subsubsection.3.1.2.6}%
+\contentsline {subsubsection}{\numberline {3.1.2.7}par\_h7}{6}{subsubsection.3.1.2.7}%
+\contentsline {subsubsection}{\numberline {3.1.2.8}par\_t1}{7}{subsubsection.3.1.2.8}%
+\contentsline {subsubsection}{\numberline {3.1.2.9}par\_t2}{7}{subsubsection.3.1.2.9}%
+\contentsline {subsubsection}{\numberline {3.1.2.10}par\_t3}{7}{subsubsection.3.1.2.10}%
+\contentsline {section}{\numberline {3.2}plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}config\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{7}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Detailed Description}{7}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Member Data Documentation}{8}{subsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.2.1}moisture\_channel}{8}{subsubsection.3.2.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2.2}moisture\_threshold}{8}{subsubsection.3.2.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.2.3}plant\_id}{8}{subsubsection.3.2.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.2.4}valve\_gpio}{8}{subsubsection.3.2.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.2.5}watering\_duration\_ms}{8}{subsubsection.3.2.2.5}%
+\contentsline {section}{\numberline {3.3}plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}system\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{8}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Detailed Description}{9}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Member Data Documentation}{9}{subsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.1}adc\_handle}{9}{subsubsection.3.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.3.2.2}hum1}{9}{subsubsection.3.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.3}hum2}{9}{subsubsection.3.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.3.2.4}num\_plants}{9}{subsubsection.3.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.3.2.5}plants}{10}{subsubsection.3.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.3.2.6}pump\_gpio}{10}{subsubsection.3.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.3.2.7}temp1}{10}{subsubsection.3.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.3.2.8}temp2}{10}{subsubsection.3.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.3.2.9}watering\_queue}{10}{subsubsection.3.3.2.9}%
+\contentsline {section}{\numberline {3.4}plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{10}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Detailed Description}{11}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Member Data Documentation}{11}{subsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.1}current\_moisture}{11}{subsubsection.3.4.2.1}%
+\contentsline {subsubsection}{\numberline {3.4.2.2}last\_watered}{11}{subsubsection.3.4.2.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.3}moisture\_channel}{11}{subsubsection.3.4.2.3}%
+\contentsline {subsubsection}{\numberline {3.4.2.4}moisture\_threshold}{11}{subsubsection.3.4.2.4}%
+\contentsline {subsubsection}{\numberline {3.4.2.5}plant\_id}{12}{subsubsection.3.4.2.5}%
+\contentsline {subsubsection}{\numberline {3.4.2.6}valve\_gpio}{12}{subsubsection.3.4.2.6}%
+\contentsline {subsubsection}{\numberline {3.4.2.7}watering\_duration\_ms}{12}{subsubsection.3.4.2.7}%
+\contentsline {section}{\numberline {3.5}sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}history\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{12}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Detailed Description}{12}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Member Data Documentation}{13}{subsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.2.1}humidity\_sensor1}{13}{subsubsection.3.5.2.1}%
+\contentsline {subsubsection}{\numberline {3.5.2.2}humidity\_sensor2}{13}{subsubsection.3.5.2.2}%
+\contentsline {subsubsection}{\numberline {3.5.2.3}index}{13}{subsubsection.3.5.2.3}%
+\contentsline {subsubsection}{\numberline {3.5.2.4}initialized}{13}{subsubsection.3.5.2.4}%
+\contentsline {subsubsection}{\numberline {3.5.2.5}soil\_moist}{13}{subsubsection.3.5.2.5}%
+\contentsline {subsubsection}{\numberline {3.5.2.6}temp\_sensor1}{13}{subsubsection.3.5.2.6}%
+\contentsline {subsubsection}{\numberline {3.5.2.7}temp\_sensor2}{13}{subsubsection.3.5.2.7}%
+\contentsline {section}{\numberline {3.6}spi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}config\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{14}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Detailed Description}{14}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Member Data Documentation}{14}{subsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.2.1}cs\_pin}{14}{subsubsection.3.6.2.1}%
+\contentsline {subsubsection}{\numberline {3.6.2.2}host}{14}{subsubsection.3.6.2.2}%
+\contentsline {subsubsection}{\numberline {3.6.2.3}miso\_pin}{14}{subsubsection.3.6.2.3}%
+\contentsline {subsubsection}{\numberline {3.6.2.4}mosi\_pin}{14}{subsubsection.3.6.2.4}%
+\contentsline {subsubsection}{\numberline {3.6.2.5}sclk\_pin}{15}{subsubsection.3.6.2.5}%
+\contentsline {section}{\numberline {3.7}system\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}handle\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}t Struct Reference}{15}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Detailed Description}{15}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Member Data Documentation}{16}{subsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.2.1}plant\_system}{16}{subsubsection.3.7.2.1}%
+\contentsline {subsubsection}{\numberline {3.7.2.2}plant\_system\_initialized}{16}{subsubsection.3.7.2.2}%
+\contentsline {subsubsection}{\numberline {3.7.2.3}sender\_config}{16}{subsubsection.3.7.2.3}%
+\contentsline {subsubsection}{\numberline {3.7.2.4}sender\_initialized}{16}{subsubsection.3.7.2.4}%
+\contentsline {subsubsection}{\numberline {3.7.2.5}wifi\_config}{16}{subsubsection.3.7.2.5}%
+\contentsline {subsubsection}{\numberline {3.7.2.6}wifi\_initialized}{16}{subsubsection.3.7.2.6}%
+\contentsline {chapter}{\numberline {4}File Documentation}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/analog\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.h File Reference}{17}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Macro Definition Documentation}{18}{subsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.1.1}ANALOG\_ATTENUATION}{18}{subsubsection.4.1.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.1.2}ANALOG\_BITWIDTH}{18}{subsubsection.4.1.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.1.3}ANALOG\_MAX\_CHANNELS}{18}{subsubsection.4.1.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.1.4}DEFAULT\_ANALOG\_CHANNEL}{18}{subsubsection.4.1.1.4}%
+\contentsline {subsubsection}{\numberline {4.1.1.5}RAW\_MAX}{18}{subsubsection.4.1.1.5}%
+\contentsline {subsubsection}{\numberline {4.1.1.6}RAW\_MIN}{19}{subsubsection.4.1.1.6}%
+\contentsline {subsection}{\numberline {4.1.2}Function Documentation}{19}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.1}moisture\_raw\_to\_percent()}{19}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {4.1.2.2}soil\_moist\_driver\_init()}{20}{subsubsection.4.1.2.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.3}soil\_moist\_driver\_init\_channel()}{20}{subsubsection.4.1.2.3}%
+\contentsline {subsubsection}{\numberline {4.1.2.4}soil\_moist\_driver\_read()}{21}{subsubsection.4.1.2.4}%
+\contentsline {section}{\numberline {4.2}analog\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{22}{section.4.2}%
+\contentsline {section}{\numberline {4.3}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}sending.h File Reference}{23}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Function Documentation}{24}{subsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.1}data\_send\_plant\_system()}{24}{subsubsection.4.3.1.1}%
+\contentsline {subsubsection}{\numberline {4.3.1.2}data\_sender\_cleanup()}{25}{subsubsection.4.3.1.2}%
+\contentsline {subsubsection}{\numberline {4.3.1.3}data\_sender\_configure()}{26}{subsubsection.4.3.1.3}%
+\contentsline {subsubsection}{\numberline {4.3.1.4}data\_sender\_init()}{27}{subsubsection.4.3.1.4}%
+\contentsline {subsubsection}{\numberline {4.3.1.5}send\_multiple\_telemetry()}{27}{subsubsection.4.3.1.5}%
+\contentsline {subsubsection}{\numberline {4.3.1.6}send\_telemetry()}{28}{subsubsection.4.3.1.6}%
+\contentsline {section}{\numberline {4.4}data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}sending.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{29}{section.4.4}%
+\contentsline {section}{\numberline {4.5}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}I2\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}C\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.h File Reference}{29}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Macro Definition Documentation}{30}{subsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.1.1}I2C\_CLK\_SPEED}{30}{subsubsection.4.5.1.1}%
+\contentsline {subsubsection}{\numberline {4.5.1.2}I2C\_DEFAULT\_ADDR}{31}{subsubsection.4.5.1.2}%
+\contentsline {subsubsection}{\numberline {4.5.1.3}I2C\_HUMID\_CMD}{31}{subsubsection.4.5.1.3}%
+\contentsline {subsubsection}{\numberline {4.5.1.4}I2C\_SCL\_GPIO}{31}{subsubsection.4.5.1.4}%
+\contentsline {subsubsection}{\numberline {4.5.1.5}I2C\_SDA\_GPIO}{31}{subsubsection.4.5.1.5}%
+\contentsline {subsubsection}{\numberline {4.5.1.6}I2C\_TEMP\_CMD}{31}{subsubsection.4.5.1.6}%
+\contentsline {subsection}{\numberline {4.5.2}Function Documentation}{32}{subsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.1}i2c\_master\_simple\_init()}{32}{subsubsection.4.5.2.1}%
+\contentsline {subsubsection}{\numberline {4.5.2.2}i2c\_read()}{32}{subsubsection.4.5.2.2}%
+\contentsline {subsubsection}{\numberline {4.5.2.3}i2c\_request\_and\_read()}{33}{subsubsection.4.5.2.3}%
+\contentsline {subsubsection}{\numberline {4.5.2.4}i2c\_write()}{35}{subsubsection.4.5.2.4}%
+\contentsline {section}{\numberline {4.6}I2\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}C\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{36}{section.4.6}%
+\contentsline {section}{\numberline {4.7}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/init\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}all.h File Reference}{36}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Enumeration Type Documentation}{37}{subsection.4.7.1}%
+\contentsline {subsubsection}{\numberline {4.7.1.1}init\_status\_t}{37}{subsubsection.4.7.1.1}%
+\contentsline {subsection}{\numberline {4.7.2}Function Documentation}{38}{subsection.4.7.2}%
+\contentsline {subsubsection}{\numberline {4.7.2.1}deinit\_all\_systems()}{38}{subsubsection.4.7.2.1}%
+\contentsline {subsubsection}{\numberline {4.7.2.2}init\_all\_systems()}{39}{subsubsection.4.7.2.2}%
+\contentsline {section}{\numberline {4.8}init\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}all.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{39}{section.4.8}%
+\contentsline {section}{\numberline {4.9}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}system.h File Reference}{39}{section.4.9}%
+\contentsline {subsection}{\numberline {4.9.1}Macro Definition Documentation}{41}{subsection.4.9.1}%
+\contentsline {subsubsection}{\numberline {4.9.1.1}MAX\_PLANTS}{41}{subsubsection.4.9.1.1}%
+\contentsline {subsubsection}{\numberline {4.9.1.2}PUMP\_GPIO}{41}{subsubsection.4.9.1.2}%
+\contentsline {subsection}{\numberline {4.9.2}Function Documentation}{41}{subsection.4.9.2}%
+\contentsline {subsubsection}{\numberline {4.9.2.1}check\_plants\_moisture()}{41}{subsubsection.4.9.2.1}%
+\contentsline {subsubsection}{\numberline {4.9.2.2}check\_watering\_needs()}{42}{subsubsection.4.9.2.2}%
+\contentsline {subsubsection}{\numberline {4.9.2.3}log\_environment\_data()}{42}{subsubsection.4.9.2.3}%
+\contentsline {subsubsection}{\numberline {4.9.2.4}plant\_system\_add\_plant()}{42}{subsubsection.4.9.2.4}%
+\contentsline {subsubsection}{\numberline {4.9.2.5}plant\_system\_init()}{43}{subsubsection.4.9.2.5}%
+\contentsline {subsubsection}{\numberline {4.9.2.6}read\_all\_soil\_moisture()}{45}{subsubsection.4.9.2.6}%
+\contentsline {subsubsection}{\numberline {4.9.2.7}read\_environment\_sensors()}{45}{subsubsection.4.9.2.7}%
+\contentsline {subsubsection}{\numberline {4.9.2.8}water\_queued\_plants()}{46}{subsubsection.4.9.2.8}%
+\contentsline {section}{\numberline {4.10}plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}system.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{48}{section.4.10}%
+\contentsline {section}{\numberline {4.11}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}init.h File Reference}{48}{section.4.11}%
+\contentsline {subsection}{\numberline {4.11.1}Function Documentation}{49}{subsection.4.11.1}%
+\contentsline {subsubsection}{\numberline {4.11.1.1}init\_all\_sensors()}{49}{subsubsection.4.11.1.1}%
+\contentsline {section}{\numberline {4.12}sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}init.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{51}{section.4.12}%
+\contentsline {section}{\numberline {4.13}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}reader.h File Reference}{51}{section.4.13}%
+\contentsline {subsection}{\numberline {4.13.1}Macro Definition Documentation}{52}{subsection.4.13.1}%
+\contentsline {subsubsection}{\numberline {4.13.1.1}SENSOR\_HISTORY\_SIZE}{52}{subsubsection.4.13.1.1}%
+\contentsline {subsection}{\numberline {4.13.2}Function Documentation}{52}{subsection.4.13.2}%
+\contentsline {subsubsection}{\numberline {4.13.2.1}get\_sensor\_history()}{52}{subsubsection.4.13.2.1}%
+\contentsline {subsubsection}{\numberline {4.13.2.2}start\_sensor\_reading()}{53}{subsubsection.4.13.2.2}%
+\contentsline {section}{\numberline {4.14}sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}reader.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{53}{section.4.14}%
+\contentsline {section}{\numberline {4.15}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/spi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.h File Reference}{54}{section.4.15}%
+\contentsline {subsection}{\numberline {4.15.1}Macro Definition Documentation}{55}{subsection.4.15.1}%
+\contentsline {subsubsection}{\numberline {4.15.1.1}BME680\_CHIP\_ID}{55}{subsubsection.4.15.1.1}%
+\contentsline {subsubsection}{\numberline {4.15.1.2}BME680\_REG\_CHIP\_ID}{55}{subsubsection.4.15.1.2}%
+\contentsline {subsubsection}{\numberline {4.15.1.3}BME680\_REG\_CONFIG}{55}{subsubsection.4.15.1.3}%
+\contentsline {subsubsection}{\numberline {4.15.1.4}BME680\_REG\_CTRL\_HUM}{56}{subsubsection.4.15.1.4}%
+\contentsline {subsubsection}{\numberline {4.15.1.5}BME680\_REG\_CTRL\_MEAS}{56}{subsubsection.4.15.1.5}%
+\contentsline {subsubsection}{\numberline {4.15.1.6}BME680\_REG\_HUMID\_MSB}{56}{subsubsection.4.15.1.6}%
+\contentsline {subsubsection}{\numberline {4.15.1.7}BME680\_REG\_PRESS\_MSB}{56}{subsubsection.4.15.1.7}%
+\contentsline {subsubsection}{\numberline {4.15.1.8}BME680\_REG\_RESET}{56}{subsubsection.4.15.1.8}%
+\contentsline {subsubsection}{\numberline {4.15.1.9}BME680\_REG\_STATUS}{56}{subsubsection.4.15.1.9}%
+\contentsline {subsubsection}{\numberline {4.15.1.10}BME680\_REG\_TEMP\_MSB}{57}{subsubsection.4.15.1.10}%
+\contentsline {subsubsection}{\numberline {4.15.1.11}PRIMARY\_CS\_GPIO}{57}{subsubsection.4.15.1.11}%
+\contentsline {subsubsection}{\numberline {4.15.1.12}PRIMARY\_MISO\_GPIO}{57}{subsubsection.4.15.1.12}%
+\contentsline {subsubsection}{\numberline {4.15.1.13}PRIMARY\_MOSI\_GPIO}{57}{subsubsection.4.15.1.13}%
+\contentsline {subsubsection}{\numberline {4.15.1.14}PRIMARY\_SCLK\_GPIO}{57}{subsubsection.4.15.1.14}%
+\contentsline {subsubsection}{\numberline {4.15.1.15}PRIMARY\_SPI\_HOST}{57}{subsubsection.4.15.1.15}%
+\contentsline {subsubsection}{\numberline {4.15.1.16}SPI\_CLOCK\_SPEED\_HZ}{58}{subsubsection.4.15.1.16}%
+\contentsline {subsubsection}{\numberline {4.15.1.17}SPI\_DMA\_CHANNEL}{58}{subsubsection.4.15.1.17}%
+\contentsline {subsubsection}{\numberline {4.15.1.18}SPI\_MODE}{58}{subsubsection.4.15.1.18}%
+\contentsline {subsubsection}{\numberline {4.15.1.19}SPI\_QUEUE\_SIZE}{58}{subsubsection.4.15.1.19}%
+\contentsline {subsection}{\numberline {4.15.2}Function Documentation}{58}{subsection.4.15.2}%
+\contentsline {subsubsection}{\numberline {4.15.2.1}bme680\_init()}{58}{subsubsection.4.15.2.1}%
+\contentsline {subsubsection}{\numberline {4.15.2.2}bme680\_read\_calibration\_data()}{59}{subsubsection.4.15.2.2}%
+\contentsline {subsubsection}{\numberline {4.15.2.3}bme680\_read\_sensor\_data()}{60}{subsubsection.4.15.2.3}%
+\contentsline {subsubsection}{\numberline {4.15.2.4}spi\_controller\_init()}{62}{subsubsection.4.15.2.4}%
+\contentsline {subsubsection}{\numberline {4.15.2.5}spi\_deinit()}{63}{subsubsection.4.15.2.5}%
+\contentsline {subsubsection}{\numberline {4.15.2.6}spi\_print\_config()}{63}{subsubsection.4.15.2.6}%
+\contentsline {subsubsection}{\numberline {4.15.2.7}spi\_read\_registers()}{63}{subsubsection.4.15.2.7}%
+\contentsline {subsubsection}{\numberline {4.15.2.8}spi\_test\_gpio()}{64}{subsubsection.4.15.2.8}%
+\contentsline {subsubsection}{\numberline {4.15.2.9}spi\_write\_register()}{64}{subsubsection.4.15.2.9}%
+\contentsline {section}{\numberline {4.16}spi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{65}{section.4.16}%
+\contentsline {section}{\numberline {4.17}main/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Include/wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}communication.h File Reference}{67}{section.4.17}%
+\contentsline {subsection}{\numberline {4.17.1}Macro Definition Documentation}{68}{subsection.4.17.1}%
+\contentsline {subsubsection}{\numberline {4.17.1.1}TARGET\_PASS}{68}{subsubsection.4.17.1.1}%
+\contentsline {subsubsection}{\numberline {4.17.1.2}TARGET\_SSID}{68}{subsubsection.4.17.1.2}%
+\contentsline {subsection}{\numberline {4.17.2}Function Documentation}{68}{subsection.4.17.2}%
+\contentsline {subsubsection}{\numberline {4.17.2.1}auth\_mode\_str()}{68}{subsubsection.4.17.2.1}%
+\contentsline {subsubsection}{\numberline {4.17.2.2}connect\_to\_network()}{69}{subsubsection.4.17.2.2}%
+\contentsline {subsubsection}{\numberline {4.17.2.3}scan\_networks()}{69}{subsubsection.4.17.2.3}%
+\contentsline {subsubsection}{\numberline {4.17.2.4}wait\_for\_network()}{70}{subsubsection.4.17.2.4}%
+\contentsline {subsubsection}{\numberline {4.17.2.5}wifi\_event\_handler()}{71}{subsubsection.4.17.2.5}%
+\contentsline {subsubsection}{\numberline {4.17.2.6}wifi\_init()}{72}{subsubsection.4.17.2.6}%
+\contentsline {subsubsection}{\numberline {4.17.2.7}wifi\_is\_connected()}{72}{subsubsection.4.17.2.7}%
+\contentsline {section}{\numberline {4.18}wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}communication.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{73}{section.4.18}%
+\contentsline {section}{\numberline {4.19}main/main.c File Reference}{73}{section.4.19}%
+\contentsline {subsection}{\numberline {4.19.1}Macro Definition Documentation}{74}{subsection.4.19.1}%
+\contentsline {subsubsection}{\numberline {4.19.1.1}DATA\_SEND\_INTERVAL\_MS}{74}{subsubsection.4.19.1.1}%
+\contentsline {subsubsection}{\numberline {4.19.1.2}MOISTURE\_CHECK\_INTERVAL\_MS}{74}{subsubsection.4.19.1.2}%
+\contentsline {subsubsection}{\numberline {4.19.1.3}SOIL\_READ\_INTERVAL\_MS}{75}{subsubsection.4.19.1.3}%
+\contentsline {subsubsection}{\numberline {4.19.1.4}WATERING\_INTERVAL\_MS}{75}{subsubsection.4.19.1.4}%
+\contentsline {subsection}{\numberline {4.19.2}Function Documentation}{75}{subsection.4.19.2}%
+\contentsline {subsubsection}{\numberline {4.19.2.1}app\_main()}{75}{subsubsection.4.19.2.1}%
+\contentsline {subsubsection}{\numberline {4.19.2.2}check\_plants\_moisture\_task()}{76}{subsubsection.4.19.2.2}%
+\contentsline {subsubsection}{\numberline {4.19.2.3}data\_send\_task()}{77}{subsubsection.4.19.2.3}%
+\contentsline {subsubsection}{\numberline {4.19.2.4}sensor\_read\_task()}{78}{subsubsection.4.19.2.4}%
+\contentsline {subsubsection}{\numberline {4.19.2.5}water\_plants\_task()}{79}{subsubsection.4.19.2.5}%
+\contentsline {subsection}{\numberline {4.19.3}Variable Documentation}{79}{subsection.4.19.3}%
+\contentsline {subsubsection}{\numberline {4.19.3.1}plant\_sys}{79}{subsubsection.4.19.3.1}%
+\contentsline {subsubsection}{\numberline {4.19.3.2}spi\_handle}{80}{subsubsection.4.19.3.2}%
+\contentsline {subsubsection}{\numberline {4.19.3.3}TAG}{80}{subsubsection.4.19.3.3}%
+\contentsline {section}{\numberline {4.20}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{80}{section.4.20}%
+\contentsline {section}{\numberline {4.21}main/src/analog\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.c File Reference}{82}{section.4.21}%
+\contentsline {subsection}{\numberline {4.21.1}Function Documentation}{82}{subsection.4.21.1}%
+\contentsline {subsubsection}{\numberline {4.21.1.1}moisture\_raw\_to\_percent()}{82}{subsubsection.4.21.1.1}%
+\contentsline {subsubsection}{\numberline {4.21.1.2}soil\_moist\_driver\_init()}{83}{subsubsection.4.21.1.2}%
+\contentsline {subsubsection}{\numberline {4.21.1.3}soil\_moist\_driver\_init\_channel()}{84}{subsubsection.4.21.1.3}%
+\contentsline {subsubsection}{\numberline {4.21.1.4}soil\_moist\_driver\_read()}{85}{subsubsection.4.21.1.4}%
+\contentsline {subsection}{\numberline {4.21.2}Variable Documentation}{86}{subsection.4.21.2}%
+\contentsline {subsubsection}{\numberline {4.21.2.1}adc\_handle}{86}{subsubsection.4.21.2.1}%
+\contentsline {subsubsection}{\numberline {4.21.2.2}channel\_initialized}{86}{subsubsection.4.21.2.2}%
+\contentsline {subsubsection}{\numberline {4.21.2.3}TAG}{87}{subsubsection.4.21.2.3}%
+\contentsline {section}{\numberline {4.22}analog\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{87}{section.4.22}%
+\contentsline {section}{\numberline {4.23}main/src/data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}sending.c File Reference}{88}{section.4.23}%
+\contentsline {subsection}{\numberline {4.23.1}Function Documentation}{89}{subsection.4.23.1}%
+\contentsline {subsubsection}{\numberline {4.23.1.1}data\_send\_plant\_system()}{89}{subsubsection.4.23.1.1}%
+\contentsline {subsubsection}{\numberline {4.23.1.2}data\_sender\_cleanup()}{90}{subsubsection.4.23.1.2}%
+\contentsline {subsubsection}{\numberline {4.23.1.3}data\_sender\_configure()}{91}{subsubsection.4.23.1.3}%
+\contentsline {subsubsection}{\numberline {4.23.1.4}data\_sender\_init()}{91}{subsubsection.4.23.1.4}%
+\contentsline {subsubsection}{\numberline {4.23.1.5}perform\_http\_request()}{92}{subsubsection.4.23.1.5}%
+\contentsline {subsubsection}{\numberline {4.23.1.6}send\_multiple\_telemetry()}{93}{subsubsection.4.23.1.6}%
+\contentsline {subsubsection}{\numberline {4.23.1.7}send\_telemetry()}{94}{subsubsection.4.23.1.7}%
+\contentsline {subsection}{\numberline {4.23.2}Variable Documentation}{94}{subsection.4.23.2}%
+\contentsline {subsubsection}{\numberline {4.23.2.1}client}{94}{subsubsection.4.23.2.1}%
+\contentsline {subsubsection}{\numberline {4.23.2.2}TAG}{94}{subsubsection.4.23.2.2}%
+\contentsline {subsubsection}{\numberline {4.23.2.3}tb\_url}{95}{subsubsection.4.23.2.3}%
+\contentsline {section}{\numberline {4.24}data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}sending.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{95}{section.4.24}%
+\contentsline {section}{\numberline {4.25}main/src/\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}I2\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}C\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.c File Reference}{96}{section.4.25}%
+\contentsline {subsection}{\numberline {4.25.1}Function Documentation}{97}{subsection.4.25.1}%
+\contentsline {subsubsection}{\numberline {4.25.1.1}i2c\_master\_simple\_init()}{97}{subsubsection.4.25.1.1}%
+\contentsline {subsubsection}{\numberline {4.25.1.2}i2c\_read()}{98}{subsubsection.4.25.1.2}%
+\contentsline {subsubsection}{\numberline {4.25.1.3}i2c\_request\_and\_read()}{99}{subsubsection.4.25.1.3}%
+\contentsline {subsubsection}{\numberline {4.25.1.4}i2c\_write()}{100}{subsubsection.4.25.1.4}%
+\contentsline {subsection}{\numberline {4.25.2}Variable Documentation}{101}{subsection.4.25.2}%
+\contentsline {subsubsection}{\numberline {4.25.2.1}TAG}{101}{subsubsection.4.25.2.1}%
+\contentsline {section}{\numberline {4.26}I2\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}C\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{102}{section.4.26}%
+\contentsline {section}{\numberline {4.27}main/src/init\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}all.c File Reference}{103}{section.4.27}%
+\contentsline {subsection}{\numberline {4.27.1}Function Documentation}{103}{subsection.4.27.1}%
+\contentsline {subsubsection}{\numberline {4.27.1.1}deinit\_all\_systems()}{103}{subsubsection.4.27.1.1}%
+\contentsline {subsubsection}{\numberline {4.27.1.2}init\_all\_systems()}{104}{subsubsection.4.27.1.2}%
+\contentsline {subsubsection}{\numberline {4.27.1.3}init\_network\_stack()}{105}{subsubsection.4.27.1.3}%
+\contentsline {subsubsection}{\numberline {4.27.1.4}init\_spi\_peripheral()}{106}{subsubsection.4.27.1.4}%
+\contentsline {subsubsection}{\numberline {4.27.1.5}system\_is\_initialized()}{107}{subsubsection.4.27.1.5}%
+\contentsline {subsection}{\numberline {4.27.2}Variable Documentation}{107}{subsection.4.27.2}%
+\contentsline {subsubsection}{\numberline {4.27.2.1}TAG}{107}{subsubsection.4.27.2.1}%
+\contentsline {section}{\numberline {4.28}init\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}all.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{108}{section.4.28}%
+\contentsline {section}{\numberline {4.29}main/src/plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}system.c File Reference}{109}{section.4.29}%
+\contentsline {subsection}{\numberline {4.29.1}Function Documentation}{110}{subsection.4.29.1}%
+\contentsline {subsubsection}{\numberline {4.29.1.1}check\_plants\_moisture()}{110}{subsubsection.4.29.1.1}%
+\contentsline {subsubsection}{\numberline {4.29.1.2}check\_watering\_needs()}{110}{subsubsection.4.29.1.2}%
+\contentsline {subsubsection}{\numberline {4.29.1.3}log\_environment\_data()}{111}{subsubsection.4.29.1.3}%
+\contentsline {subsubsection}{\numberline {4.29.1.4}plant\_system\_add\_plant()}{111}{subsubsection.4.29.1.4}%
+\contentsline {subsubsection}{\numberline {4.29.1.5}plant\_system\_init()}{112}{subsubsection.4.29.1.5}%
+\contentsline {subsubsection}{\numberline {4.29.1.6}read\_all\_soil\_moisture()}{113}{subsubsection.4.29.1.6}%
+\contentsline {subsubsection}{\numberline {4.29.1.7}read\_environment\_sensors()}{114}{subsubsection.4.29.1.7}%
+\contentsline {subsubsection}{\numberline {4.29.1.8}water\_queued\_plants()}{115}{subsubsection.4.29.1.8}%
+\contentsline {subsection}{\numberline {4.29.2}Variable Documentation}{116}{subsection.4.29.2}%
+\contentsline {subsubsection}{\numberline {4.29.2.1}TAG}{116}{subsubsection.4.29.2.1}%
+\contentsline {section}{\numberline {4.30}plant\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}system.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{117}{section.4.30}%
+\contentsline {section}{\numberline {4.31}main/src/sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}init.c File Reference}{119}{section.4.31}%
+\contentsline {subsection}{\numberline {4.31.1}Function Documentation}{120}{subsection.4.31.1}%
+\contentsline {subsubsection}{\numberline {4.31.1.1}init\_all\_sensors()}{120}{subsubsection.4.31.1.1}%
+\contentsline {subsubsection}{\numberline {4.31.1.2}wifi\_http\_init()}{121}{subsubsection.4.31.1.2}%
+\contentsline {subsection}{\numberline {4.31.2}Variable Documentation}{122}{subsection.4.31.2}%
+\contentsline {subsubsection}{\numberline {4.31.2.1}TAG}{122}{subsubsection.4.31.2.1}%
+\contentsline {section}{\numberline {4.32}sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}init.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{122}{section.4.32}%
+\contentsline {section}{\numberline {4.33}main/src/sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}reader.c File Reference}{123}{section.4.33}%
+\contentsline {subsection}{\numberline {4.33.1}Function Documentation}{124}{subsection.4.33.1}%
+\contentsline {subsubsection}{\numberline {4.33.1.1}get\_sensor\_history()}{124}{subsubsection.4.33.1.1}%
+\contentsline {subsubsection}{\numberline {4.33.1.2}read\_i2c\_sensor()}{125}{subsubsection.4.33.1.2}%
+\contentsline {subsubsection}{\numberline {4.33.1.3}sensor\_reading\_task()}{125}{subsubsection.4.33.1.3}%
+\contentsline {subsubsection}{\numberline {4.33.1.4}start\_sensor\_reading()}{127}{subsubsection.4.33.1.4}%
+\contentsline {subsubsection}{\numberline {4.33.1.5}update\_history\_float()}{127}{subsubsection.4.33.1.5}%
+\contentsline {subsubsection}{\numberline {4.33.1.6}update\_history\_uint16()}{128}{subsubsection.4.33.1.6}%
+\contentsline {subsection}{\numberline {4.33.2}Variable Documentation}{128}{subsection.4.33.2}%
+\contentsline {subsubsection}{\numberline {4.33.2.1}sensor\_history}{128}{subsubsection.4.33.2.1}%
+\contentsline {subsubsection}{\numberline {4.33.2.2}TAG}{128}{subsubsection.4.33.2.2}%
+\contentsline {section}{\numberline {4.34}sensor\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}reader.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{128}{section.4.34}%
+\contentsline {section}{\numberline {4.35}main/src/spi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.c File Reference}{129}{section.4.35}%
+\contentsline {subsection}{\numberline {4.35.1}Function Documentation}{130}{subsection.4.35.1}%
+\contentsline {subsubsection}{\numberline {4.35.1.1}bme680\_init()}{130}{subsubsection.4.35.1.1}%
+\contentsline {subsubsection}{\numberline {4.35.1.2}bme680\_read\_calibration\_data()}{131}{subsubsection.4.35.1.2}%
+\contentsline {subsubsection}{\numberline {4.35.1.3}bme680\_read\_sensor\_data()}{132}{subsubsection.4.35.1.3}%
+\contentsline {subsubsection}{\numberline {4.35.1.4}spi\_controller\_init()}{134}{subsubsection.4.35.1.4}%
+\contentsline {subsubsection}{\numberline {4.35.1.5}spi\_deinit()}{135}{subsubsection.4.35.1.5}%
+\contentsline {subsubsection}{\numberline {4.35.1.6}spi\_print\_config()}{135}{subsubsection.4.35.1.6}%
+\contentsline {subsubsection}{\numberline {4.35.1.7}spi\_read\_registers()}{135}{subsubsection.4.35.1.7}%
+\contentsline {subsubsection}{\numberline {4.35.1.8}spi\_test\_gpio()}{136}{subsubsection.4.35.1.8}%
+\contentsline {subsubsection}{\numberline {4.35.1.9}spi\_write\_register()}{136}{subsubsection.4.35.1.9}%
+\contentsline {subsection}{\numberline {4.35.2}Variable Documentation}{137}{subsection.4.35.2}%
+\contentsline {subsubsection}{\numberline {4.35.2.1}g\_calib}{137}{subsubsection.4.35.2.1}%
+\contentsline {subsubsection}{\numberline {4.35.2.2}t\_fine}{137}{subsubsection.4.35.2.2}%
+\contentsline {subsubsection}{\numberline {4.35.2.3}TAG}{137}{subsubsection.4.35.2.3}%
+\contentsline {section}{\numberline {4.36}spi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}driver.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{138}{section.4.36}%
+\contentsline {section}{\numberline {4.37}main/src/wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}communication.c File Reference}{143}{section.4.37}%
+\contentsline {subsection}{\numberline {4.37.1}Function Documentation}{144}{subsection.4.37.1}%
+\contentsline {subsubsection}{\numberline {4.37.1.1}auth\_mode\_str()}{144}{subsubsection.4.37.1.1}%
+\contentsline {subsubsection}{\numberline {4.37.1.2}connect\_to\_network()}{145}{subsubsection.4.37.1.2}%
+\contentsline {subsubsection}{\numberline {4.37.1.3}scan\_networks()}{145}{subsubsection.4.37.1.3}%
+\contentsline {subsubsection}{\numberline {4.37.1.4}wait\_for\_network()}{146}{subsubsection.4.37.1.4}%
+\contentsline {subsubsection}{\numberline {4.37.1.5}wifi\_event\_handler()}{147}{subsubsection.4.37.1.5}%
+\contentsline {subsubsection}{\numberline {4.37.1.6}wifi\_init()}{148}{subsubsection.4.37.1.6}%
+\contentsline {subsubsection}{\numberline {4.37.1.7}wifi\_is\_connected()}{148}{subsubsection.4.37.1.7}%
+\contentsline {subsection}{\numberline {4.37.2}Variable Documentation}{149}{subsection.4.37.2}%
+\contentsline {subsubsection}{\numberline {4.37.2.1}TAG}{149}{subsubsection.4.37.2.1}%
+\contentsline {section}{\numberline {4.38}wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}communication.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{149}{section.4.38}%
+\contentsline {section}{\numberline {4.39}main/wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}send\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}main.c File Reference}{151}{section.4.39}%
+\contentsline {subsection}{\numberline {4.39.1}Function Documentation}{151}{subsection.4.39.1}%
+\contentsline {subsubsection}{\numberline {4.39.1.1}app\_main()}{151}{subsubsection.4.39.1.1}%
+\contentsline {subsection}{\numberline {4.39.2}Variable Documentation}{153}{subsection.4.39.2}%
+\contentsline {subsubsection}{\numberline {4.39.2.1}TAG}{153}{subsubsection.4.39.2.1}%
+\contentsline {section}{\numberline {4.40}wifi\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}data\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}send\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}\_\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}main.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}c}{153}{section.4.40}%

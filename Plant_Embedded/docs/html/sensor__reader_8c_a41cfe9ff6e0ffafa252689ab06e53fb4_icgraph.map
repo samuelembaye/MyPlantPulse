@@ -1,0 +1,5 @@
+<map id="sensor_reading_task" name="sensor_reading_task">
+<area shape="rect" id="Node000001" title=" " alt="" coords="196,5,337,32"/>
+<area shape="rect" id="Node000002" href="$sensor__reader_8c.html#a6534f8409bb3ee4eb1f6f80a09becb7a" title=" " alt="" coords="5,5,148,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,21,148,21,148,16,180,16"/>
+</map>

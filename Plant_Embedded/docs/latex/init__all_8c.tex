@@ -1,0 +1,314 @@
+\doxysection{main/src/init\+\_\+all.c File Reference}
+\hypertarget{init__all_8c}{}\label{init__all_8c}\index{main/src/init\_all.c@{main/src/init\_all.c}}
+{\ttfamily \#include "{}init\+\_\+all.\+h"{}}\newline
+{\ttfamily \#include "{}esp\+\_\+log.\+h"{}}\newline
+{\ttfamily \#include "{}freertos/task.\+h"{}}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for init\+\_\+all.\+c\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{init__all_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static esp\+\_\+err\+\_\+t \mbox{\hyperlink{init__all_8c_aa07d4769fa54c9490c236038ab51bcec}{init\+\_\+spi\+\_\+peripheral}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle, const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
+\item 
+static esp\+\_\+err\+\_\+t \mbox{\hyperlink{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea}{init\+\_\+network\+\_\+stack}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle, const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
+\item 
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}} \mbox{\hyperlink{init__all_8c_a2b7a0a4c483f18b1ae7f5617742d97e1}{init\+\_\+all\+\_\+systems}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle, const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}config)
+\item 
+void \mbox{\hyperlink{init__all_8c_a44a5112bc27ada64102bca34cad1759e}{deinit\+\_\+all\+\_\+systems}} (\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle)
+\item 
+bool \mbox{\hyperlink{init__all_8c_a30e14713a8f5c287bb5ec83daf548ed6}{system\+\_\+is\+\_\+initialized}} (const \mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}sys\+\_\+handle)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{init__all_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}} = "{}System\+Init"{}
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{init__all_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{init__all_8c_a44a5112bc27ada64102bca34cad1759e}\index{init\_all.c@{init\_all.c}!deinit\_all\_systems@{deinit\_all\_systems}}
+\index{deinit\_all\_systems@{deinit\_all\_systems}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{deinit\_all\_systems()}{deinit\_all\_systems()}}
+{\footnotesize\ttfamily \label{init__all_8c_a44a5112bc27ada64102bca34cad1759e} 
+void deinit\+\_\+all\+\_\+systems (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00087}{87}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordflow}{if}\ (!sys\_handle)\ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{plant\_system\_initialized}})\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ plant\_system\_deinit(\&sys\_handle-\/>\mbox{\hyperlink{structsystem__handle__t_ab3760e0fd4f981a415898e43bd3e7054}{plant\_system}});}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{sender\_initialized}})\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{data__sending_8h_a5ffaebe7e52d5d49d6461057c753d21d}{data\_sender\_cleanup}}();}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{wifi\_initialized}})\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ wifi\_disconnect();}
+\DoxyCodeLine{00100\ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordflow}{if}\ (sys\_handle-\/>state.spi\_initialized)\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ spi\_bus\_remove\_device(sys\_handle-\/>spi\_handle);}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ spi\_bus\_free(\mbox{\hyperlink{spi__driver_8h_a475479bbd3f430b2cee89f99e1b8c5b4}{PRIMARY\_SPI\_HOST}});}
+\DoxyCodeLine{00105\ \ \ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ memset(sys\_handle,\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}}));}
+\DoxyCodeLine{00108\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{data__sending_8c_source_l00012}{data\+\_\+sender\+\_\+cleanup()}}, \mbox{\hyperlink{init__all_8h_source_l00024}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system}}, \mbox{\hyperlink{init__all_8h_source_l00031}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system\+\_\+initialized}}, \mbox{\hyperlink{spi__driver_8h_source_l00100}{PRIMARY\+\_\+\+SPI\+\_\+\+HOST}}, \mbox{\hyperlink{init__all_8h_source_l00030}{system\+\_\+handle\+\_\+t\+::sender\+\_\+initialized}}, and \mbox{\hyperlink{init__all_8h_source_l00029}{system\+\_\+handle\+\_\+t\+::wifi\+\_\+initialized}}.
+
+
+
+Referenced by \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=321pt]{init__all_8c_a44a5112bc27ada64102bca34cad1759e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{init__all_8c_a44a5112bc27ada64102bca34cad1759e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{init__all_8c_a2b7a0a4c483f18b1ae7f5617742d97e1}\index{init\_all.c@{init\_all.c}!init\_all\_systems@{init\_all\_systems}}
+\index{init\_all\_systems@{init\_all\_systems}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{init\_all\_systems()}{init\_all\_systems()}}
+{\footnotesize\ttfamily \label{init__all_8c_a2b7a0a4c483f18b1ae7f5617742d97e1} 
+\mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9b}{init\+\_\+status\+\_\+t}} init\+\_\+all\+\_\+systems (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{, }\item[{const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00062}{62}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordflow}{if}\ (!sys\_handle\ ||\ !config)\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9bafa15a28820635969a5ce96cb20c0f2f7}{INIT\_INVALID\_PARAM}};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ memset(sys\_handle,\ 0,\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{structsystem__handle__t}{system\_handle\_t}}));}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{init__all_8c_aa07d4769fa54c9490c236038ab51bcec}{init\_spi\_peripheral}}(sys\_handle,\ config)\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ INIT\_SENSOR\_FAILED;}
+\DoxyCodeLine{00069\ \ \ \ \ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea}{init\_network\_stack}}(sys\_handle,\ config)\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{init__all_8c_a44a5112bc27ada64102bca34cad1759e}{deinit\_all\_systems}}(sys\_handle);}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9baa07631da6d7d62895980fb6af3ff0767}{INIT\_WIFI\_FAILED}};}
+\DoxyCodeLine{00074\ \ \ \ \ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{plant__system_8h_a84197955ef33595fe24ec528cfa2e580}{plant\_system\_init}}(\&sys\_handle-\/>\mbox{\hyperlink{structsystem__handle__t_ab3760e0fd4f981a415898e43bd3e7054}{plant\_system}},\ config-\/>plant\_config.\mbox{\hyperlink{structplant__system__t_ab7ef88e4caea0c7a776e1d411961838c}{pump\_gpio}},}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ config-\/>plant\_config.watering\_duration\_ms)\ !=\ ESP\_OK)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{init__all_8c_a44a5112bc27ada64102bca34cad1759e}{deinit\_all\_systems}}(sys\_handle);}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba695b40b1db07c7b33091b909dae90dd5}{INIT\_PLANT\_SYSTEM\_FAILED}};}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{plant\_system\_initialized}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00083\ \ \ \ \ ESP\_LOGI(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}All\ systems\ initialized"{}});}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{init__all_8h_a5fdae1cabd51d822097d89ad5f986e9ba8c69e81c894bd4e8a8f977bcb95b1aad}{INIT\_SUCCESS}};}
+\DoxyCodeLine{00085\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{init__all_8c_source_l00087}{deinit\+\_\+all\+\_\+systems()}}, \mbox{\hyperlink{init__all_8h_source_l00015}{INIT\+\_\+\+INVALID\+\_\+\+PARAM}}, \mbox{\hyperlink{init__all_8c_source_l00037}{init\+\_\+network\+\_\+stack()}}, \mbox{\hyperlink{init__all_8h_source_l00018}{INIT\+\_\+\+PLANT\+\_\+\+SYSTEM\+\_\+\+FAILED}}, \mbox{\hyperlink{init__all_8c_source_l00008}{init\+\_\+spi\+\_\+peripheral()}}, \mbox{\hyperlink{init__all_8h_source_l00014}{INIT\+\_\+\+SUCCESS}}, \mbox{\hyperlink{init__all_8h_source_l00016}{INIT\+\_\+\+WIFI\+\_\+\+FAILED}}, \mbox{\hyperlink{init__all_8h_source_l00024}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system}}, \mbox{\hyperlink{plant__system_8c_source_l00007}{plant\+\_\+system\+\_\+init()}}, \mbox{\hyperlink{init__all_8h_source_l00031}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system\+\_\+initialized}}, \mbox{\hyperlink{plant__system_8h_source_l00058}{plant\+\_\+system\+\_\+t\+::pump\+\_\+gpio}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{init__all_8c_a2b7a0a4c483f18b1ae7f5617742d97e1_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea}\index{init\_all.c@{init\_all.c}!init\_network\_stack@{init\_network\_stack}}
+\index{init\_network\_stack@{init\_network\_stack}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{init\_network\_stack()}{init\_network\_stack()}}
+{\footnotesize\ttfamily \label{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea} 
+esp\+\_\+err\+\_\+t init\+\_\+network\+\_\+stack (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{, }\item[{const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00037}{37}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00038\ \ \ \ \ esp\_err\_t\ ret\ =\ nvs\_flash\_init();}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ ==\ ESP\_ERR\_NVS\_NO\_FREE\_PAGES\ ||\ ret\ ==\ ESP\_ERR\_NVS\_NEW\_VERSION\_FOUND)\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ ESP\_ERROR\_CHECK(nvs\_flash\_erase());}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ ret\ =\ nvs\_flash\_init();}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ \ \ \ \ ESP\_ERROR\_CHECK(ret);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{wifi__communication_8h_af67410a15ecc24ecef0e5abce0c5b30c}{wifi\_init}}(\&config-\/>wifi\_config);}
+\DoxyCodeLine{00046\ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordflow}{if}\ (!wait\_for\_connection(30000))\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}WiFi\ connection\ failed"{}});}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_FAIL;}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{data__sending_8h_a499ab87794ec0dff62557552b4391cea}{data\_sender\_init}}(\&config-\/>sender\_config))\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}Data\ sender\ init\ failed"{}});}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_FAIL;}
+\DoxyCodeLine{00055\ \ \ \ \ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{wifi\_initialized}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00058\ \ \ \ \ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{sender\_initialized}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00060\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{data__sending_8c_source_l00026}{data\+\_\+sender\+\_\+init()}}, \mbox{\hyperlink{init__all_8h_source_l00030}{system\+\_\+handle\+\_\+t\+::sender\+\_\+initialized}}, \mbox{\hyperlink{main_8c_source_l00028}{TAG}}, \mbox{\hyperlink{wifi__communication_8c_source_l00086}{wifi\+\_\+init()}}, and \mbox{\hyperlink{init__all_8h_source_l00029}{system\+\_\+handle\+\_\+t\+::wifi\+\_\+initialized}}.
+
+
+
+Referenced by \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=300pt]{init__all_8c_a5418ba27f0c8ed60987da060b7d4f9ea_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{init__all_8c_aa07d4769fa54c9490c236038ab51bcec}\index{init\_all.c@{init\_all.c}!init\_spi\_peripheral@{init\_spi\_peripheral}}
+\index{init\_spi\_peripheral@{init\_spi\_peripheral}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{init\_spi\_peripheral()}{init\_spi\_peripheral()}}
+{\footnotesize\ttfamily \label{init__all_8c_aa07d4769fa54c9490c236038ab51bcec} 
+esp\+\_\+err\+\_\+t init\+\_\+spi\+\_\+peripheral (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{, }\item[{const system\+\_\+config\+\_\+t \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00008}{8}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00009\ \ \ \ \ spi\_bus\_config\_t\ buscfg\ =\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ .mosi\_io\_num\ =\ config-\/>spi\_config.mosi\_gpio,}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ .miso\_io\_num\ =\ config-\/>spi\_config.miso\_gpio,}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ .sclk\_io\_num\ =\ config-\/>spi\_config.sclk\_gpio,}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ .quadwp\_io\_num\ =\ -\/1,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ .quadhd\_io\_num\ =\ -\/1,}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ .max\_transfer\_sz\ =\ 4096}
+\DoxyCodeLine{00016\ \ \ \ \ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ spi\_device\_interface\_config\_t\ devcfg\ =\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ .clock\_speed\_hz\ =\ 1*1000*1000,}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ .mode\ =\ 0,}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ .spics\_io\_num\ =\ config-\/>spi\_config.cs\_gpio,}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ .queue\_size\ =\ 7}
+\DoxyCodeLine{00023\ \ \ \ \ \};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ ESP\_ERROR\_CHECK(spi\_bus\_initialize(config-\/>spi\_config.host,\ \&buscfg,\ SPI\_DMA\_CH\_AUTO));}
+\DoxyCodeLine{00026\ \ \ \ \ ESP\_ERROR\_CHECK(spi\_bus\_add\_device(config-\/>spi\_config.host,\ \&devcfg,\ \&sys\_handle-\/>spi\_handle));}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{spi__driver_8h_af6def83cdb41e2e14a6224b1883d071d}{bme680\_init}}(sys\_handle-\/>spi\_handle))\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ ESP\_LOGE(\mbox{\hyperlink{main_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}{TAG}},\ \textcolor{stringliteral}{"{}BME680\ init\ failed"{}});}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_FAIL;}
+\DoxyCodeLine{00031\ \ \ \ \ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ sys\_handle-\/>state.spi\_initialized\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{return}\ ESP\_OK;}
+\DoxyCodeLine{00035\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{spi__driver_8c_source_l00303}{bme680\+\_\+init()}}, and \mbox{\hyperlink{main_8c_source_l00028}{TAG}}.
+
+
+
+Referenced by \mbox{\hyperlink{init__all_8c_source_l00062}{init\+\_\+all\+\_\+systems()}}.
+
+Here is the call graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{init__all_8c_aa07d4769fa54c9490c236038ab51bcec_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=297pt]{init__all_8c_aa07d4769fa54c9490c236038ab51bcec_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{init__all_8c_a30e14713a8f5c287bb5ec83daf548ed6}\index{init\_all.c@{init\_all.c}!system\_is\_initialized@{system\_is\_initialized}}
+\index{system\_is\_initialized@{system\_is\_initialized}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{system\_is\_initialized()}{system\_is\_initialized()}}
+{\footnotesize\ttfamily \label{init__all_8c_a30e14713a8f5c287bb5ec83daf548ed6} 
+bool system\+\_\+is\+\_\+initialized (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structsystem__handle__t}{system\+\_\+handle\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{sys\+\_\+handle}{}\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00110}{110}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordflow}{return}\ sys\_handle\ \&\&\ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a547b0347b239ded8a3bbfc0ee1d97cdd}{wifi\_initialized}}\ }
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \&\&\ sys\_handle-\/>state.spi\_initialized}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \&\&\ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a43c7dc031dedded2a75ebd29b5fb87dc}{sender\_initialized}}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \&\&\ sys\_handle-\/>state.\mbox{\hyperlink{structsystem__handle__t_a54519626c0ea32d2426a2494d9cca5d5}{plant\_system\_initialized}};}
+\DoxyCodeLine{00115\ \}}
+
+\end{DoxyCode}
+
+
+References \mbox{\hyperlink{init__all_8h_source_l00031}{system\+\_\+handle\+\_\+t\+::plant\+\_\+system\+\_\+initialized}}, \mbox{\hyperlink{init__all_8h_source_l00030}{system\+\_\+handle\+\_\+t\+::sender\+\_\+initialized}}, and \mbox{\hyperlink{init__all_8h_source_l00029}{system\+\_\+handle\+\_\+t\+::wifi\+\_\+initialized}}.
+
+
+
+\label{doc-var-members}
+\Hypertarget{init__all_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{init__all_8c_a5a85b9c772bbeb480b209a3e6ea92b4c}\index{init\_all.c@{init\_all.c}!TAG@{TAG}}
+\index{TAG@{TAG}!init\_all.c@{init\_all.c}}
+\doxysubsubsection{\texorpdfstring{TAG}{TAG}}
+{\footnotesize\ttfamily \label{init__all_8c_a5a85b9c772bbeb480b209a3e6ea92b4c} 
+const char\texorpdfstring{$\ast$}{*} TAG = "{}System\+Init"{}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{init__all_8c_source_l00006}{6}} of file \mbox{\hyperlink{init__all_8c_source}{init\+\_\+all.\+c}}.
+
