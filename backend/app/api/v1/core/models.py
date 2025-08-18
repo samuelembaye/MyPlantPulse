@@ -1,4 +1,4 @@
-from sqlalchemy import Column, ForeignKey, Integer, String, Table, Text, DateTime, Boolean, func
+from sqlalchemy import Column, ForeignKey, Integer, String, Table, Text, DateTime, Boolean, Float, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from typing import List
 from datetime import datetime
@@ -60,15 +60,40 @@ class Plant(Base):
         onupdate=func.now()
     )
     last_watered: Mapped[datetime] = mapped_column(nullable=True)
+    
+    # Sensor device association
+    device_id: Mapped[str] = mapped_column(String(255), nullable=True, index=True)
+    last_sensor_reading: Mapped[datetime] = mapped_column(nullable=True)
 
     # Foreign key to user who owns this plant
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
     
     # Relationships
     owner: Mapped["User"] = relationship(back_populates="plants")
+    sensor_readings: Mapped[List["SensorReading"]] = relationship(back_populates="plant", cascade="all, delete-orphan")
 
     def __repr__(self) -> str:
         return f"<Plant {self.name} ({self.species})>"
+
+
+class SensorReading(Base):
+    __tablename__ = "sensor_readings"
+
+    device_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    temperature: Mapped[float] = mapped_column(Float, nullable=True)
+    humidity: Mapped[float] = mapped_column(Float, nullable=True)
+    soil_moisture: Mapped[float] = mapped_column(Float, nullable=True)
+    battery_level: Mapped[int] = mapped_column(nullable=True)
+    timestamp: Mapped[datetime] = mapped_column(server_default=func.now(), index=True)
+    
+    # Optional: Link to plant
+    plant_id: Mapped[int] = mapped_column(ForeignKey("plants.id"), nullable=True)
+    
+    # Relationships
+    plant: Mapped["Plant"] = relationship(back_populates="sensor_readings")
+
+    def __repr__(self) -> str:
+        return f"<SensorReading {self.device_id} at {self.timestamp}>"
 
 
 

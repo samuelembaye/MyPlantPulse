@@ -35,6 +35,7 @@ class PlantCreate(BaseModel):
     water_frequency: int | None = Field(None, description="Days between watering")
     notes: str | None = Field(None, description="Additional notes about the plant")
     location: str | None = Field(None, max_length=255, description="Location of the plant")
+    device_id: str | None = Field(None, max_length=255, description="Associated sensor device ID")
     model_config = ConfigDict(from_attributes=True)
 
 class PlantUpdate(BaseModel):
@@ -45,6 +46,7 @@ class PlantUpdate(BaseModel):
     water_frequency: int | None = Field(None, description="Days between watering")
     notes: str | None = Field(None, description="Additional notes about the plant")
     location: str | None = Field(None, max_length=255, description="Location of the plant")
+    device_id: str | None = Field(None, max_length=255, description="Associated sensor device ID")
     last_watered: datetime | None = Field(None, description="Last watered timestamp")
     model_config = ConfigDict(from_attributes=True)
 
@@ -57,6 +59,8 @@ class PlantResponse(BaseModel):
     water_frequency: int | None
     notes: str | None
     location: str | None
+    device_id: str | None
+    last_sensor_reading: datetime | None
     created_at: datetime
     updated_at: datetime
     last_watered: datetime | None
@@ -65,6 +69,34 @@ class PlantResponse(BaseModel):
 
 class WaterPlantRequest(BaseModel):
     watered_at: datetime | None = Field(None, description="When the plant was watered (defaults to now)")
+    model_config = ConfigDict(from_attributes=True)
+
+
+# Sensor Data Schemas
+class SensorDataRequest(BaseModel):
+    device_id: str = Field(..., description="Unique identifier for the sensor device")
+    temperature: float | None = Field(None, description="Temperature reading in Celsius")
+    humidity: float | None = Field(None, description="Humidity percentage (0-100)")
+    soil_moisture: float | None = Field(None, description="Soil moisture percentage (0-100)")
+    battery_level: int | None = Field(None, description="Battery level percentage (0-100)")
+    timestamp: datetime | None = Field(None, description="When the reading was taken (defaults to now)")
+    model_config = ConfigDict(from_attributes=True)
+
+
+class SensorDataResponse(BaseModel):
+    id: int
+    device_id: str
+    temperature: float | None
+    humidity: float | None
+    soil_moisture: float | None
+    battery_level: int | None
+    timestamp: datetime
+    plant_id: int | None
+    model_config = ConfigDict(from_attributes=True)
+
+
+class TriggerWateringRequest(BaseModel):
+    duration_seconds: int = Field(default=5, ge=1, le=60, description="Watering duration in seconds (1-60)")
     model_config = ConfigDict(from_attributes=True)
 
 
