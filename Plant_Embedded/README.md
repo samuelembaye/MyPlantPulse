@@ -24,6 +24,10 @@ Below is short explanation of remaining files in the project folder.
 ```
 ├── CMakeLists.txt
 ├── main
+│   ├── Include
+│     ├── .h
+│   ├── src
+│     ├── .c
 │   ├── CMakeLists.txt
 │   └── main.c
 └── README.md                  This is the file you are currently reading
