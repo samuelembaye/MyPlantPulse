@@ -1,7 +1,0 @@
-<map id="wifi_http_init" name="wifi_http_init">
-<area shape="rect" id="Node000001" title=" " alt="" coords="290,5,384,32"/>
-<area shape="rect" id="Node000002" href="$sensor__init_8c.html#a2940c78ab88bfe4f94ae3663d8f4c848" title=" " alt="" coords="131,5,242,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="274,21,242,21,242,16,274,16"/>
-<area shape="rect" id="Node000003" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="5,5,83,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,21,83,21,83,16,115,16"/>
-</map>

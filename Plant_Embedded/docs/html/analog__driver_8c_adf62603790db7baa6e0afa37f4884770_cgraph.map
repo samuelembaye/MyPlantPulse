@@ -1,5 +1,0 @@
-<map id="soil_moist_driver_read" name="soil_moist_driver_read">
-<area shape="rect" id="Node000001" title="Reads and returns the soil moisture level from a specific ADC channel." alt="" coords="5,5,157,32"/>
-<area shape="rect" id="Node000002" href="$analog__driver_8c.html#ac460e9f18fb2490079ba3b5b3f324166" title="Converts a raw ADC value to a percentage&#45;based soil moisture value." alt="" coords="205,5,372,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,16,189,16,189,21,157,21"/>
-</map>

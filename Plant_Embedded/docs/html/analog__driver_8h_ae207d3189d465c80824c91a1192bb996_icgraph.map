@@ -1,9 +1,0 @@
-<map id="soil_moist_driver_init" name="soil_moist_driver_init">
-<area shape="rect" id="Node000001" title="Initializes the soil moisture driver and ADC calibration." alt="" coords="340,31,483,57"/>
-<area shape="rect" id="Node000002" href="$plant__system_8c.html#a84197955ef33595fe24ec528cfa2e580" title=" " alt="" coords="169,31,292,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="325,47,293,47,293,41,325,41"/>
-<area shape="rect" id="Node000003" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="24,5,102,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="153,35,102,27,102,22,154,30"/>
-<area shape="rect" id="Node000004" href="$init__all_8c.html#a2b7a0a4c483f18b1ae7f5617742d97e1" title=" " alt="" coords="5,56,121,83"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="154,58,122,63,121,58,153,53"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="check_plants_moisture" name="check_plants_moisture">
-<area shape="rect" id="Node000001" title=" " alt="" coords="366,5,521,32"/>
-<area shape="rect" id="Node000002" href="$main_8c.html#a6aa3c5075eb4595ff859e738f727ddef" title=" " alt="" coords="131,5,318,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="350,21,318,21,318,16,350,16"/>
-<area shape="rect" id="Node000003" href="$main_8c.html#a630544a7f0a2cc40d8a7fefab7e2fe70" title=" " alt="" coords="5,5,83,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="115,21,83,21,83,16,115,16"/>
-</map>

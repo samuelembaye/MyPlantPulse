@@ -1,9 +1,0 @@
-<map id="data_send_plant_system" name="data_send_plant_system">
-<area shape="rect" id="Node000001" title="Send the plant system data to ThingsBoard." alt="" coords="5,31,172,57"/>
-<area shape="rect" id="Node000002" href="$data__sending_8c.html#a499ab87794ec0dff62557552b4391cea" title=" " alt="" coords="234,5,350,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,31,218,25,218,30,172,36"/>
-<area shape="rect" id="Node000003" href="$data__sending_8c.html#aeebc1d40852ac3d8434ed9e9f7354305" title=" " alt="" coords="220,56,364,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,52,204,56,204,61,172,57"/>
-<area shape="rect" id="Node000004" href="$data__sending_8c.html#a5ffaebe7e52d5d49d6461057c753d21d" title="Clean up the data sender resources. This function should be called when the application is done using..." alt="" coords="412,56,556,83"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="364,67,397,67,397,72,364,72"/>
-</map>

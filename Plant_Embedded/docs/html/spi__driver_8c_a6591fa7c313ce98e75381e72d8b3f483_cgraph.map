@@ -1,5 +1,0 @@
-<map id="bme680_read_calibration_data" name="bme680_read_calibration_data">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,203,32"/>
-<area shape="rect" id="Node000002" href="$spi__driver_8c.html#a42324a27aa264363ba8ff05206f4f0e4" title=" " alt="" coords="251,5,378,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,16,235,16,235,21,203,21"/>
-</map>

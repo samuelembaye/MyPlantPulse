@@ -1,7 +1,0 @@
-<map id="bme680_read_sensor_data" name="bme680_read_sensor_data">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,183,57"/>
-<area shape="rect" id="Node000002" href="$spi__driver_8c.html#a42324a27aa264363ba8ff05206f4f0e4" title=" " alt="" coords="231,5,358,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,30,215,26,216,31,184,35"/>
-<area shape="rect" id="Node000003" href="$spi__driver_8c.html#ab13ce34de5da0107887ef920f465b3ac" title=" " alt="" coords="233,56,356,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,53,218,57,217,62,183,58"/>
-</map>
